@@ -7,6 +7,10 @@
     {
       "name": "Niamh \u00d3 Briain",
       "tel": "+44-20-7946-0123",
+      "sip": "sip:+442079460123@alianza.example",
+      "sip_contact": "sip:+442079460123@198.51.100.40:5060",
+      "sip_user_agent": "BT-Cloud-Voice/3.8.2 (GBR-LON-IBX)",
+      "sip_display_name": "Niamh \u00d3 Briain",
       "civicaddress": {
         "locality": "London",
         "region": "England",
@@ -17,6 +21,10 @@
     {
       "name": "Aiko Tanaka",
       "tel": "+81-3-5555-1234",
+      "sip": "sip:+81355551234@alianza.example",
+      "sip_contact": "sip:+81355551234@203.0.113.40:5060",
+      "sip_user_agent": "NTT-IP-Phone/2.1.7",
+      "sip_display_name": "Aiko Tanaka",
       "civicaddress": {
         "locality": "Tokyo",
         "region": "Tokyo",
@@ -37,7 +45,11 @@
       "originator": 0,
       "mediatype": "audio/x-wav",
       "disposition": "answered",
-      "metadata_only": true
+      "metadata_only": true,
+      "sip_call_id": "88d27e93-1d45-5658-af11-2b45d91a3461",
+      "sip_from_tag": "ft040c9ebe",
+      "sip_to_tag": "tt040c78b4",
+      "sip_cseq": 314159
     }
   ],
   "analysis": [
@@ -70,6 +82,27 @@
   ],
   "attachments": [
     {
+      "purpose": "sip-message-trace",
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "24-quality-london-tokyo-latency-sip-trace.json",
+      "body": "{\n  \"version\": \"1.0\",\n  \"call_id\": \"88d27e93-1d45-5658-af11-2b45d91a3461\",\n  \"messages\": [\n    {\n      \"timestamp\": \"2026-05-07T11:04:12+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"INVITE\",\n      \"headers\": {\n        \"From\": \"\\\"+442079460123\\\" <sip:+442079460123@carrier.example>;tag=ft040c9ebe\",\n        \"To\": \"<sip:+81355551234@northwind.example>\",\n        \"Call-ID\": \"88d27e93-1d45-5658-af11-2b45d91a3461\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+442079460123@198.51.100.40:5060>\",\n        \"Max-Forwards\": \"70\",\n        \"User-Agent\": \"BT-Cloud-Voice/3.8.2 (GBR-LON-IBX)\",\n        \"Content-Type\": \"application/sdp\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-07T11:04:12+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 100,\n      \"status_text\": \"Trying\",\n      \"headers\": {\n        \"From\": \"\\\"+442079460123\\\" <sip:+442079460123@carrier.example>;tag=ft040c9ebe\",\n        \"To\": \"<sip:+81355551234@northwind.example>\",\n        \"Call-ID\": \"88d27e93-1d45-5658-af11-2b45d91a3461\",\n        \"CSeq\": \"314159 INVITE\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-07T11:04:12+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 180,\n      \"status_text\": \"Ringing\",\n      \"headers\": {\n        \"From\": \"\\\"+442079460123\\\" <sip:+442079460123@carrier.example>;tag=ft040c9ebe\",\n        \"To\": \"<sip:+81355551234@northwind.example>;tag=tt040c78b4\",\n        \"Call-ID\": \"88d27e93-1d45-5658-af11-2b45d91a3461\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+81355551234@203.0.113.40:5060>\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-07T11:04:15+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 200,\n      \"status_text\": \"OK\",\n      \"headers\": {\n        \"From\": \"\\\"+442079460123\\\" <sip:+442079460123@carrier.example>;tag=ft040c9ebe\",\n        \"To\": \"<sip:+81355551234@northwind.example>;tag=tt040c78b4\",\n        \"Call-ID\": \"88d27e93-1d45-5658-af11-2b45d91a3461\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+81355551234@203.0.113.40:5060>\",\n        \"User-Agent\": \"NTT-IP-Phone/2.1.7\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-07T11:04:15+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"ACK\",\n      \"headers\": {\n        \"From\": \"\\\"+442079460123\\\" <sip:+442079460123@carrier.example>;tag=ft040c9ebe\",\n        \"To\": \"<sip:+81355551234@northwind.example>;tag=tt040c78b4\",\n        \"Call-ID\": \"88d27e93-1d45-5658-af11-2b45d91a3461\",\n        \"CSeq\": \"314159 ACK\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-07T11:08:23+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"BYE\",\n      \"headers\": {\n        \"From\": \"\\\"+442079460123\\\" <sip:+442079460123@carrier.example>;tag=ft040c9ebe\",\n        \"To\": \"<sip:+81355551234@northwind.example>;tag=tt040c78b4\",\n        \"Call-ID\": \"88d27e93-1d45-5658-af11-2b45d91a3461\",\n        \"CSeq\": \"314160 BYE\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-07T11:08:23+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 200,\n      \"status_text\": \"OK\",\n      \"headers\": {\n        \"From\": \"\\\"+442079460123\\\" <sip:+442079460123@carrier.example>;tag=ft040c9ebe\",\n        \"To\": \"<sip:+81355551234@northwind.example>;tag=tt040c78b4\",\n        \"Call-ID\": \"88d27e93-1d45-5658-af11-2b45d91a3461\",\n        \"CSeq\": \"314160 BYE\"\n      }\n    }\n  ]\n}"
+    },
+    {
+      "purpose": "stir-verification-report",
+      "party": 0,
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "24-quality-london-tokyo-latency-stir-verification.json",
+      "body": "{\n  \"verifier\": \"Alianza STI-VS / shaken-verify-01.alianza.example\",\n  \"timestamp\": \"2026-05-07T11:04:12.120000+00:00\",\n  \"result\": \"no-signature\",\n  \"orig_tn\": \"+442079460123\",\n  \"dest_tn\": [\n    \"+81355551234\"\n  ],\n  \"reason\": \"INVITE received without Identity header (international origination)\"\n}"
+    },
+    {
       "type": "sip_pcap",
       "mediatype": "application/vnd.tcpdump.pcap",
       "filename": "24-quality-london-tokyo-latency-trace.pcap",
@@ -80,5 +113,8 @@
       "content_hash": "sha512-c7bfab48675b401db166bdc8511fa648054dddb1993548d8c86a0aae6fe0526bd0f2ed8e10f17630db9b4bcd9e0d0c0bbd992f3a2650c36d802cf3904abb9b64",
       "alg": "SHA-512"
     }
+  ],
+  "extensions": [
+    "sip-signaling"
   ]
 }

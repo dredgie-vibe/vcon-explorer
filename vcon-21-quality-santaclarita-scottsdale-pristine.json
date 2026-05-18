@@ -7,16 +7,25 @@
     {
       "name": "Mariana Velasco",
       "tel": "+1-661-555-0142",
+      "sip": "sip:+16615550142@alianza.example",
+      "sip_contact": "sip:+16615550142@198.51.100.10:5060",
+      "sip_user_agent": "Alianza-CCaaS-Edge/4.2.1 (sbc-core-01.alianza.example)",
+      "sip_display_name": "Mariana Velasco",
       "civicaddress": {
         "locality": "Santa Clarita",
         "region": "CA",
         "country": "US"
       },
-      "timezone": "America/Los_Angeles"
+      "timezone": "America/Los_Angeles",
+      "stir": "eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9jZXJ0LnN0aXJzaGFrZW4uYWxpYW56YS5leGFtcGxlL3N0aS1jZXJ0LnBlbSJ9.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxNDgwNTU1MDE4OCJdfSwiaWF0IjoxNzc3OTE0NzIwLCJvcmlnIjp7InRuIjoiMTY2MTU1NTAxNDIifSwib3JpZ2lkIjoiNTU3OEJFREFEQUJFNUI2RkE4RUFFQ0RGQjUifQ.MO8jWkIXSmtGK0NPF2SmvjNZilRXhXDMbyjpTLApXR2RDUrdelmLb7nNo1PEtbQiyynJ1Db1OrbtgsBmSIavKA"
     },
     {
       "name": "Trent Halverson",
       "tel": "+1-480-555-0188",
+      "sip": "sip:+14805550188@alianza.example",
+      "sip_contact": "sip:+14805550188@203.0.113.10:5060",
+      "sip_user_agent": "PolycomVVX-VVX_450-UA/6.4.6.1923",
+      "sip_display_name": "Trent Halverson",
       "civicaddress": {
         "locality": "Scottsdale",
         "region": "AZ",
@@ -37,7 +46,11 @@
       "originator": 0,
       "mediatype": "audio/x-wav",
       "disposition": "answered",
-      "metadata_only": true
+      "metadata_only": true,
+      "sip_call_id": "19f2f499-f5c1-501b-8aa2-efd3560e48f4",
+      "sip_from_tag": "ft01705b7e",
+      "sip_to_tag": "tt013c731b",
+      "sip_cseq": 314159
     }
   ],
   "analysis": [
@@ -70,6 +83,38 @@
   ],
   "attachments": [
     {
+      "purpose": "sip-message-trace",
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "21-quality-santaclarita-scottsdale-pristine-sip-trace.json",
+      "body": "{\n  \"version\": \"1.0\",\n  \"call_id\": \"19f2f499-f5c1-501b-8aa2-efd3560e48f4\",\n  \"messages\": [\n    {\n      \"timestamp\": \"2026-05-04T17:12:00+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"INVITE\",\n      \"headers\": {\n        \"From\": \"\\\"+16615550142\\\" <sip:+16615550142@carrier.example>;tag=ft01705b7e\",\n        \"To\": \"<sip:+14805550188@northwind.example>\",\n        \"Call-ID\": \"19f2f499-f5c1-501b-8aa2-efd3560e48f4\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+16615550142@198.51.100.10:5060>\",\n        \"Max-Forwards\": \"70\",\n        \"User-Agent\": \"Alianza-CCaaS-Edge/4.2.1 (sbc-core-01.alianza.example)\",\n        \"Content-Type\": \"application/sdp\",\n        \"Identity\": \"eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9jZXJ0LnN0aXJzaGFrZW4uYWxpYW56YS5leGFtcGxlL3N0aS1jZXJ0LnBlbSJ9.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxNDgwNTU1MDE4OCJdfSwiaWF0IjoxNzc3OTE0NzIwLCJvcmlnIjp7InRuIjoiMTY2MTU1NTAxNDIifSwib3JpZ2lkIjoiNTU3OEJFREFEQUJFNUI2RkE4RUFFQ0RGQjUifQ.MO8jWkIXSmtGK0NPF2SmvjNZilRXhXDMbyjpTLApXR2RDUrdelmLb7nNo1PEtbQiyynJ1Db1OrbtgsBmSIavKA;info=<https://cert.stirshaken.alianza.example/sti-cert.pem>;alg=ES256;ppt=shaken\",\n        \"P-Asserted-Identity\": \"<sip:+16615550142@alianza.example>;party=calling\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-04T17:12:00+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 100,\n      \"status_text\": \"Trying\",\n      \"headers\": {\n        \"From\": \"\\\"+16615550142\\\" <sip:+16615550142@carrier.example>;tag=ft01705b7e\",\n        \"To\": \"<sip:+14805550188@northwind.example>\",\n        \"Call-ID\": \"19f2f499-f5c1-501b-8aa2-efd3560e48f4\",\n        \"CSeq\": \"314159 INVITE\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-04T17:12:00+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 180,\n      \"status_text\": \"Ringing\",\n      \"headers\": {\n        \"From\": \"\\\"+16615550142\\\" <sip:+16615550142@carrier.example>;tag=ft01705b7e\",\n        \"To\": \"<sip:+14805550188@northwind.example>;tag=tt013c731b\",\n        \"Call-ID\": \"19f2f499-f5c1-501b-8aa2-efd3560e48f4\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+14805550188@203.0.113.10:5060>\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-04T17:12:03+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 200,\n      \"status_text\": \"OK\",\n      \"headers\": {\n        \"From\": \"\\\"+16615550142\\\" <sip:+16615550142@carrier.example>;tag=ft01705b7e\",\n        \"To\": \"<sip:+14805550188@northwind.example>;tag=tt013c731b\",\n        \"Call-ID\": \"19f2f499-f5c1-501b-8aa2-efd3560e48f4\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+14805550188@203.0.113.10:5060>\",\n        \"User-Agent\": \"PolycomVVX-VVX_450-UA/6.4.6.1923\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-04T17:12:03+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"ACK\",\n      \"headers\": {\n        \"From\": \"\\\"+16615550142\\\" <sip:+16615550142@carrier.example>;tag=ft01705b7e\",\n        \"To\": \"<sip:+14805550188@northwind.example>;tag=tt013c731b\",\n        \"Call-ID\": \"19f2f499-f5c1-501b-8aa2-efd3560e48f4\",\n        \"CSeq\": \"314159 ACK\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-04T17:18:36+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"BYE\",\n      \"headers\": {\n        \"From\": \"\\\"+16615550142\\\" <sip:+16615550142@carrier.example>;tag=ft01705b7e\",\n        \"To\": \"<sip:+14805550188@northwind.example>;tag=tt013c731b\",\n        \"Call-ID\": \"19f2f499-f5c1-501b-8aa2-efd3560e48f4\",\n        \"CSeq\": \"314160 BYE\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-04T17:18:36+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 200,\n      \"status_text\": \"OK\",\n      \"headers\": {\n        \"From\": \"\\\"+16615550142\\\" <sip:+16615550142@carrier.example>;tag=ft01705b7e\",\n        \"To\": \"<sip:+14805550188@northwind.example>;tag=tt013c731b\",\n        \"Call-ID\": \"19f2f499-f5c1-501b-8aa2-efd3560e48f4\",\n        \"CSeq\": \"314160 BYE\"\n      }\n    }\n  ]\n}"
+    },
+    {
+      "purpose": "stir-certificate",
+      "party": 0,
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/pem-certificate-chain",
+      "encoding": "none",
+      "filename": "21-quality-santaclarita-scottsdale-pristine-stir-cert-chain.pem",
+      "body": "-----BEGIN CERTIFICATE-----\ni2G7QjH3A+Wg+U7ohxEDtt33fLLmNjm6nSN6lRmOGqfQ5QXf+sdWLV+fNOpqg+gI\nxcB7vp5KPm6IUkWslGcIGothu0Ix9wPloPlO6IcRA7bd93yy5jY5up0jepUZjhqn\n0OUF3/rHVi1fnzTqaoPoCMXAe76eSj5uiFJFrJRnCBqLYbtCMfcD5aD5TuiHEQO2\n3fd8suY2ObqdI3qVGY4ap9DlBd/6x1YtX5806mqD6AjFwHu+nko+bohSRayUZwga\ni2G7QjH3A+Wg+U7ohxEDtt33fLLmNjm6nSN6lRmOGqfQ5QXf+sdWLV+fNOpqg+gI\nxcB7vp5KPm6IUkWslGcIGothu0Ix9wPloPlO6IcRA7bd93yy5jY5up0jepUZjhqn\n0OUF3/rHVi1fnzTqaoPoCMXAe76eSj5uiFJFrJRnCBqLYbtCMfcD5aD5TuiHEQO2\n3fd8suY2ObqdI3qVGY4ap9DlBd/6x1YtX5806mqD6AjFwHu+nko+bohSRayUZwga\ni2G7QjH3A+Wg+U7ohxEDtt33fLLmNjm6nSN6lRmOGqfQ5QXf+sdWLV+fNOpqg+gI\nxcB7vp5KPm6IUkWslGcIGothu0Ix9wPloPlO6IcRA7bd93yy5jY5up0jepUZjhqn\n0OUF3/rHVi1fnzTqaoPoCMXAe76eSj5uiFJFrJRnCBo=\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nKfaBEV/VmaNHIDPzjHLbrtjpiHHVZBye3zElHn0noK96GQoTZVFB3z3knBCs8pHq\n+2pvW3uK5ZXBzo+zyD3hdin2gRFf1ZmjRyAz84xy267Y6Yhx1WQcnt8xJR59J6Cv\nehkKE2VRQd895JwQrPKR6vtqb1t7iuWVwc6Ps8g94XYp9oERX9WZo0cgM/OMctuu\n2OmIcdVkHJ7fMSUefSegr3oZChNlUUHfPeScEKzyker7am9be4rllcHOj7PIPeF2\nKfaBEV/VmaNHIDPzjHLbrtjpiHHVZBye3zElHn0noK96GQoTZVFB3z3knBCs8pHq\n+2pvW3uK5ZXBzo+zyD3hdin2gRFf1ZmjRyAz84xy267Y6Yhx1WQcnt8xJR59J6Cv\nehkKE2VRQd895JwQrPKR6vtqb1t7iuWVwc6Ps8g94XYp9oERX9WZo0cgM/OMctuu\n2OmIcdVkHJ7fMSUefSegr3oZChNlUUHfPeScEKzyker7am9be4rllcHOj7PIPeF2\nKfaBEV/VmaNHIDPzjHLbrtjpiHHVZBye3zElHn0noK96GQoTZVFB3z3knBCs8pHq\n+2pvW3uK5ZXBzo+zyD3hdin2gRFf1ZmjRyAz84xy267Y6Yhx1WQcnt8xJR59J6Cv\nehkKE2VRQd895JwQrPKR6vtqb1t7iuWVwc6Ps8g94XY=\n-----END CERTIFICATE-----\n"
+    },
+    {
+      "purpose": "stir-verification-report",
+      "party": 0,
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "21-quality-santaclarita-scottsdale-pristine-stir-verification.json",
+      "body": "{\n  \"verifier\": \"Alianza STI-VS / shaken-verify-01.alianza.example\",\n  \"timestamp\": \"2026-05-04T17:12:00.120000+00:00\",\n  \"result\": \"verified\",\n  \"attestation\": \"A\",\n  \"orig_tn\": \"+16615550142\",\n  \"dest_tn\": [\n    \"+14805550188\"\n  ]\n}"
+    },
+    {
       "type": "sip_pcap",
       "mediatype": "application/vnd.tcpdump.pcap",
       "filename": "21-quality-santaclarita-scottsdale-pristine-trace.pcap",
@@ -80,5 +125,8 @@
       "content_hash": "sha512-4357e443d164c5fb0c8a6e3416fc8e00f9c0927cea558a41a6814734ae1f75b561c17452b6c6388d20cfaa12bcda067e850e8de5a329c87bb323ec130d841276",
       "alg": "SHA-512"
     }
+  ],
+  "extensions": [
+    "sip-signaling"
   ]
 }

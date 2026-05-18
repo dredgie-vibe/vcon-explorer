@@ -7,16 +7,25 @@
     {
       "name": "Devorah Greenwald",
       "tel": "+1-212-555-0301",
+      "sip": "sip:+12125550301@alianza.example",
+      "sip_contact": "sip:+12125550301@198.51.100.20:5060",
+      "sip_user_agent": "CiscoIPPhone-8845/14.2.1",
+      "sip_display_name": "Devorah Greenwald",
       "civicaddress": {
         "locality": "New York",
         "region": "NY",
         "country": "US"
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "stir": "eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9jZXJ0LnN0aXJzaGFrZW4uYWxpYW56YS5leGFtcGxlL3N0aS1jZXJ0LnBlbSJ9.eyJhdHRlc3QiOiJCIiwiZGVzdCI6eyJ0biI6WyIxNjE3NTU1MDcxOSJdfSwiaWF0IjoxNzc3OTkxNTk4LCJvcmlnIjp7InRuIjoiMTIxMjU1NTAzMDEifSwib3JpZ2lkIjoiMTRGMzc3RUI4QUQzNUFERTg1RDZDNjVCMjMifQ.ezgx6Q0zxv__l5KqmfKSBkr_j7HCO6b4PCCeRQIbd_PYQDlMc4eG_i0x0MzzZqJGLL8xldzBaSPu7wdb1-ZCqg"
     },
     {
       "name": "Marcus O'Connell",
       "tel": "+1-617-555-0719",
+      "sip": "sip:+16175550719@alianza.example",
+      "sip_contact": "sip:+16175550719@203.0.113.20:5060",
+      "sip_user_agent": "Yealink-T58W/91.15.0.55",
+      "sip_display_name": "Marcus O'Connell",
       "civicaddress": {
         "locality": "Boston",
         "region": "MA",
@@ -37,7 +46,11 @@
       "originator": 0,
       "mediatype": "audio/x-wav",
       "disposition": "answered",
-      "metadata_only": true
+      "metadata_only": true,
+      "sip_call_id": "e4d9394d-351e-5128-80cb-8f182331dd93",
+      "sip_from_tag": "ft027c59f8",
+      "sip_to_tag": "tt029e3dd4",
+      "sip_cseq": 314159
     }
   ],
   "analysis": [
@@ -70,6 +83,38 @@
   ],
   "attachments": [
     {
+      "purpose": "sip-message-trace",
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "22-quality-nyc-boston-good-sip-trace.json",
+      "body": "{\n  \"version\": \"1.0\",\n  \"call_id\": \"e4d9394d-351e-5128-80cb-8f182331dd93\",\n  \"messages\": [\n    {\n      \"timestamp\": \"2026-05-05T14:33:18+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"INVITE\",\n      \"headers\": {\n        \"From\": \"\\\"+12125550301\\\" <sip:+12125550301@carrier.example>;tag=ft027c59f8\",\n        \"To\": \"<sip:+16175550719@northwind.example>\",\n        \"Call-ID\": \"e4d9394d-351e-5128-80cb-8f182331dd93\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+12125550301@198.51.100.20:5060>\",\n        \"Max-Forwards\": \"70\",\n        \"User-Agent\": \"CiscoIPPhone-8845/14.2.1\",\n        \"Content-Type\": \"application/sdp\",\n        \"Identity\": \"eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9jZXJ0LnN0aXJzaGFrZW4uYWxpYW56YS5leGFtcGxlL3N0aS1jZXJ0LnBlbSJ9.eyJhdHRlc3QiOiJCIiwiZGVzdCI6eyJ0biI6WyIxNjE3NTU1MDcxOSJdfSwiaWF0IjoxNzc3OTkxNTk4LCJvcmlnIjp7InRuIjoiMTIxMjU1NTAzMDEifSwib3JpZ2lkIjoiMTRGMzc3RUI4QUQzNUFERTg1RDZDNjVCMjMifQ.ezgx6Q0zxv__l5KqmfKSBkr_j7HCO6b4PCCeRQIbd_PYQDlMc4eG_i0x0MzzZqJGLL8xldzBaSPu7wdb1-ZCqg;info=<https://cert.stirshaken.alianza.example/sti-cert.pem>;alg=ES256;ppt=shaken\",\n        \"P-Asserted-Identity\": \"<sip:+12125550301@alianza.example>;party=calling\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-05T14:33:18+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 100,\n      \"status_text\": \"Trying\",\n      \"headers\": {\n        \"From\": \"\\\"+12125550301\\\" <sip:+12125550301@carrier.example>;tag=ft027c59f8\",\n        \"To\": \"<sip:+16175550719@northwind.example>\",\n        \"Call-ID\": \"e4d9394d-351e-5128-80cb-8f182331dd93\",\n        \"CSeq\": \"314159 INVITE\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-05T14:33:18+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 180,\n      \"status_text\": \"Ringing\",\n      \"headers\": {\n        \"From\": \"\\\"+12125550301\\\" <sip:+12125550301@carrier.example>;tag=ft027c59f8\",\n        \"To\": \"<sip:+16175550719@northwind.example>;tag=tt029e3dd4\",\n        \"Call-ID\": \"e4d9394d-351e-5128-80cb-8f182331dd93\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+16175550719@203.0.113.20:5060>\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-05T14:33:21+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 200,\n      \"status_text\": \"OK\",\n      \"headers\": {\n        \"From\": \"\\\"+12125550301\\\" <sip:+12125550301@carrier.example>;tag=ft027c59f8\",\n        \"To\": \"<sip:+16175550719@northwind.example>;tag=tt029e3dd4\",\n        \"Call-ID\": \"e4d9394d-351e-5128-80cb-8f182331dd93\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+16175550719@203.0.113.20:5060>\",\n        \"User-Agent\": \"Yealink-T58W/91.15.0.55\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-05T14:33:21+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"ACK\",\n      \"headers\": {\n        \"From\": \"\\\"+12125550301\\\" <sip:+12125550301@carrier.example>;tag=ft027c59f8\",\n        \"To\": \"<sip:+16175550719@northwind.example>;tag=tt029e3dd4\",\n        \"Call-ID\": \"e4d9394d-351e-5128-80cb-8f182331dd93\",\n        \"CSeq\": \"314159 ACK\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-05T14:36:26+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"BYE\",\n      \"headers\": {\n        \"From\": \"\\\"+12125550301\\\" <sip:+12125550301@carrier.example>;tag=ft027c59f8\",\n        \"To\": \"<sip:+16175550719@northwind.example>;tag=tt029e3dd4\",\n        \"Call-ID\": \"e4d9394d-351e-5128-80cb-8f182331dd93\",\n        \"CSeq\": \"314160 BYE\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-05T14:36:26+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 200,\n      \"status_text\": \"OK\",\n      \"headers\": {\n        \"From\": \"\\\"+12125550301\\\" <sip:+12125550301@carrier.example>;tag=ft027c59f8\",\n        \"To\": \"<sip:+16175550719@northwind.example>;tag=tt029e3dd4\",\n        \"Call-ID\": \"e4d9394d-351e-5128-80cb-8f182331dd93\",\n        \"CSeq\": \"314160 BYE\"\n      }\n    }\n  ]\n}"
+    },
+    {
+      "purpose": "stir-certificate",
+      "party": 0,
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/pem-certificate-chain",
+      "encoding": "none",
+      "filename": "22-quality-nyc-boston-good-stir-cert-chain.pem",
+      "body": "-----BEGIN CERTIFICATE-----\nTAKMmX0rTGnVHkW6U88Mn8El9Hf608PGNPYaa9AmeXfr92GG7sTXCB9AWZJt7RG0\nbo+qmjIpeyrKn8WLFJwC1EwCjJl9K0xp1R5FulPPDJ/BJfR3+tPDxjT2GmvQJnl3\n6/dhhu7E1wgfQFmSbe0RtG6PqpoyKXsqyp/FixScAtRMAoyZfStMadUeRbpTzwyf\nwSX0d/rTw8Y09hpr0CZ5d+v3YYbuxNcIH0BZkm3tEbRuj6qaMil7KsqfxYsUnALU\nTAKMmX0rTGnVHkW6U88Mn8El9Hf608PGNPYaa9AmeXfr92GG7sTXCB9AWZJt7RG0\nbo+qmjIpeyrKn8WLFJwC1EwCjJl9K0xp1R5FulPPDJ/BJfR3+tPDxjT2GmvQJnl3\n6/dhhu7E1wgfQFmSbe0RtG6PqpoyKXsqyp/FixScAtRMAoyZfStMadUeRbpTzwyf\nwSX0d/rTw8Y09hpr0CZ5d+v3YYbuxNcIH0BZkm3tEbRuj6qaMil7KsqfxYsUnALU\nTAKMmX0rTGnVHkW6U88Mn8El9Hf608PGNPYaa9AmeXfr92GG7sTXCB9AWZJt7RG0\nbo+qmjIpeyrKn8WLFJwC1EwCjJl9K0xp1R5FulPPDJ/BJfR3+tPDxjT2GmvQJnl3\n6/dhhu7E1wgfQFmSbe0RtG6PqpoyKXsqyp/FixScAtQ=\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\n7Y/cZGE05WfFUJndILntdaShGNtfxQiI4gEwdgcKfEguexQRF/xp4JSMbPakA6xJ\nY+vEDkRFypzGiC2lp8ZlN+2P3GRhNOVnxVCZ3SC57XWkoRjbX8UIiOIBMHYHCnxI\nLnsUERf8aeCUjGz2pAOsSWPrxA5ERcqcxogtpafGZTftj9xkYTTlZ8VQmd0gue11\npKEY21/FCIjiATB2Bwp8SC57FBEX/GnglIxs9qQDrElj68QOREXKnMaILaWnxmU3\n7Y/cZGE05WfFUJndILntdaShGNtfxQiI4gEwdgcKfEguexQRF/xp4JSMbPakA6xJ\nY+vEDkRFypzGiC2lp8ZlN+2P3GRhNOVnxVCZ3SC57XWkoRjbX8UIiOIBMHYHCnxI\nLnsUERf8aeCUjGz2pAOsSWPrxA5ERcqcxogtpafGZTftj9xkYTTlZ8VQmd0gue11\npKEY21/FCIjiATB2Bwp8SC57FBEX/GnglIxs9qQDrElj68QOREXKnMaILaWnxmU3\n7Y/cZGE05WfFUJndILntdaShGNtfxQiI4gEwdgcKfEguexQRF/xp4JSMbPakA6xJ\nY+vEDkRFypzGiC2lp8ZlN+2P3GRhNOVnxVCZ3SC57XWkoRjbX8UIiOIBMHYHCnxI\nLnsUERf8aeCUjGz2pAOsSWPrxA5ERcqcxogtpafGZTc=\n-----END CERTIFICATE-----\n"
+    },
+    {
+      "purpose": "stir-verification-report",
+      "party": 0,
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "22-quality-nyc-boston-good-stir-verification.json",
+      "body": "{\n  \"verifier\": \"Alianza STI-VS / shaken-verify-01.alianza.example\",\n  \"timestamp\": \"2026-05-05T14:33:18.120000+00:00\",\n  \"result\": \"verified\",\n  \"attestation\": \"B\",\n  \"orig_tn\": \"+12125550301\",\n  \"dest_tn\": [\n    \"+16175550719\"\n  ]\n}"
+    },
+    {
       "type": "sip_pcap",
       "mediatype": "application/vnd.tcpdump.pcap",
       "filename": "22-quality-nyc-boston-good-trace.pcap",
@@ -80,5 +125,8 @@
       "content_hash": "sha512-592436ca085a2db3d51aa260fa80d4d5a8b1b3c654dc64b48089f9b16f09ef03230e13be21910742069ba5268f4c29f37b2c66a4c418f78d7dc1046d220338d9",
       "alg": "SHA-512"
     }
+  ],
+  "extensions": [
+    "sip-signaling"
   ]
 }

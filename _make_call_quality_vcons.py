@@ -13,11 +13,210 @@ Outputs:
   media/<slug>-trace.pcap
 """
 
-import os, json, struct, hashlib, uuid
+import os, json, struct, hashlib, uuid, base64
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NS   = uuid.UUID("11111111-2222-3333-4444-555555555555")
+
+
+# -------------------------------------------------------------------
+# draft-howe-vcon-sip-signaling helpers
+# -------------------------------------------------------------------
+# These helpers build the SIP signaling + STIR/SHAKEN data per the
+# draft-howe-vcon-sip-signaling-00 layout:
+#   * new optional parameters on Party Objects
+#     (sip, stir, sip_contact, sip_user_agent, sip_display_name)
+#   * new optional parameters on Dialog Objects
+#     (sip_call_id, sip_from_tag, sip_to_tag, sip_cseq)
+#   * Attachment Objects with `purpose` values from the draft
+#     (sip-message-trace, stir-certificate, stir-verification-report)
+#   * "sip-signaling" included in the vCon `extensions` array.
+
+def b64u(b: bytes) -> str:
+    """RFC 7515 / RFC 4648 base64url, no padding."""
+    return base64.urlsafe_b64encode(b).rstrip(b"=").decode("ascii")
+
+def b64u_json(obj) -> str:
+    return b64u(json.dumps(obj, separators=(",", ":"), sort_keys=True).encode("utf-8"))
+
+def sip_identifiers(p):
+    """Derive the SIP dialog identifiers from a profile. Kept aligned with
+    the pcap generator so the call_id / tags in the vCon match the pcap."""
+    return {
+        "call_id":  f"{uuid.uuid5(NS, p['slug']+':callid')}",
+        "from_tag": f"ft{p['idx']:02d}{uuid.uuid5(NS, p['slug']+':ft').hex[:6]}",
+        "to_tag":   f"tt{p['idx']:02d}{uuid.uuid5(NS, p['slug']+':tt').hex[:6]}",
+        "cseq":     314159,
+        "branch":   f"z9hG4bK{uuid.uuid5(NS, p['slug']+':br').hex[:8]}",
+    }
+
+def passport_compact(p, attest_level):
+    """Build a deterministic but realistic SHAKEN PASSporT (RFC 8588) as a
+    JWS Compact Serialization string. Header + payload are real base64url
+    JSON; the signature is a deterministic 64-byte digest stand-in.
+    Producers MUST NOT trust this as a verifiable PASSporT — this is demo
+    data — but the structure conforms to RFC 8225 / RFC 8588."""
+    caller_tn = p["caller"]["tel"].replace("-", "").replace(" ", "")
+    callee_tn = p["callee"]["tel"].replace("-", "").replace(" ", "")
+    iat       = int(p["start"].timestamp())
+    origid    = uuid.uuid5(NS, p["slug"]+":origid").hex[:26].upper()
+
+    header = {
+        "alg": "ES256",
+        "ppt": "shaken",
+        "typ": "passport",
+        "x5u": "https://cert.stirshaken.alianza.example/sti-cert.pem",
+    }
+    payload = {
+        "attest": attest_level,
+        "dest":   {"tn": [callee_tn.lstrip("+")]},
+        "iat":    iat,
+        "orig":   {"tn": caller_tn.lstrip("+")},
+        "origid": origid,
+    }
+    h_b64 = b64u_json(header)
+    p_b64 = b64u_json(payload)
+    sig   = hashlib.sha512((h_b64 + "." + p_b64).encode("ascii")).digest()[:64]
+    return f"{h_b64}.{p_b64}.{b64u(sig)}"
+
+def stir_cert_chain_pem(p):
+    """Synthesize an illustrative PEM certificate chain for the SHAKEN
+    signing key + STI-CA. Bodies are deterministic base64 noise — enough
+    to make `application/pem-certificate-chain` render correctly in
+    Wireshark / openssl-x509-style viewers without being a real cert."""
+    seed_leaf = hashlib.sha512((p["slug"]+":leaf-cert").encode()).digest() * 8
+    seed_ca   = hashlib.sha512((p["slug"]+":ca-cert").encode()).digest()   * 8
+    def pem(label, raw):
+        b = base64.b64encode(raw[:600]).decode("ascii")
+        wrapped = "\n".join(b[i:i+64] for i in range(0, len(b), 64))
+        return f"-----BEGIN {label}-----\n{wrapped}\n-----END {label}-----\n"
+    return pem("CERTIFICATE", seed_leaf) + pem("CERTIFICATE", seed_ca)
+
+def build_sip_message_trace(p, sip_ids, slug):
+    """sip-message-trace attachment (application/json) — INVITE / 100 /
+    180 / 200 / ACK / BYE for dialog 0. Headers carry the Identity header
+    when the caller has a populated `stir` party parameter."""
+    caller_tn = p["caller"]["tel"].replace("-", "").replace(" ", "")
+    callee_tn = p["callee"]["tel"].replace("-", "").replace(" ", "")
+    caller_uri = f"sip:{caller_tn}@carrier.example"
+    callee_uri = f"sip:{callee_tn}@northwind.example"
+    t0     = p["start"]
+    pdd_ms = p["quality"].get("pdd_ms", 450)
+    ring_ms_total  = pdd_ms + 3420
+    answer_offset  = ring_ms_total
+    sip_sig = p["sip"]
+
+    def ts(ms): return (t0 + timedelta(milliseconds=ms)).replace(microsecond=(ms%1)*1000).isoformat()
+
+    invite_headers = {
+        "From": f"\"{caller_tn}\" <{caller_uri}>;tag={sip_ids['from_tag']}",
+        "To":   f"<{callee_uri}>",
+        "Call-ID": sip_ids["call_id"],
+        "CSeq":    f"{sip_ids['cseq']} INVITE",
+        "Contact": f"<sip:{caller_tn}@{p['caller']['ip_str']}:5060>",
+        "Max-Forwards": "70",
+        "User-Agent":   p["caller"]["user_agent"],
+        "Content-Type": "application/sdp",
+    }
+    if sip_sig.get("identity_header"):
+        invite_headers["Identity"] = sip_sig["identity_header"]
+    if sip_sig.get("p_asserted_identity"):
+        invite_headers["P-Asserted-Identity"] = sip_sig["p_asserted_identity"]
+
+    final_headers = {
+        "From": f"\"{caller_tn}\" <{caller_uri}>;tag={sip_ids['from_tag']}",
+        "To":   f"<{callee_uri}>;tag={sip_ids['to_tag']}",
+        "Call-ID": sip_ids["call_id"],
+        "CSeq":    f"{sip_ids['cseq']} INVITE",
+        "Contact": f"<sip:{callee_tn}@{p['callee']['ip_str']}:5060>",
+        "User-Agent": p["callee"]["user_agent"],
+    }
+    bye_headers = {
+        "From": f"\"{caller_tn}\" <{caller_uri}>;tag={sip_ids['from_tag']}",
+        "To":   f"<{callee_uri}>;tag={sip_ids['to_tag']}",
+        "Call-ID": sip_ids["call_id"],
+        "CSeq":    f"{sip_ids['cseq']+1} BYE",
+    }
+    bye_ok_headers = dict(bye_headers)
+
+    trace = {
+        "version":  "1.0",
+        "call_id":  sip_ids["call_id"],
+        "messages": [
+            {"timestamp": ts(0), "direction": "sent",     "party": 0, "method": "INVITE",
+             "headers":   invite_headers},
+            {"timestamp": ts(12), "direction": "received", "party": 1,
+             "status_code": 100, "status_text": "Trying",
+             "headers":   {k: invite_headers[k] for k in ("From","To","Call-ID","CSeq")}},
+            {"timestamp": ts(pdd_ms), "direction": "received", "party": 1,
+             "status_code": 180, "status_text": "Ringing",
+             "headers":   {k: final_headers[k] for k in ("From","To","Call-ID","CSeq","Contact")}},
+            {"timestamp": ts(answer_offset), "direction": "received", "party": 1,
+             "status_code": 200, "status_text": "OK",
+             "headers":   final_headers},
+            {"timestamp": ts(answer_offset + 10), "direction": "sent", "party": 0, "method": "ACK",
+             "headers":   {k: final_headers[k] for k in ("From","To","Call-ID")} | {"CSeq": f"{sip_ids['cseq']} ACK"}},
+            {"timestamp": ts(int(answer_offset + p["duration_s"]*1000)),
+             "direction": "sent", "party": 0, "method": "BYE",
+             "headers":   bye_headers},
+            {"timestamp": ts(int(answer_offset + p["duration_s"]*1000) + 10),
+             "direction": "received", "party": 1,
+             "status_code": 200, "status_text": "OK",
+             "headers":   bye_ok_headers},
+        ],
+    }
+    return {
+        "purpose":   "sip-message-trace",
+        "dialog":    [0],
+        "mediatype": "application/json",
+        "encoding":  "json",
+        "filename":  f"{slug}-sip-trace.json",
+        "body":      json.dumps(trace, indent=2),
+    }
+
+def build_stir_certificate(p, slug):
+    """stir-certificate attachment (application/pem-certificate-chain)
+    bound to party 0 (the calling party whose `stir` parameter this
+    chain validates)."""
+    return {
+        "purpose":   "stir-certificate",
+        "party":     0,
+        "dialog":    [0],
+        "mediatype": "application/pem-certificate-chain",
+        "encoding":  "none",
+        "filename":  f"{slug}-stir-cert-chain.pem",
+        "body":      stir_cert_chain_pem(p),
+    }
+
+def build_stir_verification_report(p, slug):
+    """stir-verification-report attachment (application/json) — the
+    result of running PASSporT verification against the Identity header."""
+    sip_sig = p["sip"]
+    caller_tn = p["caller"]["tel"].replace("-", "").replace(" ", "")
+    callee_tn = p["callee"]["tel"].replace("-", "").replace(" ", "")
+    report = {
+        "verifier":    "Alianza STI-VS / shaken-verify-01.alianza.example",
+        "timestamp":   (p["start"] + timedelta(milliseconds=120)).isoformat(),
+        "result":      sip_sig["result"],           # verified | failed | no-signature | stale | certificate-error
+        "attestation": sip_sig["attestation"],      # "A" | "B" | "C" | None
+        "orig_tn":     caller_tn,
+        "dest_tn":     [callee_tn],
+    }
+    # `attestation` MUST be omitted (not None) when there is no signature.
+    if report["attestation"] is None:
+        report.pop("attestation")
+    if sip_sig.get("reason"):
+        report["reason"] = sip_sig["reason"]
+    return {
+        "purpose":   "stir-verification-report",
+        "party":     0,
+        "dialog":    [0],
+        "mediatype": "application/json",
+        "encoding":  "json",
+        "filename":  f"{slug}-stir-verification.json",
+        "body":      json.dumps(report, indent=2),
+    }
 
 # -------------------------------------------------------------------
 # pcap helpers (SIP + RTP packets, IPv4 + UDP + Ethernet)
@@ -227,14 +426,22 @@ PROFILES = [
         "subject": "Santa Clarita CA → Scottsdale AZ — pristine line",
         "caller": {"name":"Mariana Velasco",  "tel":"+1-661-555-0142", "ip":[198,51,100,10],
                    "ip_str":"198.51.100.10",  "civic": loc("Santa Clarita","CA","US"),
-                   "tz":"America/Los_Angeles"},
+                   "tz":"America/Los_Angeles",
+                   "user_agent":"Alianza-CCaaS-Edge/4.2.1 (sbc-core-01.alianza.example)"},
         "callee": {"name":"Trent Halverson",  "tel":"+1-480-555-0188", "ip":[203,0,113,10],
                    "ip_str":"203.0.113.10",   "civic": loc("Scottsdale","AZ","US"),
-                   "tz":"America/Phoenix"},
+                   "tz":"America/Phoenix",
+                   "user_agent":"PolycomVVX-VVX_450-UA/6.4.6.1923"},
         "start":      datetime(2026, 5, 4, 17, 12,  0, tzinfo=timezone.utc),
         "duration_s": 392.7,
         "codec":      "G722",
         "loss_pattern": set(),  # no loss
+        "sip": {
+            "result":             "verified",
+            "attestation":        "A",
+            "p_asserted_identity":"<sip:+16615550142@alianza.example>;party=calling",
+            "verstat_friendly":   "TN-Validation-Passed-A",
+        },
         "quality": {
             "mos": 4.42, "r_factor": 92.0,
             "concealed_seconds": 0.0,
@@ -255,14 +462,22 @@ PROFILES = [
         "subject": "Manhattan NY → Boston MA — good narrowband",
         "caller": {"name":"Devorah Greenwald", "tel":"+1-212-555-0301", "ip":[198,51,100,20],
                    "ip_str":"198.51.100.20",   "civic": loc("New York","NY","US"),
-                   "tz":"America/New_York"},
+                   "tz":"America/New_York",
+                   "user_agent":"CiscoIPPhone-8845/14.2.1"},
         "callee": {"name":"Marcus O'Connell",  "tel":"+1-617-555-0719", "ip":[203,0,113,20],
                    "ip_str":"203.0.113.20",    "civic": loc("Boston","MA","US"),
-                   "tz":"America/New_York"},
+                   "tz":"America/New_York",
+                   "user_agent":"Yealink-T58W/91.15.0.55"},
         "start":      datetime(2026, 5, 5, 14, 33, 18, tzinfo=timezone.utc),
         "duration_s": 184.2,
         "codec":      "G711U",
         "loss_pattern": {7, 13},
+        "sip": {
+            "result":             "verified",
+            "attestation":        "B",
+            "p_asserted_identity":"<sip:+12125550301@alianza.example>;party=calling",
+            "verstat_friendly":   "TN-Validation-Passed-B",
+        },
         "quality": {
             "mos": 4.08, "r_factor": 84.6,
             "concealed_seconds": 1.2,
@@ -283,14 +498,22 @@ PROFILES = [
         "subject": "Chicago IL → Denver CO — degraded (jitter+loss)",
         "caller": {"name":"Solomon Patel",   "tel":"+1-312-555-0466", "ip":[198,51,100,30],
                    "ip_str":"198.51.100.30", "civic": loc("Chicago","IL","US"),
-                   "tz":"America/Chicago"},
+                   "tz":"America/Chicago",
+                   "user_agent":"Alianza-CCaaS-Edge/4.2.1 (sbc-core-02.alianza.example)"},
         "callee": {"name":"Camila Riviera",  "tel":"+1-720-555-0210", "ip":[203,0,113,30],
                    "ip_str":"203.0.113.30",  "civic": loc("Denver","CO","US"),
-                   "tz":"America/Denver"},
+                   "tz":"America/Denver",
+                   "user_agent":"Bria5/5.6.4 (Windows)"},
         "start":      datetime(2026, 5, 6,  9, 47,  5, tzinfo=timezone.utc),
         "duration_s": 612.4,
         "codec":      "OPUS",
         "loss_pattern": {3, 4, 9, 10, 17, 21, 22},
+        "sip": {
+            "result":             "verified",
+            "attestation":        "A",
+            "p_asserted_identity":"<sip:+13125550466@alianza.example>;party=calling",
+            "verstat_friendly":   "TN-Validation-Passed-A",
+        },
         "quality": {
             "mos": 3.52, "r_factor": 70.1,
             "concealed_seconds": 8.3,
@@ -313,14 +536,26 @@ PROFILES = [
         "subject": "London → Tokyo — high-latency international",
         "caller": {"name":"Niamh Ó Briain",   "tel":"+44-20-7946-0123", "ip":[198,51,100,40],
                    "ip_str":"198.51.100.40", "civic": loc("London","England","GB"),
-                   "tz":"Europe/London"},
+                   "tz":"Europe/London",
+                   "user_agent":"BT-Cloud-Voice/3.8.2 (GBR-LON-IBX)"},
         "callee": {"name":"Aiko Tanaka",       "tel":"+81-3-5555-1234",  "ip":[203,0,113,40],
                    "ip_str":"203.0.113.40",   "civic": loc("Tokyo","Tokyo","JP"),
-                   "tz":"Asia/Tokyo"},
+                   "tz":"Asia/Tokyo",
+                   "user_agent":"NTT-IP-Phone/2.1.7"},
         "start":      datetime(2026, 5, 7, 11,  4, 12, tzinfo=timezone.utc),
         "duration_s": 248.0,
         "codec":      "G729",
         "loss_pattern": {5, 11, 18},
+        "sip": {
+            # International inbound — no STIR/SHAKEN: the UK originating
+            # carrier does not participate in the US ATIS-1000074 framework,
+            # so the INVITE arrives without an Identity header.
+            "result":             "no-signature",
+            "attestation":        None,
+            "p_asserted_identity":None,
+            "reason":             "INVITE received without Identity header (international origination)",
+            "verstat_friendly":   "No-TN-Validation",
+        },
         "quality": {
             "mos": 2.91, "r_factor": 58.4,
             "concealed_seconds": 5.1,
@@ -341,14 +576,26 @@ PROFILES = [
         "subject": "Atlanta GA → Miami FL — heavy burst loss",
         "caller": {"name":"Tyrese Rutherford", "tel":"+1-404-555-0922", "ip":[198,51,100,50],
                    "ip_str":"198.51.100.50",   "civic": loc("Atlanta","GA","US"),
-                   "tz":"America/New_York"},
+                   "tz":"America/New_York",
+                   "user_agent":"Sangoma-S705/2.4.6 (sangoma-pbx-04.alianza.example)"},
         "callee": {"name":"Renata Aguilar",    "tel":"+1-305-555-0501", "ip":[203,0,113,50],
                    "ip_str":"203.0.113.50",    "civic": loc("Miami","FL","US"),
-                   "tz":"America/New_York"},
+                   "tz":"America/New_York",
+                   "user_agent":"Grandstream-GXP2170/1.0.11.108"},
         "start":      datetime(2026, 5, 8, 21, 19, 41, tzinfo=timezone.utc),
         "duration_s": 158.7,
         "codec":      "G722",
         "loss_pattern": {2,3,4,5, 11,12,13, 19,20,21,22},
+        "sip": {
+            # Identity header present, but verification failed at the
+            # terminating SBC — the leaf certificate is signed by a CA
+            # outside the configured STI-PA trust list.
+            "result":             "failed",
+            "attestation":        "B",
+            "p_asserted_identity":"<sip:+14045550922@alianza.example>;party=calling",
+            "reason":             "Certificate chain rejected: issuer not in STI-PA trust list",
+            "verstat_friendly":   "TN-Validation-Failed",
+        },
         "quality": {
             "mos": 2.41, "r_factor": 47.8,
             "concealed_seconds": 19.4,
@@ -530,23 +777,80 @@ def main():
         with open(pcap_path,"rb") as f:
             pcap_hash = fake_hash(f.read())
 
-        # 2. vCon
+        # 2. SIP signaling + STIR/SHAKEN data (draft-howe-vcon-sip-signaling-00)
+        sip_ids = sip_identifiers(p)
+        sip_sig = p["sip"]
+        attest  = sip_sig["attestation"]   # "A" | "B" | "C" | None
+        # PASSporT compact JWS — only populated when the call carried a
+        # signed Identity header. (The London→Tokyo international call
+        # has no PASSporT at all.)
+        passport_jws = passport_compact(p, attest) if attest else None
+        # Compact-form Identity header value (per RFC 8224 §4.1 the
+        # `info` parameter references the cert URL and `ppt=shaken`):
+        identity_header_value = (
+            f'{passport_jws};info=<https://cert.stirshaken.alianza.example/sti-cert.pem>;alg=ES256;ppt=shaken'
+            if passport_jws else None
+        )
+        # Make the computed Identity header available to the message-trace
+        # builder so the INVITE row carries it verbatim.
+        p["sip"]["identity_header"] = identity_header_value
+
+        # 3. vCon — parties get the new SIP/STIR parameters, dialog gets
+        # the SIP dialog identifiers, and the SIP/STIR attachments sit
+        # alongside the pcap.
+        def make_party_with_sip(party_def, idx):
+            tn = party_def["tel"].replace("-", "").replace(" ", "")
+            base = {
+                "name":            party_def["name"],
+                "tel":             party_def["tel"],
+                "sip":             f"sip:{tn}@alianza.example",
+                "sip_contact":     f"sip:{tn}@{party_def['ip_str']}:5060",
+                "sip_user_agent":  party_def["user_agent"],
+                "sip_display_name":party_def["name"],
+                "civicaddress":    party_def["civic"],
+                "timezone":        party_def["tz"],
+            }
+            # Calling party gets the PASSporT in its `stir` parameter
+            # (compact JWS form, per draft-howe-vcon-sip-signaling §7.1
+            # and RFC 8225). The terminating party never has a PASSporT.
+            if idx == 0 and passport_jws:
+                base["stir"] = passport_jws
+            return base
+
+        parties = [make_party_with_sip(p["caller"], 0),
+                   make_party_with_sip(p["callee"], 1)]
+
+        dialog = {
+            "type":          "recording",
+            "start":         iso(p["start"]),
+            "duration":      p["duration_s"],
+            "parties":       [0, 1],
+            "originator":    0,
+            "mediatype":     "audio/x-wav",
+            "disposition":   "answered",
+            "metadata_only": True,
+            # draft-howe-vcon-sip-signaling §5: SIP dialog identifiers.
+            "sip_call_id":   sip_ids["call_id"],
+            "sip_from_tag":  sip_ids["from_tag"],
+            "sip_to_tag":    sip_ids["to_tag"],
+            "sip_cseq":      sip_ids["cseq"],
+        }
+
+        # SIP/STIR attachments. The certificate attachment is only
+        # included when a signature was actually presented (verified or
+        # failed) — `no-signature` skips it.
+        sip_attachments = [build_sip_message_trace(p, sip_ids, p["slug"])]
+        if sip_sig["result"] != "no-signature":
+            sip_attachments.append(build_stir_certificate(p, p["slug"]))
+        sip_attachments.append(build_stir_verification_report(p, p["slug"]))
+
         vcon = {
             "vcon": "0.0.2",
             "uuid": str(uuid.uuid5(NS, p["slug"])),
             "created_at": iso(p["start"] + timedelta(minutes=3)),
             "subject":    p["subject"],
-            "parties": [make_party(p["caller"]), make_party(p["callee"])],
-            "dialog": [{
-                "type":        "recording",
-                "start":       iso(p["start"]),
-                "duration":    p["duration_s"],
-                "parties":     [0, 1],
-                "originator":  0,
-                "mediatype":   "audio/x-wav",
-                "disposition": "answered",
-                "metadata_only": True,  # informational; tells the dashboard to skip the player
-            }],
+            "parties":    parties,
+            "dialog":     [dialog],
             "analysis": [
                 {
                     "type":      "call_quality",
@@ -561,7 +865,7 @@ def main():
                 },
                 build_cdr(p, pcap_filename),
             ],
-            "attachments": [{
+            "attachments": sip_attachments + [{
                 "type":         "sip_pcap",
                 "mediatype":    "application/vnd.tcpdump.pcap",
                 "filename":     pcap_filename,
@@ -570,14 +874,16 @@ def main():
                 "content_hash": pcap_hash,
                 "alg":          "SHA-512",
             }],
+            "extensions": ["sip-signaling"],
         }
 
         # write JSON
         json_filename = f"vcon-{p['slug']}.json"
         with open(os.path.join(HERE, json_filename), "w") as f:
             json.dump(vcon, f, indent=2)
-        outputs.append((json_filename, pcap_filename, size, npkts, p["quality"]["mos"]))
-        print(f"  wrote {json_filename:50s}  pcap {size:5d}b ({npkts:2d} pkts)  MoS {p['quality']['mos']}")
+        verstat = sip_sig["verstat_friendly"]
+        outputs.append((json_filename, pcap_filename, size, npkts, p["quality"]["mos"], verstat))
+        print(f"  wrote {json_filename:50s}  pcap {size:5d}b ({npkts:2d} pkts)  MoS {p['quality']['mos']:.2f}  STIR {verstat}")
 
     print(f"\nGenerated {len(outputs)} vCons + {len(outputs)} pcaps.")
     print("Now run:  python3 _index.py   to refresh index.json")

@@ -7,16 +7,25 @@
     {
       "name": "Tyrese Rutherford",
       "tel": "+1-404-555-0922",
+      "sip": "sip:+14045550922@alianza.example",
+      "sip_contact": "sip:+14045550922@198.51.100.50:5060",
+      "sip_user_agent": "Sangoma-S705/2.4.6 (sangoma-pbx-04.alianza.example)",
+      "sip_display_name": "Tyrese Rutherford",
       "civicaddress": {
         "locality": "Atlanta",
         "region": "GA",
         "country": "US"
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "stir": "eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9jZXJ0LnN0aXJzaGFrZW4uYWxpYW56YS5leGFtcGxlL3N0aS1jZXJ0LnBlbSJ9.eyJhdHRlc3QiOiJCIiwiZGVzdCI6eyJ0biI6WyIxMzA1NTU1MDUwMSJdfSwiaWF0IjoxNzc4Mjc1MTgxLCJvcmlnIjp7InRuIjoiMTQwNDU1NTA5MjIifSwib3JpZ2lkIjoiMDczOUUwNTFFOUE3NUIxODhDQzcwRDIwNTQifQ.x7QCz_EklQ_3D36irKIcCfehAJADermE3Ihxhb6cxyAWCAzVUUqElBbCJbcwXVsnchi9y5m-uIxEeeVxUbFSEA"
     },
     {
       "name": "Renata Aguilar",
       "tel": "+1-305-555-0501",
+      "sip": "sip:+13055550501@alianza.example",
+      "sip_contact": "sip:+13055550501@203.0.113.50:5060",
+      "sip_user_agent": "Grandstream-GXP2170/1.0.11.108",
+      "sip_display_name": "Renata Aguilar",
       "civicaddress": {
         "locality": "Miami",
         "region": "FL",
@@ -37,7 +46,11 @@
       "originator": 0,
       "mediatype": "audio/x-wav",
       "disposition": "answered",
-      "metadata_only": true
+      "metadata_only": true,
+      "sip_call_id": "6dcca639-5d29-50e3-895f-9c6e032e23a9",
+      "sip_from_tag": "ft05f3fc1b",
+      "sip_to_tag": "tt05fa8f16",
+      "sip_cseq": 314159
     }
   ],
   "analysis": [
@@ -70,6 +83,38 @@
   ],
   "attachments": [
     {
+      "purpose": "sip-message-trace",
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "25-quality-atlanta-miami-burst-loss-sip-trace.json",
+      "body": "{\n  \"version\": \"1.0\",\n  \"call_id\": \"6dcca639-5d29-50e3-895f-9c6e032e23a9\",\n  \"messages\": [\n    {\n      \"timestamp\": \"2026-05-08T21:19:41+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"INVITE\",\n      \"headers\": {\n        \"From\": \"\\\"+14045550922\\\" <sip:+14045550922@carrier.example>;tag=ft05f3fc1b\",\n        \"To\": \"<sip:+13055550501@northwind.example>\",\n        \"Call-ID\": \"6dcca639-5d29-50e3-895f-9c6e032e23a9\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+14045550922@198.51.100.50:5060>\",\n        \"Max-Forwards\": \"70\",\n        \"User-Agent\": \"Sangoma-S705/2.4.6 (sangoma-pbx-04.alianza.example)\",\n        \"Content-Type\": \"application/sdp\",\n        \"Identity\": \"eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9jZXJ0LnN0aXJzaGFrZW4uYWxpYW56YS5leGFtcGxlL3N0aS1jZXJ0LnBlbSJ9.eyJhdHRlc3QiOiJCIiwiZGVzdCI6eyJ0biI6WyIxMzA1NTU1MDUwMSJdfSwiaWF0IjoxNzc4Mjc1MTgxLCJvcmlnIjp7InRuIjoiMTQwNDU1NTA5MjIifSwib3JpZ2lkIjoiMDczOUUwNTFFOUE3NUIxODhDQzcwRDIwNTQifQ.x7QCz_EklQ_3D36irKIcCfehAJADermE3Ihxhb6cxyAWCAzVUUqElBbCJbcwXVsnchi9y5m-uIxEeeVxUbFSEA;info=<https://cert.stirshaken.alianza.example/sti-cert.pem>;alg=ES256;ppt=shaken\",\n        \"P-Asserted-Identity\": \"<sip:+14045550922@alianza.example>;party=calling\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-08T21:19:41+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 100,\n      \"status_text\": \"Trying\",\n      \"headers\": {\n        \"From\": \"\\\"+14045550922\\\" <sip:+14045550922@carrier.example>;tag=ft05f3fc1b\",\n        \"To\": \"<sip:+13055550501@northwind.example>\",\n        \"Call-ID\": \"6dcca639-5d29-50e3-895f-9c6e032e23a9\",\n        \"CSeq\": \"314159 INVITE\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-08T21:19:41+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 180,\n      \"status_text\": \"Ringing\",\n      \"headers\": {\n        \"From\": \"\\\"+14045550922\\\" <sip:+14045550922@carrier.example>;tag=ft05f3fc1b\",\n        \"To\": \"<sip:+13055550501@northwind.example>;tag=tt05fa8f16\",\n        \"Call-ID\": \"6dcca639-5d29-50e3-895f-9c6e032e23a9\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+13055550501@203.0.113.50:5060>\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-08T21:19:44+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 200,\n      \"status_text\": \"OK\",\n      \"headers\": {\n        \"From\": \"\\\"+14045550922\\\" <sip:+14045550922@carrier.example>;tag=ft05f3fc1b\",\n        \"To\": \"<sip:+13055550501@northwind.example>;tag=tt05fa8f16\",\n        \"Call-ID\": \"6dcca639-5d29-50e3-895f-9c6e032e23a9\",\n        \"CSeq\": \"314159 INVITE\",\n        \"Contact\": \"<sip:+13055550501@203.0.113.50:5060>\",\n        \"User-Agent\": \"Grandstream-GXP2170/1.0.11.108\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-08T21:19:44+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"ACK\",\n      \"headers\": {\n        \"From\": \"\\\"+14045550922\\\" <sip:+14045550922@carrier.example>;tag=ft05f3fc1b\",\n        \"To\": \"<sip:+13055550501@northwind.example>;tag=tt05fa8f16\",\n        \"Call-ID\": \"6dcca639-5d29-50e3-895f-9c6e032e23a9\",\n        \"CSeq\": \"314159 ACK\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-08T21:22:23+00:00\",\n      \"direction\": \"sent\",\n      \"party\": 0,\n      \"method\": \"BYE\",\n      \"headers\": {\n        \"From\": \"\\\"+14045550922\\\" <sip:+14045550922@carrier.example>;tag=ft05f3fc1b\",\n        \"To\": \"<sip:+13055550501@northwind.example>;tag=tt05fa8f16\",\n        \"Call-ID\": \"6dcca639-5d29-50e3-895f-9c6e032e23a9\",\n        \"CSeq\": \"314160 BYE\"\n      }\n    },\n    {\n      \"timestamp\": \"2026-05-08T21:22:23+00:00\",\n      \"direction\": \"received\",\n      \"party\": 1,\n      \"status_code\": 200,\n      \"status_text\": \"OK\",\n      \"headers\": {\n        \"From\": \"\\\"+14045550922\\\" <sip:+14045550922@carrier.example>;tag=ft05f3fc1b\",\n        \"To\": \"<sip:+13055550501@northwind.example>;tag=tt05fa8f16\",\n        \"Call-ID\": \"6dcca639-5d29-50e3-895f-9c6e032e23a9\",\n        \"CSeq\": \"314160 BYE\"\n      }\n    }\n  ]\n}"
+    },
+    {
+      "purpose": "stir-certificate",
+      "party": 0,
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/pem-certificate-chain",
+      "encoding": "none",
+      "filename": "25-quality-atlanta-miami-burst-loss-stir-cert-chain.pem",
+      "body": "-----BEGIN CERTIFICATE-----\n7eDjn54oe/2y+Twtks5a/GeoHiiMX5tGRgimGJmsiAAStIlaqDsuyfxpnfKrgaqB\nAJgSnrNmBesM466B8GmPy+3g45+eKHv9svk8LZLOWvxnqB4ojF+bRkYIphiZrIgA\nErSJWqg7Lsn8aZ3yq4GqgQCYEp6zZgXrDOOugfBpj8vt4OOfnih7/bL5PC2Szlr8\nZ6geKIxfm0ZGCKYYmayIABK0iVqoOy7J/Gmd8quBqoEAmBKes2YF6wzjroHwaY/L\n7eDjn54oe/2y+Twtks5a/GeoHiiMX5tGRgimGJmsiAAStIlaqDsuyfxpnfKrgaqB\nAJgSnrNmBesM466B8GmPy+3g45+eKHv9svk8LZLOWvxnqB4ojF+bRkYIphiZrIgA\nErSJWqg7Lsn8aZ3yq4GqgQCYEp6zZgXrDOOugfBpj8vt4OOfnih7/bL5PC2Szlr8\nZ6geKIxfm0ZGCKYYmayIABK0iVqoOy7J/Gmd8quBqoEAmBKes2YF6wzjroHwaY/L\n7eDjn54oe/2y+Twtks5a/GeoHiiMX5tGRgimGJmsiAAStIlaqDsuyfxpnfKrgaqB\nAJgSnrNmBesM466B8GmPy+3g45+eKHv9svk8LZLOWvxnqB4ojF+bRkYIphiZrIgA\nErSJWqg7Lsn8aZ3yq4GqgQCYEp6zZgXrDOOugfBpj8s=\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nh6unEAYYjmJdREnabv/dVP7ZUSBS9g4zb+XKBagTT0MJYvmjD3qn/J6LHFCWyhd0\nhkUsxchsUsbhgCFyyxgugYerpxAGGI5iXURJ2m7/3VT+2VEgUvYOM2/lygWoE09D\nCWL5ow96p/yeixxQlsoXdIZFLMXIbFLG4YAhcssYLoGHq6cQBhiOYl1ESdpu/91U\n/tlRIFL2DjNv5coFqBNPQwli+aMPeqf8noscUJbKF3SGRSzFyGxSxuGAIXLLGC6B\nh6unEAYYjmJdREnabv/dVP7ZUSBS9g4zb+XKBagTT0MJYvmjD3qn/J6LHFCWyhd0\nhkUsxchsUsbhgCFyyxgugYerpxAGGI5iXURJ2m7/3VT+2VEgUvYOM2/lygWoE09D\nCWL5ow96p/yeixxQlsoXdIZFLMXIbFLG4YAhcssYLoGHq6cQBhiOYl1ESdpu/91U\n/tlRIFL2DjNv5coFqBNPQwli+aMPeqf8noscUJbKF3SGRSzFyGxSxuGAIXLLGC6B\nh6unEAYYjmJdREnabv/dVP7ZUSBS9g4zb+XKBagTT0MJYvmjD3qn/J6LHFCWyhd0\nhkUsxchsUsbhgCFyyxgugYerpxAGGI5iXURJ2m7/3VT+2VEgUvYOM2/lygWoE09D\nCWL5ow96p/yeixxQlsoXdIZFLMXIbFLG4YAhcssYLoE=\n-----END CERTIFICATE-----\n"
+    },
+    {
+      "purpose": "stir-verification-report",
+      "party": 0,
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "25-quality-atlanta-miami-burst-loss-stir-verification.json",
+      "body": "{\n  \"verifier\": \"Alianza STI-VS / shaken-verify-01.alianza.example\",\n  \"timestamp\": \"2026-05-08T21:19:41.120000+00:00\",\n  \"result\": \"failed\",\n  \"attestation\": \"B\",\n  \"orig_tn\": \"+14045550922\",\n  \"dest_tn\": [\n    \"+13055550501\"\n  ],\n  \"reason\": \"Certificate chain rejected: issuer not in STI-PA trust list\"\n}"
+    },
+    {
       "type": "sip_pcap",
       "mediatype": "application/vnd.tcpdump.pcap",
       "filename": "25-quality-atlanta-miami-burst-loss-trace.pcap",
@@ -80,5 +125,8 @@
       "content_hash": "sha512-83c77909746b24545fc5ac0898d1b145e83e64f2b3235b3968163da1b0a44b68033d059c8b8ebf86336b5152df5f8599586e45236ffc80ff5adb4a95167bef85",
       "alg": "SHA-512"
     }
+  ],
+  "extensions": [
+    "sip-signaling"
   ]
 }

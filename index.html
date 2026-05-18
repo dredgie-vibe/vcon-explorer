@@ -292,6 +292,86 @@
       max-height: 480px; overflow-y: auto;
     }
 
+    /* ---- SIP signaling + STIR/SHAKEN panels (draft-howe-vcon-sip-signaling) ---- */
+    .sip-panel { background: var(--bg-soft); border-radius: 8px;
+                 padding: 14px 16px; margin-bottom: 10px;
+                 border: 1px solid var(--blue-pale); }
+    .sip-panel .sip-header {
+      display:flex; flex-wrap: wrap; gap: 6px 14px;
+      font-size:.78rem; color: var(--gray); margin-bottom: 10px;
+    }
+    .sip-panel .sip-header strong { color: var(--navy); font-weight: 600; }
+    .sip-ladder {
+      display: grid; grid-template-columns: 110px 1fr 1fr;
+      gap: 8px 12px; align-items: stretch;
+    }
+    .sip-ladder .lh { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+                       color: var(--gray); padding: 0 0 4px; border-bottom: 1px solid var(--blue-pale); }
+    .sip-ladder .row-ts { font-family: 'Roboto Mono', monospace; font-size: .72rem;
+                           color: var(--gray); padding: 8px 0; }
+    .sip-ladder .row-a, .sip-ladder .row-b {
+      background:#fff; border: 1px solid var(--blue-pale); border-radius: 6px;
+      padding: 6px 10px; font-size: .82rem; color: var(--navy);
+    }
+    .sip-ladder .row-a .label, .sip-ladder .row-b .label {
+      font-weight: 600; font-family: 'Roboto Mono', monospace; color: var(--blue);
+    }
+    .sip-ladder .row-a .label.req, .sip-ladder .row-b .label.req { color: #0a5b3a; }
+    .sip-ladder .row-a .label.prov, .sip-ladder .row-b .label.prov { color: #b07604; }
+    .sip-ladder .row-a .label.ok,   .sip-ladder .row-b .label.ok   { color: #0a5b3a; }
+    .sip-ladder .row-a .label.err,  .sip-ladder .row-b .label.err  { color: #b54040; }
+    .sip-ladder .row-a .ident, .sip-ladder .row-b .ident {
+      font-size: .68rem; color: var(--gray); margin-top: 4px;
+      font-family: 'Roboto Mono', monospace; word-break: break-all;
+      max-height: 2.6em; overflow: hidden; line-height: 1.3;
+    }
+    .sip-ladder .row-a.dim, .sip-ladder .row-b.dim {
+      background: transparent; border: 1px dashed transparent;
+    }
+    .sip-arrow {
+      grid-column: 2 / 4; text-align: center; font-size: .72rem;
+      color: var(--gray); padding: 0;
+    }
+
+    .stir-panel {
+      background: var(--bg-soft); border-radius: 8px;
+      padding: 14px 16px; margin-bottom: 10px;
+      border: 1px solid var(--blue-pale);
+    }
+    .stir-headline {
+      display: grid; grid-template-columns: 130px 1fr; gap: 18px;
+      align-items: center; margin-bottom: 14px;
+    }
+    .stir-badge {
+      border-radius: 12px; border: 3px solid var(--blue);
+      padding: 14px 6px; text-align: center; background:#fff;
+    }
+    .stir-badge .b-attest { font-size: 2.6rem; font-weight: 300; line-height: 1; }
+    .stir-badge .b-attest.none { font-size: 1.15rem; font-weight: 600; }
+    .stir-badge .b-lbl { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+                          color: var(--gray); margin-top: 6px; }
+    .stir-badge.verified  { border-color: #2c8d4f; color: #2c8d4f; }
+    .stir-badge.partial   { border-color: #b07604; color: #b07604; }
+    .stir-badge.gateway   { border-color: #a35a18; color: #a35a18; }
+    .stir-badge.failed    { border-color: #c53a3a; color: #c53a3a; }
+    .stir-badge.nosig     { border-color: var(--gray); color: var(--gray); }
+    .stir-result-block .stir-result {
+      font-size: 1.05rem; color: var(--navy); font-weight: 600; margin-bottom: 6px;
+    }
+    .stir-result-block .stir-friendly {
+      font-size: .82rem; color: var(--gray); margin-bottom: 6px;
+      font-family: 'Roboto Mono', monospace;
+    }
+    .stir-result-block .stir-reason {
+      font-size: .82rem; color: #7a4f00; background: #fff8e6;
+      border: 1px solid var(--gold); border-radius: 6px;
+      padding: 8px 12px; margin-top: 8px;
+    }
+    .stir-result-block .stir-tns {
+      font-size: .78rem; color: var(--navy);
+    }
+    .stir-result-block .stir-tns .tn-label { color: var(--gray); }
+
     details.collapsible { background: var(--bg-soft); border-radius: 8px;
                           padding: 10px 14px; margin-top: 8px; }
     details.collapsible summary { cursor: pointer; font-weight: 500; color: var(--navy); font-size: .9rem; }
@@ -694,9 +774,13 @@ function vconChannels(v) {
   return set;
 }
 function badgeForExt(e) {
-  const map = {CC:'cc', WTF:'wtf', Consent:'cons', SIP:'sip', Lifecycle:'life'};
+  const map = {CC:'cc', WTF:'wtf', Consent:'cons', SIP:'sip',
+               'sip-signaling':'sip', Lifecycle:'life'};
   return `<span class="badge ${map[e] || 'std'}">${escapeHtml(e)}</span>`;
 }
+// The "SIP" filter pill matches the legacy "SIP" extension token AND the
+// formal "sip-signaling" token registered by draft-howe-vcon-sip-signaling.
+const EXT_ALIASES = { SIP: ['SIP', 'sip-signaling'] };
 function badgeForChannel(c) {
   return `<span class="badge channel">${escapeHtml(c)}</span>`;
 }
@@ -770,7 +854,8 @@ function vconMatchesFilters(v) {
     let ok = false;
     for (const want of f.extension) {
       if (want === 'Standard' && ext.length === 0) { ok = true; break; }
-      if (ext.includes(want)) { ok = true; break; }
+      const aliases = EXT_ALIASES[want] || [want];
+      if (aliases.some(a => ext.includes(a))) { ok = true; break; }
     }
     if (!ok) return false;
   }
@@ -2038,9 +2123,114 @@ function renderJsonKv(obj) {
   return `<pre class="json-block">${escapeHtml(JSON.stringify(obj, null, 2))}</pre>`;
 }
 
+// ---- SIP signaling: message trace (draft-howe-vcon-sip-signaling §6.2) ----
+// Renders the structured INVITE/100/180/200/ACK/BYE exchange as a ladder
+// diagram between party A and party B, with timestamps and selected
+// headers (notably the Identity header when STIR/SHAKEN is in play).
+function renderSipMessageTrace(t, v, a) {
+  const msgs = Array.isArray(t.messages) ? t.messages : [];
+  const partyName = (idx) => v.parties && v.parties[idx] ? v.parties[idx].name : ('Party #'+idx);
+  const fmtTs = (s) => {
+    if (!s) return '';
+    const d = new Date(s);
+    if (isNaN(d)) return s;
+    return d.toISOString().replace('T',' ').replace('Z','').replace(/\.\d{3}/, m => m);
+  };
+  const HEADER_HIGHLIGHT = ['Call-ID', 'CSeq', 'Contact', 'Identity', 'P-Asserted-Identity', 'User-Agent'];
+  const headerSummary = (h) => {
+    if (!h) return '';
+    const keys = HEADER_HIGHLIGHT.filter(k => h[k] != null);
+    if (!keys.length) return '';
+    return keys.map(k => `<div><strong>${escapeHtml(k)}</strong>: ${escapeHtml(String(h[k])).slice(0,180)}</div>`).join('');
+  };
+  const rows = msgs.map((m, idx) => {
+    const isReq  = !!m.method;
+    const isProv = m.status_code != null && m.status_code >= 100 && m.status_code < 200;
+    const isOk   = m.status_code != null && m.status_code >= 200 && m.status_code < 300;
+    const isErr  = m.status_code != null && m.status_code >= 400;
+    const labelCls = isReq ? 'req' : (isProv ? 'prov' : (isOk ? 'ok' : (isErr ? 'err' : '')));
+    const label = isReq ? m.method : `${m.status_code} ${m.status_text || ''}`;
+    const cell = `<div class="row-${m.party === 0 ? 'a' : 'b'}">
+        <div class="label ${labelCls}">${escapeHtml(label)}</div>
+        <div class="ident">${headerSummary(m.headers)}</div>
+      </div>`;
+    const empty = `<div class="row-${m.party === 0 ? 'b' : 'a'} dim"></div>`;
+    return `<div class="row-ts">${escapeHtml(fmtTs(m.timestamp))}</div>
+            ${m.party === 0 ? cell + empty : empty + cell}`;
+  }).join('');
+  const meta = `
+    <div class="sip-header">
+      <span><strong>Call-ID</strong>: ${escapeHtml(t.call_id || '')}</span>
+      <span><strong>Trace version</strong>: ${escapeHtml(t.version || '')}</span>
+      <span><strong>${escapeHtml(partyName(0))}</strong> ↔ <strong>${escapeHtml(partyName(1))}</strong></span>
+    </div>`;
+  return `
+    <div class="sip-panel">
+      ${meta}
+      <div class="sip-ladder">
+        <div class="lh">Timestamp</div>
+        <div class="lh">${escapeHtml(partyName(0))} (A)</div>
+        <div class="lh">${escapeHtml(partyName(1))} (B)</div>
+        ${rows}
+      </div>
+    </div>`;
+}
+
+// ---- STIR/SHAKEN verification report (draft-howe-vcon-sip-signaling §7.3) ----
+// Renders the attestation badge and verifier result alongside the KV grid.
+function renderStirVerificationReport(r, v, a) {
+  const attest = r.attestation || null;
+  const result = (r.result || '').toLowerCase();
+  let badgeCls = 'verified';
+  let badgeLabel = attest || '—';
+  let badgeIsNone = false;
+  if (result === 'no-signature') {
+    badgeCls = 'nosig'; badgeLabel = 'NO SIG'; badgeIsNone = true;
+  } else if (result === 'failed' || result === 'certificate-error' || result === 'stale') {
+    badgeCls = 'failed';
+  } else if (attest === 'A') {
+    badgeCls = 'verified';
+  } else if (attest === 'B') {
+    badgeCls = 'partial';
+  } else if (attest === 'C') {
+    badgeCls = 'gateway';
+  }
+  const headerName = (idx) => v.parties && v.parties[idx] ? v.parties[idx].name : ('Party #'+idx);
+  // Resolve TN -> party name if possible.
+  const tnToParty = {};
+  if (Array.isArray(v.parties)) {
+    v.parties.forEach((p, i) => {
+      const tn = (p.tel || '').replace(/[^+0-9]/g, '');
+      if (tn) tnToParty[tn] = p.name;
+    });
+  }
+  const tnLabel = (tn) => tnToParty[tn] ? ` (${tnToParty[tn]})` : '';
+  const dests = Array.isArray(r.dest_tn) ? r.dest_tn : (r.dest_tn ? [r.dest_tn] : []);
+  return `
+    <div class="stir-panel">
+      <div class="stir-headline">
+        <div class="stir-badge ${badgeCls}">
+          <div class="b-attest ${badgeIsNone ? 'none' : ''}">${escapeHtml(badgeLabel)}</div>
+          <div class="b-lbl">${badgeIsNone ? 'NO PASSporT' : 'ATTESTATION'}</div>
+        </div>
+        <div class="stir-result-block">
+          <div class="stir-result">Verification result: ${escapeHtml(result || '—')}</div>
+          <div class="stir-friendly">verifier: ${escapeHtml(r.verifier || '—')}</div>
+          <div class="stir-tns">
+            <span class="tn-label">orig</span> ${escapeHtml(r.orig_tn || '—')}${escapeHtml(tnLabel(r.orig_tn || ''))}
+            &nbsp;&rarr;&nbsp;
+            <span class="tn-label">dest</span> ${dests.map(t => escapeHtml(t) + escapeHtml(tnLabel(t))).join(', ') || '—'}
+          </div>
+          ${r.reason ? `<div class="stir-reason">${escapeHtml(r.reason)}</div>` : ''}
+        </div>
+      </div>
+    </div>`;
+}
+
 function renderAttachment(a, i, v) {
+  const label = a.purpose || a.type || 'attachment';
   const head = `<div class="ahead">
-    <span class="atype">${escapeHtml(a.type || 'attachment')}</span>
+    <span class="atype">${escapeHtml(label)}</span>
     <span class="vendor">${escapeHtml(a.mediatype || '')} ${a.filename ? '· ' + escapeHtml(a.filename) : ''}</span>
     ${a.party != null ? `<span class="vendor">party: ${escapeHtml(v.parties[a.party]?.name || ('#'+a.party))}</span>` : ''}
     ${(a.dialog||[]).length ? `<span class="vendor">→ dialog ${a.dialog.join(', ')}</span>` : ''}
@@ -2054,7 +2244,16 @@ function renderAttachment(a, i, v) {
         || (obj && Array.isArray(obj.consents) && typeof obj.consent_version === 'string');
       const looksLikeLifecycle = a.type === 'lifecycle'
         || (obj && Array.isArray(obj.events) && typeof obj.lifecycle_version === 'string');
-      if      (looksLikeConsent)   body = renderConsent(obj, v, a)   + rawJsonBlock(obj);
+      // draft-howe-vcon-sip-signaling attachments — dispatch by `purpose`.
+      if      (a.purpose === 'sip-message-trace'
+               || (obj && Array.isArray(obj.messages) && obj.version && obj.call_id)) {
+        body = renderSipMessageTrace(obj, v, a) + rawJsonBlock(obj);
+      }
+      else if (a.purpose === 'stir-verification-report'
+               || (obj && typeof obj.verifier === 'string' && typeof obj.result === 'string')) {
+        body = renderStirVerificationReport(obj, v, a) + rawJsonBlock(obj);
+      }
+      else if (looksLikeConsent)   body = renderConsent(obj, v, a)   + rawJsonBlock(obj);
       else if (looksLikeLifecycle) body = renderLifecycle(obj, v, a) + rawJsonBlock(obj);
       else                         body = renderJsonKv(obj);
     }

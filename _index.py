@@ -15,11 +15,14 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 EXT_KNOWN = {
-    "CC":        "Contact Center (draft-ietf-vcon-cc-extension)",
-    "WTF":       "World Transcription Format (draft-howe-vcon-wtf-extension)",
-    "Consent":   "Consent attachment (draft-howe-vcon-consent)",
-    "SIP":       "SIP signaling (draft-howe-vcon-sip-signaling)",
-    "Lifecycle": "SCITT lifecycle (draft-howe-vcon-lifecycle)",
+    "CC":            "Contact Center (draft-ietf-vcon-cc-extension)",
+    "WTF":           "World Transcription Format (draft-howe-vcon-wtf-extension)",
+    "Consent":       "Consent attachment (draft-howe-vcon-consent)",
+    # "SIP" is the legacy ad-hoc token used by vcon-18; "sip-signaling" is the
+    # formal extension token registered by draft-howe-vcon-sip-signaling-00 §3.1.
+    "SIP":           "SIP signaling (legacy token — draft-howe-vcon-sip-signaling)",
+    "sip-signaling": "SIP signaling + STIR/SHAKEN (draft-howe-vcon-sip-signaling)",
+    "Lifecycle":     "SCITT lifecycle (draft-howe-vcon-lifecycle)",
 }
 
 def iso_now():
