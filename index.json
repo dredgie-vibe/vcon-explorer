@@ -1,6 +1,6 @@
 {
   "schema": "vcon-corpus-index/0.1",
-  "generated_at": "2026-05-14T21:03:12+00:00",
+  "generated_at": "2026-05-18T00:57:29+00:00",
   "spec_references": [
     "draft-ietf-vcon-vcon-core-02",
     "draft-ietf-vcon-cc-extension-01",
@@ -341,7 +341,7 @@
       "must_support": [],
       "party_count": 2,
       "dialog_count": 1,
-      "analysis_count": 1,
+      "analysis_count": 2,
       "attachment_count": 1,
       "category": "standard",
       "form": "unsigned"
@@ -355,7 +355,7 @@
       "must_support": [],
       "party_count": 2,
       "dialog_count": 1,
-      "analysis_count": 1,
+      "analysis_count": 2,
       "attachment_count": 1,
       "category": "standard",
       "form": "unsigned"
@@ -369,7 +369,7 @@
       "must_support": [],
       "party_count": 2,
       "dialog_count": 1,
-      "analysis_count": 1,
+      "analysis_count": 2,
       "attachment_count": 1,
       "category": "standard",
       "form": "unsigned"
@@ -383,7 +383,7 @@
       "must_support": [],
       "party_count": 2,
       "dialog_count": 1,
-      "analysis_count": 1,
+      "analysis_count": 2,
       "attachment_count": 1,
       "category": "standard",
       "form": "unsigned"
@@ -397,7 +397,7 @@
       "must_support": [],
       "party_count": 2,
       "dialog_count": 1,
-      "analysis_count": 1,
+      "analysis_count": 2,
       "attachment_count": 1,
       "category": "standard",
       "form": "unsigned"

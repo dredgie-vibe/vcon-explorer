@@ -53,6 +53,19 @@
       "encoding": "json",
       "filename": "25-quality-atlanta-miami-burst-loss-quality.json",
       "body": "{\n  \"mos\": 2.41,\n  \"r_factor\": 47.8,\n  \"concealed_seconds\": 19.4,\n  \"jitter_buffer_discards\": 142,\n  \"burst_loss_avg_packets\": 6.7,\n  \"codec_impact_ie\": 5,\n  \"codec\": \"G.722/16000\",\n  \"jitter_ms\": 38.4,\n  \"avg_loss_pct\": 4.1,\n  \"latency_ms_round_trip\": 71,\n  \"samples_total\": 7935,\n  \"rating\": \"bad\"\n}"
+    },
+    {
+      "type": "call_detail_record",
+      "dialog": [
+        0
+      ],
+      "vendor": "Alianza Softswitch",
+      "product": "SBC-Core / CDR-Mediation",
+      "schema": "softswitch-cdr/1.0",
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "25-quality-atlanta-miami-burst-loss-cdr.json",
+      "body": "{\n  \"cdr_version\": \"softswitch-cdr/1.0\",\n  \"record_type\": \"STOP\",\n  \"record_id\": \"0d5a8656-4436-5a83-ba1c-8df949e86101\",\n  \"switch_id\": \"sbc-core-01.alianza.example\",\n  \"sip_call_id\": \"6dcca639-5d29-50e3-895f-9c6e032e23a9\",\n  \"correlation_id\": \"da10b627-6ec1-57bf-9ebd-0a66a7477c06\",\n  \"calling_number\": \"+14045550922\",\n  \"called_number\": \"+13055550501\",\n  \"charge_number\": \"+14045550922\",\n  \"calling_presentation\": \"ALLOWED\",\n  \"calling_screening\": \"NETWORK_PROVIDED\",\n  \"calling_nature\": \"NATIONAL\",\n  \"called_nature\": \"NATIONAL\",\n  \"setup_time\": \"2026-05-08T21:19:41+00:00\",\n  \"alerting_time\": \"2026-05-08T21:19:41+00:00\",\n  \"answer_time\": \"2026-05-08T21:19:44+00:00\",\n  \"release_time\": \"2026-05-08T21:22:23+00:00\",\n  \"duration_seconds\": 159,\n  \"pdd_ms\": 450,\n  \"ring_ms\": 3420,\n  \"disposition\": \"ANSWERED\",\n  \"sip_response\": 200,\n  \"q850_cause\": 16,\n  \"q850_cause_text\": \"Normal Call Clearing\",\n  \"release_party\": \"CALLER\",\n  \"ingress_trunk\": \"TG-INGRESS-050\",\n  \"ingress_carrier\": \"Alianza CCaaS Ingress\",\n  \"ingress_carrier_ocn\": \"9876\",\n  \"ingress_src_ip\": \"198.51.100.50\",\n  \"egress_trunk\": \"TG-EGRESS-050\",\n  \"egress_carrier\": \"Bandwidth.com\",\n  \"egress_carrier_ocn\": \"0982\",\n  \"egress_dst_ip\": \"203.0.113.50\",\n  \"route_label\": \"R-INT-G722\",\n  \"lrn\": \"+13055550501\",\n  \"jurisdiction\": \"INTERSTATE\",\n  \"rated\": true,\n  \"rate_plan\": \"STD-2026-Q2\",\n  \"rate_per_minute_usd\": 0.0085,\n  \"billing_minutes\": 3,\n  \"billable_seconds\": 159,\n  \"charge_amount_usd\": 0.0255,\n  \"currency\": \"USD\",\n  \"charge_indicator\": \"CHARGED\",\n  \"codec\": \"G.722/16000\",\n  \"media_path\": \"PROXIED\",\n  \"transport\": \"UDP\",\n  \"pcap_filename\": \"25-quality-atlanta-miami-burst-loss-trace.pcap\"\n}"
     }
   ],
   "attachments": [

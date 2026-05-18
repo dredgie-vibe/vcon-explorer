@@ -53,6 +53,19 @@
       "encoding": "json",
       "filename": "23-quality-chicago-denver-degraded-quality.json",
       "body": "{\n  \"mos\": 3.52,\n  \"r_factor\": 70.1,\n  \"concealed_seconds\": 8.3,\n  \"jitter_buffer_discards\": 87,\n  \"burst_loss_avg_packets\": 2.8,\n  \"codec_impact_ie\": 4,\n  \"codec\": \"Opus/16000\",\n  \"jitter_ms\": 41.2,\n  \"avg_loss_pct\": 2.1,\n  \"latency_ms_round_trip\": 92,\n  \"pdd_ms\": 2840,\n  \"pdd_threshold_ms\": 2000,\n  \"samples_total\": 30620,\n  \"rating\": \"fair\"\n}"
+    },
+    {
+      "type": "call_detail_record",
+      "dialog": [
+        0
+      ],
+      "vendor": "Alianza Softswitch",
+      "product": "SBC-Core / CDR-Mediation",
+      "schema": "softswitch-cdr/1.0",
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "23-quality-chicago-denver-degraded-cdr.json",
+      "body": "{\n  \"cdr_version\": \"softswitch-cdr/1.0\",\n  \"record_type\": \"STOP\",\n  \"record_id\": \"46f1644b-facb-5dd5-b600-c460296d7b0d\",\n  \"switch_id\": \"sbc-core-01.alianza.example\",\n  \"sip_call_id\": \"0518aa7a-9fcc-56fa-b5ed-3f2ec10adabc\",\n  \"correlation_id\": \"f74da6a6-8d02-57bb-8098-71f160037005\",\n  \"calling_number\": \"+13125550466\",\n  \"called_number\": \"+17205550210\",\n  \"charge_number\": \"+13125550466\",\n  \"calling_presentation\": \"ALLOWED\",\n  \"calling_screening\": \"NETWORK_PROVIDED\",\n  \"calling_nature\": \"NATIONAL\",\n  \"called_nature\": \"NATIONAL\",\n  \"setup_time\": \"2026-05-06T09:47:05+00:00\",\n  \"alerting_time\": \"2026-05-06T09:47:07+00:00\",\n  \"answer_time\": \"2026-05-06T09:47:11+00:00\",\n  \"release_time\": \"2026-05-06T09:57:23+00:00\",\n  \"duration_seconds\": 612,\n  \"pdd_ms\": 2840,\n  \"ring_ms\": 3420,\n  \"disposition\": \"ANSWERED\",\n  \"sip_response\": 200,\n  \"q850_cause\": 16,\n  \"q850_cause_text\": \"Normal Call Clearing\",\n  \"release_party\": \"CALLER\",\n  \"ingress_trunk\": \"TG-INGRESS-030\",\n  \"ingress_carrier\": \"Alianza CCaaS Ingress\",\n  \"ingress_carrier_ocn\": \"9876\",\n  \"ingress_src_ip\": \"198.51.100.30\",\n  \"egress_trunk\": \"TG-EGRESS-030\",\n  \"egress_carrier\": \"Bandwidth.com\",\n  \"egress_carrier_ocn\": \"0982\",\n  \"egress_dst_ip\": \"203.0.113.30\",\n  \"route_label\": \"R-INT-OPUS\",\n  \"lrn\": \"+17205550210\",\n  \"jurisdiction\": \"INTERSTATE\",\n  \"rated\": true,\n  \"rate_plan\": \"STD-2026-Q2\",\n  \"rate_per_minute_usd\": 0.0085,\n  \"billing_minutes\": 11,\n  \"billable_seconds\": 612,\n  \"charge_amount_usd\": 0.0935,\n  \"currency\": \"USD\",\n  \"charge_indicator\": \"CHARGED\",\n  \"codec\": \"Opus/16000\",\n  \"media_path\": \"PROXIED\",\n  \"transport\": \"UDP\",\n  \"pcap_filename\": \"23-quality-chicago-denver-degraded-trace.pcap\"\n}"
     }
   ],
   "attachments": [

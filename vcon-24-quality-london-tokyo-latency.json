@@ -53,6 +53,19 @@
       "encoding": "json",
       "filename": "24-quality-london-tokyo-latency-quality.json",
       "body": "{\n  \"mos\": 2.91,\n  \"r_factor\": 58.4,\n  \"concealed_seconds\": 5.1,\n  \"jitter_buffer_discards\": 34,\n  \"burst_loss_avg_packets\": 2.0,\n  \"codec_impact_ie\": 11,\n  \"codec\": \"G.729/8000\",\n  \"jitter_ms\": 22.5,\n  \"avg_loss_pct\": 1.0,\n  \"latency_ms_round_trip\": 248,\n  \"samples_total\": 12400,\n  \"rating\": \"poor\"\n}"
+    },
+    {
+      "type": "call_detail_record",
+      "dialog": [
+        0
+      ],
+      "vendor": "Alianza Softswitch",
+      "product": "SBC-Core / CDR-Mediation",
+      "schema": "softswitch-cdr/1.0",
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "24-quality-london-tokyo-latency-cdr.json",
+      "body": "{\n  \"cdr_version\": \"softswitch-cdr/1.0\",\n  \"record_type\": \"STOP\",\n  \"record_id\": \"9f89abfe-c1e8-5bc4-8459-ca9668a246c5\",\n  \"switch_id\": \"sbc-core-01.alianza.example\",\n  \"sip_call_id\": \"88d27e93-1d45-5658-af11-2b45d91a3461\",\n  \"correlation_id\": \"aec5efac-169a-5fe7-b80c-03b963df676b\",\n  \"calling_number\": \"+442079460123\",\n  \"called_number\": \"+81355551234\",\n  \"charge_number\": \"+442079460123\",\n  \"calling_presentation\": \"ALLOWED\",\n  \"calling_screening\": \"NETWORK_PROVIDED\",\n  \"calling_nature\": \"INTERNATIONAL\",\n  \"called_nature\": \"INTERNATIONAL\",\n  \"setup_time\": \"2026-05-07T11:04:12+00:00\",\n  \"alerting_time\": \"2026-05-07T11:04:12+00:00\",\n  \"answer_time\": \"2026-05-07T11:04:15+00:00\",\n  \"release_time\": \"2026-05-07T11:08:23+00:00\",\n  \"duration_seconds\": 248,\n  \"pdd_ms\": 450,\n  \"ring_ms\": 3420,\n  \"disposition\": \"ANSWERED\",\n  \"sip_response\": 200,\n  \"q850_cause\": 16,\n  \"q850_cause_text\": \"Normal Call Clearing\",\n  \"release_party\": \"CALLER\",\n  \"ingress_trunk\": \"TG-INGRESS-040\",\n  \"ingress_carrier\": \"Alianza CCaaS Ingress\",\n  \"ingress_carrier_ocn\": \"9876\",\n  \"ingress_src_ip\": \"198.51.100.40\",\n  \"egress_trunk\": \"TG-EGRESS-040\",\n  \"egress_carrier\": \"iBasis\",\n  \"egress_carrier_ocn\": \"\\u2014\",\n  \"egress_dst_ip\": \"203.0.113.40\",\n  \"route_label\": \"R-INT-G729\",\n  \"lrn\": null,\n  \"jurisdiction\": \"INTERNATIONAL\",\n  \"rated\": true,\n  \"rate_plan\": \"STD-2026-Q2\",\n  \"rate_per_minute_usd\": 0.18,\n  \"billing_minutes\": 5,\n  \"billable_seconds\": 248,\n  \"charge_amount_usd\": 0.9,\n  \"currency\": \"USD\",\n  \"charge_indicator\": \"CHARGED\",\n  \"codec\": \"G.729/8000\",\n  \"media_path\": \"PROXIED\",\n  \"transport\": \"UDP\",\n  \"pcap_filename\": \"24-quality-london-tokyo-latency-trace.pcap\"\n}"
     }
   ],
   "attachments": [

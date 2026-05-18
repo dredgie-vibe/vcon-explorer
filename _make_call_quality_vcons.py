@@ -382,6 +382,144 @@ def make_party(p):
 def fake_hash(b: bytes) -> str:
     return "sha512-" + hashlib.sha512(b).hexdigest()
 
+def build_cdr(p, pcap_filename):
+    """
+    Construct a softswitch-style Call Detail Record (the kind a CSCF / B2BUA
+    would hand to a downstream BSS / mediation system for rating + billing).
+
+    The schema below blends ITU-T Q.825-style billing fields with the
+    SIP-specific identifiers a softswitch typically emits.  It is carried
+    as an analysis block (type "call_detail_record") so it stays bound
+    to dialog 0 alongside the call_quality record.
+    """
+    start_dt = p["start"]
+    dur      = p["duration_s"]
+    pdd_ms   = p["quality"].get("pdd_ms", 450)
+    ring_ms  = pdd_ms + 3420                  # mirror the pcap generator
+    answer_dt  = start_dt + timedelta(milliseconds=ring_ms)
+    release_dt = answer_dt + timedelta(seconds=dur)
+
+    a_num = p["caller"]["tel"].replace("-", "").replace(" ", "")
+    b_num = p["callee"]["tel"].replace("-", "").replace(" ", "")
+
+    # Jurisdiction heuristic — only good enough for the demo.
+    cc_a = a_num[1:].lstrip("0")[:1] if a_num.startswith("+") else ""
+    cc_b = b_num[1:].lstrip("0")[:1] if b_num.startswith("+") else ""
+    intl = a_num[:3] != b_num[:3] and (a_num[:2] != b_num[:2])
+    # crude but readable — anything not "+1..." vs "+1..." counts as international
+    a_in_us = a_num.startswith("+1")
+    b_in_us = b_num.startswith("+1")
+    if a_in_us and b_in_us:
+        # use area codes for inter/intra-state hint
+        jurisdiction = "INTERSTATE" if a_num[2:5] != b_num[2:5] else "INTRASTATE"
+    elif a_in_us != b_in_us:
+        jurisdiction = "INTERNATIONAL"
+    else:
+        jurisdiction = "INTERNATIONAL"
+
+    rate_per_minute = {
+        "INTRASTATE":    0.0050,
+        "INTERSTATE":    0.0085,
+        "INTERNATIONAL": 0.1800,
+    }[jurisdiction]
+    billable_seconds = int(round(dur))
+    billing_minutes  = (billable_seconds + 59) // 60     # ceil to next full minute
+    charge_amount    = round(billing_minutes * rate_per_minute, 4)
+
+    call_id   = f"{uuid.uuid5(NS, p['slug']+':callid')}"
+    cdr_id    = f"{uuid.uuid5(NS, p['slug']+':cdr')}"
+    corr_id   = f"{uuid.uuid5(NS, p['slug']+':corr')}"
+
+    # Carrier identifiers — illustrative.
+    ingress = {
+        "trunk_group":  f"TG-INGRESS-{p['caller']['ip_str'].split('.')[-1]:>03s}",
+        "carrier":      "Alianza CCaaS Ingress",
+        "carrier_ocn":  "9876",
+        "src_ip":       p["caller"]["ip_str"],
+    }
+    egress = {
+        "trunk_group":  f"TG-EGRESS-{p['callee']['ip_str'].split('.')[-1]:>03s}",
+        "carrier":      "Bandwidth.com" if jurisdiction != "INTERNATIONAL" else "iBasis",
+        "carrier_ocn":  "0982" if jurisdiction != "INTERNATIONAL" else "—",
+        "dst_ip":       p["callee"]["ip_str"],
+    }
+
+    cdr_body = {
+        "cdr_version":         "softswitch-cdr/1.0",
+        "record_type":         "STOP",                       # billing-ready record
+        "record_id":           cdr_id,
+        "switch_id":           "sbc-core-01.alianza.example",
+        "sip_call_id":         call_id,
+        "correlation_id":      corr_id,
+
+        # Parties
+        "calling_number":      a_num,
+        "called_number":       b_num,
+        "charge_number":       a_num,
+        "calling_presentation":"ALLOWED",
+        "calling_screening":   "NETWORK_PROVIDED",
+        "calling_nature":      "INTERNATIONAL" if not a_in_us else "NATIONAL",
+        "called_nature":       "INTERNATIONAL" if not b_in_us else "NATIONAL",
+
+        # Timestamps
+        "setup_time":          iso(start_dt),
+        "alerting_time":       iso(start_dt + timedelta(milliseconds=pdd_ms)),
+        "answer_time":         iso(answer_dt),
+        "release_time":        iso(release_dt),
+        "duration_seconds":    billable_seconds,
+        "pdd_ms":              pdd_ms,
+        "ring_ms":             ring_ms - pdd_ms,
+
+        # Disposition
+        "disposition":         "ANSWERED",
+        "sip_response":        200,
+        "q850_cause":          16,        # 16 = Normal Call Clearing
+        "q850_cause_text":     "Normal Call Clearing",
+        "release_party":       "CALLER",
+
+        # Route
+        "ingress_trunk":       ingress["trunk_group"],
+        "ingress_carrier":     ingress["carrier"],
+        "ingress_carrier_ocn": ingress["carrier_ocn"],
+        "ingress_src_ip":      ingress["src_ip"],
+        "egress_trunk":        egress["trunk_group"],
+        "egress_carrier":      egress["carrier"],
+        "egress_carrier_ocn":  egress["carrier_ocn"],
+        "egress_dst_ip":       egress["dst_ip"],
+        "route_label":         f"R-{jurisdiction[:3]}-{p['codec']}",
+        "lrn":                 b_num if b_in_us else None,
+        "jurisdiction":        jurisdiction,
+
+        # Rating / charging
+        "rated":               True,
+        "rate_plan":           "STD-2026-Q2",
+        "rate_per_minute_usd": rate_per_minute,
+        "billing_minutes":     billing_minutes,
+        "billable_seconds":    billable_seconds,
+        "charge_amount_usd":   charge_amount,
+        "currency":            "USD",
+        "charge_indicator":    "CHARGED",
+
+        # Technical / media
+        "codec":               p["quality"]["codec"],
+        "media_path":          "PROXIED",
+        "transport":           "UDP",
+        "pcap_filename":       pcap_filename,
+    }
+
+    return {
+        "type":      "call_detail_record",
+        "dialog":    [0],
+        "vendor":    "Alianza Softswitch",
+        "product":   "SBC-Core / CDR-Mediation",
+        "schema":    "softswitch-cdr/1.0",
+        "mediatype": "application/json",
+        "encoding":  "json",
+        "filename":  f"{p['slug']}-cdr.json",
+        "body":      json.dumps(cdr_body, indent=2),
+    }
+
+
 def main():
     outputs = []
     for p in PROFILES:
@@ -409,17 +547,20 @@ def main():
                 "disposition": "answered",
                 "metadata_only": True,  # informational; tells the dashboard to skip the player
             }],
-            "analysis": [{
-                "type":      "call_quality",
-                "dialog":    [0],
-                "vendor":    "Cygnus Voice Quality Probe",
-                "product":   "VQProbe v3.4 (RFC 3611 / G.107 E-model)",
-                "schema":    "RFC3611-XR / G.107-Emodel",
-                "mediatype": "application/json",
-                "encoding":  "json",
-                "filename":  f"{p['slug']}-quality.json",
-                "body":      json.dumps(p["quality"], indent=2),
-            }],
+            "analysis": [
+                {
+                    "type":      "call_quality",
+                    "dialog":    [0],
+                    "vendor":    "Cygnus Voice Quality Probe",
+                    "product":   "VQProbe v3.4 (RFC 3611 / G.107 E-model)",
+                    "schema":    "RFC3611-XR / G.107-Emodel",
+                    "mediatype": "application/json",
+                    "encoding":  "json",
+                    "filename":  f"{p['slug']}-quality.json",
+                    "body":      json.dumps(p["quality"], indent=2),
+                },
+                build_cdr(p, pcap_filename),
+            ],
             "attachments": [{
                 "type":         "sip_pcap",
                 "mediatype":    "application/vnd.tcpdump.pcap",

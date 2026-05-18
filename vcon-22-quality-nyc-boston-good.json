@@ -53,6 +53,19 @@
       "encoding": "json",
       "filename": "22-quality-nyc-boston-good-quality.json",
       "body": "{\n  \"mos\": 4.08,\n  \"r_factor\": 84.6,\n  \"concealed_seconds\": 1.2,\n  \"jitter_buffer_discards\": 22,\n  \"burst_loss_avg_packets\": 1.4,\n  \"codec_impact_ie\": 0,\n  \"codec\": \"G.711\\u00b5/8000\",\n  \"jitter_ms\": 11.8,\n  \"avg_loss_pct\": 0.4,\n  \"latency_ms_round_trip\": 58,\n  \"samples_total\": 9210,\n  \"rating\": \"good\"\n}"
+    },
+    {
+      "type": "call_detail_record",
+      "dialog": [
+        0
+      ],
+      "vendor": "Alianza Softswitch",
+      "product": "SBC-Core / CDR-Mediation",
+      "schema": "softswitch-cdr/1.0",
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "22-quality-nyc-boston-good-cdr.json",
+      "body": "{\n  \"cdr_version\": \"softswitch-cdr/1.0\",\n  \"record_type\": \"STOP\",\n  \"record_id\": \"e445af73-922f-507d-a6ac-ba2a8c8474c1\",\n  \"switch_id\": \"sbc-core-01.alianza.example\",\n  \"sip_call_id\": \"e4d9394d-351e-5128-80cb-8f182331dd93\",\n  \"correlation_id\": \"6360d15a-96da-54b3-8d55-6e3038893d23\",\n  \"calling_number\": \"+12125550301\",\n  \"called_number\": \"+16175550719\",\n  \"charge_number\": \"+12125550301\",\n  \"calling_presentation\": \"ALLOWED\",\n  \"calling_screening\": \"NETWORK_PROVIDED\",\n  \"calling_nature\": \"NATIONAL\",\n  \"called_nature\": \"NATIONAL\",\n  \"setup_time\": \"2026-05-05T14:33:18+00:00\",\n  \"alerting_time\": \"2026-05-05T14:33:18+00:00\",\n  \"answer_time\": \"2026-05-05T14:33:21+00:00\",\n  \"release_time\": \"2026-05-05T14:36:26+00:00\",\n  \"duration_seconds\": 184,\n  \"pdd_ms\": 450,\n  \"ring_ms\": 3420,\n  \"disposition\": \"ANSWERED\",\n  \"sip_response\": 200,\n  \"q850_cause\": 16,\n  \"q850_cause_text\": \"Normal Call Clearing\",\n  \"release_party\": \"CALLER\",\n  \"ingress_trunk\": \"TG-INGRESS-020\",\n  \"ingress_carrier\": \"Alianza CCaaS Ingress\",\n  \"ingress_carrier_ocn\": \"9876\",\n  \"ingress_src_ip\": \"198.51.100.20\",\n  \"egress_trunk\": \"TG-EGRESS-020\",\n  \"egress_carrier\": \"Bandwidth.com\",\n  \"egress_carrier_ocn\": \"0982\",\n  \"egress_dst_ip\": \"203.0.113.20\",\n  \"route_label\": \"R-INT-G711U\",\n  \"lrn\": \"+16175550719\",\n  \"jurisdiction\": \"INTERSTATE\",\n  \"rated\": true,\n  \"rate_plan\": \"STD-2026-Q2\",\n  \"rate_per_minute_usd\": 0.0085,\n  \"billing_minutes\": 4,\n  \"billable_seconds\": 184,\n  \"charge_amount_usd\": 0.034,\n  \"currency\": \"USD\",\n  \"charge_indicator\": \"CHARGED\",\n  \"codec\": \"G.711\\u00b5/8000\",\n  \"media_path\": \"PROXIED\",\n  \"transport\": \"UDP\",\n  \"pcap_filename\": \"22-quality-nyc-boston-good-trace.pcap\"\n}"
     }
   ],
   "attachments": [

@@ -254,6 +254,37 @@
     .cq-rf-fill { height: 100%; transition: width .4s ease; }
     .cq-rf-scale { display:flex; justify-content:space-between; font-size:.7rem; color: var(--gray); margin-top: 4px; }
 
+    /* ---- CDR (Call Detail Record) panel ---- */
+    .cdr-panel { background: var(--bg-soft); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;
+                 border: 1px solid var(--blue-pale); }
+    .cdr-route { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch;
+                 margin-bottom: 12px; }
+    .cdr-route .leg {
+      background: #fff; border: 1px solid var(--blue-pale); border-radius: 8px; padding: 10px 12px;
+    }
+    .cdr-route .leg .leg-label { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+                                  color: var(--gray); margin-bottom: 4px; }
+    .cdr-route .leg .leg-num { font-family: 'Roboto Mono', monospace; font-size: 1.05rem; color: var(--navy);
+                                font-weight: 600; }
+    .cdr-route .leg .leg-meta { font-size: .76rem; color: var(--gray); margin-top: 4px; line-height: 1.45; }
+    .cdr-route .arrow { display:flex; align-items:center; justify-content:center; color: var(--blue);
+                         font-size: 1.4rem; font-weight: 700; }
+    .cdr-headline {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cdr-stat { background:#fff; border-radius: 6px; padding: 10px 12px; border-left: 3px solid var(--blue); }
+    .cdr-stat .lbl { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+                      color: var(--gray); }
+    .cdr-stat .val { font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-top: 2px;
+                      font-family: 'Roboto Mono', monospace; }
+    .cdr-stat.charge { border-left-color: var(--gold); }
+    .cdr-stat.charge .val { color: #7a4f00; }
+    .cdr-stat.cause-ok { border-left-color: #2c8d4f; }
+    .cdr-stat.cause-fail { border-left-color: #c53a3a; }
+    .cdr-section-title { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+                          color: var(--gray); margin: 10px 0 6px; font-weight: 600; }
+
     pre.json-block {
       background: var(--navy); color: #d4e6f5;
       padding: 14px 16px; border-radius: 8px;
@@ -1572,6 +1603,8 @@ function renderAnalysis(a, i, v) {
   let body;
   if (a.type === 'call_quality' && parsed && (parsed.mos != null || parsed.r_factor != null)) {
     body = renderCallQuality(parsed);
+  } else if (a.type === 'call_detail_record' && parsed && typeof parsed === 'object') {
+    body = renderCDR(parsed);
   } else if (parsed && Array.isArray(parsed.segments)) {
     // WTF-style transcript
     const refDialog = (a.dialog && a.dialog.length) ? a.dialog[0] : null;
@@ -1639,6 +1672,142 @@ function renderCallQuality(q) {
       </div>
     </div>
     ${renderJsonKv(meta)}`;
+}
+
+// ---- Call Detail Record ----------------------------------------------
+// Renders a softswitch-style CDR (the kind a B2BUA / SBC hands to a BSS
+// for rating + billing). Fields are grouped: route, headline KPIs,
+// charging, parties, technical. Falls back gracefully if fields missing.
+function renderCDR(c) {
+  const f = (k, def='—') => (c[k] != null && c[k] !== '' ? c[k] : def);
+  const fmtMoney = n => n == null ? '—' :
+    (Math.abs(n) < 0.01 ? `$${Number(n).toFixed(4)}` : `$${Number(n).toFixed(2)}`);
+  const fmtDur = s => {
+    if (s == null) return '—';
+    const m = Math.floor(s/60), r = s - m*60;
+    return `${m}m ${r.toString().padStart(2,'0')}s`;
+  };
+  const causeClass = (c.q850_cause === 16 || c.disposition === 'ANSWERED')
+    ? 'cause-ok' : 'cause-fail';
+
+  const route = `
+    <div class="cdr-route">
+      <div class="leg">
+        <div class="leg-label">A — Calling Party</div>
+        <div class="leg-num">${escapeHtml(String(f('calling_number')))}</div>
+        <div class="leg-meta">
+          ${escapeHtml(f('ingress_trunk',''))} · ${escapeHtml(f('ingress_carrier',''))}<br/>
+          src ip ${escapeHtml(f('ingress_src_ip',''))}
+          ${c.calling_presentation ? ` · pres ${escapeHtml(c.calling_presentation)}` : ''}
+        </div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="leg">
+        <div class="leg-label">B — Called Party</div>
+        <div class="leg-num">${escapeHtml(String(f('called_number')))}</div>
+        <div class="leg-meta">
+          ${escapeHtml(f('egress_trunk',''))} · ${escapeHtml(f('egress_carrier',''))}<br/>
+          dst ip ${escapeHtml(f('egress_dst_ip',''))}
+          ${c.lrn ? ` · lrn ${escapeHtml(c.lrn)}` : ''}
+        </div>
+      </div>
+    </div>`;
+
+  const headline = `
+    <div class="cdr-headline">
+      <div class="cdr-stat">
+        <div class="lbl">Duration</div>
+        <div class="val">${escapeHtml(fmtDur(c.duration_seconds))}</div>
+      </div>
+      <div class="cdr-stat charge">
+        <div class="lbl">Charge (${escapeHtml(f('currency','USD'))})</div>
+        <div class="val">${escapeHtml(fmtMoney(c.charge_amount_usd))}</div>
+      </div>
+      <div class="cdr-stat">
+        <div class="lbl">Billing Min</div>
+        <div class="val">${escapeHtml(String(f('billing_minutes')))}</div>
+      </div>
+      <div class="cdr-stat">
+        <div class="lbl">Rate / min</div>
+        <div class="val">${escapeHtml(fmtMoney(c.rate_per_minute_usd))}</div>
+      </div>
+      <div class="cdr-stat ${causeClass}">
+        <div class="lbl">Disposition</div>
+        <div class="val">${escapeHtml(String(f('disposition')))}</div>
+      </div>
+      <div class="cdr-stat ${causeClass}">
+        <div class="lbl">SIP / Q.850</div>
+        <div class="val">${escapeHtml(String(f('sip_response')))} · ${escapeHtml(String(f('q850_cause')))}</div>
+      </div>
+    </div>`;
+
+  // Identifiers (top), then sections of grouped fields.
+  const identGroup = {
+    record_type:    f('record_type'),
+    record_id:      f('record_id'),
+    sip_call_id:    f('sip_call_id'),
+    correlation_id: f('correlation_id'),
+    switch_id:      f('switch_id'),
+    cdr_version:    f('cdr_version'),
+  };
+  const timingGroup = {
+    setup_time:    f('setup_time'),
+    alerting_time: f('alerting_time'),
+    answer_time:   f('answer_time'),
+    release_time:  f('release_time'),
+    pdd_ms:        f('pdd_ms'),
+    ring_ms:       f('ring_ms'),
+    release_party: f('release_party'),
+    q850_cause_text: f('q850_cause_text'),
+  };
+  const ratingGroup = {
+    rated:               f('rated'),
+    rate_plan:           f('rate_plan'),
+    rate_per_minute_usd: f('rate_per_minute_usd'),
+    billable_seconds:    f('billable_seconds'),
+    billing_minutes:     f('billing_minutes'),
+    charge_amount_usd:   f('charge_amount_usd'),
+    currency:            f('currency'),
+    charge_indicator:    f('charge_indicator'),
+    jurisdiction:        f('jurisdiction'),
+    route_label:         f('route_label'),
+  };
+  const partyGroup = {
+    calling_number:       f('calling_number'),
+    called_number:        f('called_number'),
+    charge_number:        f('charge_number'),
+    calling_presentation: f('calling_presentation'),
+    calling_screening:    f('calling_screening'),
+    calling_nature:       f('calling_nature'),
+    called_nature:        f('called_nature'),
+    lrn:                  f('lrn'),
+  };
+  const techGroup = {
+    codec:          f('codec'),
+    media_path:     f('media_path'),
+    transport:      f('transport'),
+    pcap_filename:  f('pcap_filename'),
+  };
+
+  return `
+    <div class="cdr-panel">
+      ${route}
+      ${headline}
+      <div class="cdr-section-title">Identifiers</div>
+      ${renderJsonKv(identGroup)}
+      <div class="cdr-section-title">Timing &amp; release</div>
+      ${renderJsonKv(timingGroup)}
+      <div class="cdr-section-title">Rating &amp; charging</div>
+      ${renderJsonKv(ratingGroup)}
+      <div class="cdr-section-title">Party detail</div>
+      ${renderJsonKv(partyGroup)}
+      <div class="cdr-section-title">Media / transport</div>
+      ${renderJsonKv(techGroup)}
+      <details class="collapsible" style="margin-top:10px;">
+        <summary>Raw CDR JSON</summary>
+        <pre class="json-block">${escapeHtml(JSON.stringify(c, null, 2))}</pre>
+      </details>
+    </div>`;
 }
 
 function renderConsent(c, v, a) {

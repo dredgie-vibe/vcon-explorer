@@ -53,6 +53,19 @@
       "encoding": "json",
       "filename": "21-quality-santaclarita-scottsdale-pristine-quality.json",
       "body": "{\n  \"mos\": 4.42,\n  \"r_factor\": 92.0,\n  \"concealed_seconds\": 0.0,\n  \"jitter_buffer_discards\": 3,\n  \"burst_loss_avg_packets\": 0.0,\n  \"codec_impact_ie\": 5,\n  \"codec\": \"G.722/16000\",\n  \"jitter_ms\": 4.1,\n  \"avg_loss_pct\": 0.05,\n  \"latency_ms_round_trip\": 36,\n  \"samples_total\": 19635,\n  \"rating\": \"excellent\"\n}"
+    },
+    {
+      "type": "call_detail_record",
+      "dialog": [
+        0
+      ],
+      "vendor": "Alianza Softswitch",
+      "product": "SBC-Core / CDR-Mediation",
+      "schema": "softswitch-cdr/1.0",
+      "mediatype": "application/json",
+      "encoding": "json",
+      "filename": "21-quality-santaclarita-scottsdale-pristine-cdr.json",
+      "body": "{\n  \"cdr_version\": \"softswitch-cdr/1.0\",\n  \"record_type\": \"STOP\",\n  \"record_id\": \"4bdf7c90-6715-5c65-a964-607f181e759a\",\n  \"switch_id\": \"sbc-core-01.alianza.example\",\n  \"sip_call_id\": \"19f2f499-f5c1-501b-8aa2-efd3560e48f4\",\n  \"correlation_id\": \"2f22b629-1179-5a7c-831f-6c94bc131d4c\",\n  \"calling_number\": \"+16615550142\",\n  \"called_number\": \"+14805550188\",\n  \"charge_number\": \"+16615550142\",\n  \"calling_presentation\": \"ALLOWED\",\n  \"calling_screening\": \"NETWORK_PROVIDED\",\n  \"calling_nature\": \"NATIONAL\",\n  \"called_nature\": \"NATIONAL\",\n  \"setup_time\": \"2026-05-04T17:12:00+00:00\",\n  \"alerting_time\": \"2026-05-04T17:12:00+00:00\",\n  \"answer_time\": \"2026-05-04T17:12:03+00:00\",\n  \"release_time\": \"2026-05-04T17:18:36+00:00\",\n  \"duration_seconds\": 393,\n  \"pdd_ms\": 450,\n  \"ring_ms\": 3420,\n  \"disposition\": \"ANSWERED\",\n  \"sip_response\": 200,\n  \"q850_cause\": 16,\n  \"q850_cause_text\": \"Normal Call Clearing\",\n  \"release_party\": \"CALLER\",\n  \"ingress_trunk\": \"TG-INGRESS-010\",\n  \"ingress_carrier\": \"Alianza CCaaS Ingress\",\n  \"ingress_carrier_ocn\": \"9876\",\n  \"ingress_src_ip\": \"198.51.100.10\",\n  \"egress_trunk\": \"TG-EGRESS-010\",\n  \"egress_carrier\": \"Bandwidth.com\",\n  \"egress_carrier_ocn\": \"0982\",\n  \"egress_dst_ip\": \"203.0.113.10\",\n  \"route_label\": \"R-INT-G722\",\n  \"lrn\": \"+14805550188\",\n  \"jurisdiction\": \"INTERSTATE\",\n  \"rated\": true,\n  \"rate_plan\": \"STD-2026-Q2\",\n  \"rate_per_minute_usd\": 0.0085,\n  \"billing_minutes\": 7,\n  \"billable_seconds\": 393,\n  \"charge_amount_usd\": 0.0595,\n  \"currency\": \"USD\",\n  \"charge_indicator\": \"CHARGED\",\n  \"codec\": \"G.722/16000\",\n  \"media_path\": \"PROXIED\",\n  \"transport\": \"UDP\",\n  \"pcap_filename\": \"21-quality-santaclarita-scottsdale-pristine-trace.pcap\"\n}"
     }
   ],
   "attachments": [
