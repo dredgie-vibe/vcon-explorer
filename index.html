@@ -144,6 +144,20 @@
     .badge.sip  { background: #e6e2f6; color: #2d2261; border: 1px solid #c8c0e4; }
     .badge.life { background: #fde2ec; color: #722241; border: 1px solid #f4bbcd; }
     .badge.ai   { background: #e3f1f7; color: #0b4f6c; border: 1px solid #b5dcea; }
+    .vcon-card.ai { border-left: 3px solid #0b4f6c; }
+    .kpi.ai { border-top: 3px solid #0b4f6c; }
+    .tree { list-style: none; margin: 6px 0 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--blue-pale); }
+    .tree > li { margin-bottom: 8px; }
+    .sip-card { font-size: .88rem; border: 1px solid var(--blue-pale); border-radius: 8px; padding: 10px 12px; background: var(--bg-soft); }
+    .sip-row { padding: 4px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+    .sip-row .key { min-width: 110px; font-size: .72rem; color: var(--gray); text-transform: uppercase; letter-spacing: .05em; }
+    @media (max-width: 700px) {
+      .filter-bar { grid-template-columns: 1fr !important; }
+      .chart-row { grid-template-columns: 1fr !important; }
+      .kpi-row { grid-template-columns: 1fr 1fr; }
+      .detail-header h1 { font-size: 1.3rem; }
+      .sip-row .key { min-width: 0; width: 100%; }
+    }
     .ai-line { font-size: .78rem; margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
     .ai-list { margin-left: 18px; font-size: .88rem; line-height: 1.6; }
     .ai-list li { margin-bottom: 8px; }
@@ -835,6 +849,12 @@ function vconMatchesFilters(v) {
     for (const d of v.dialog || []) {
       if (typeof d.body === 'string') hay += ' ' + d.body.toLowerCase();
     }
+    for (const e of v.events || []) {
+      hay += ' ' + [e.type, e.tool_name, e.event_type, e.subject,
+                    typeof e.content === 'string' ? e.content : ''].filter(Boolean).join(' ').toLowerCase();
+    }
+    for (const p of v.parties || []) if (p.agent_meta) hay += ' ' + String(p.agent_meta.model_id || '').toLowerCase();
+    hay += ' ' + (v.extensions || []).join(' ').toLowerCase();
     if (!hay.includes(q)) return false;
   }
 
@@ -924,6 +944,13 @@ function renderList() {
     totalDialogs  += (v.dialog || []).length;
   }
 
+  const aiAll = all.filter(v => (v.extensions || []).includes('ai_agent'));
+  const aiTokens = aiAll.reduce((sum, v) => sum + (v.dialog || []).reduce((t, d) =>
+                     t + (d.token_usage ? (d.token_usage.total ?? ((d.token_usage.input||0) + (d.token_usage.output||0))) : 0), 0), 0);
+  const aiCost = aiAll.reduce((sum, v) => sum + (v.dialog || []).reduce((t, d) => t + (d.token_usage?.cost || 0), 0), 0);
+  const aiToolCalls = aiAll.reduce((sum, v) => sum + (v.events || []).filter(e => e.type === 'tool-call').length, 0);
+  const aiFailed = aiAll.reduce((sum, v) => sum + (v.events || []).filter(e => e.type === 'tool-result' && e.is_error).length, 0);
+
   APP.innerHTML = `
     <h2>VCON SUMMARY</h2>
     <div class="kpi-row">
@@ -935,6 +962,8 @@ function renderList() {
         <div class="delta">across all conversations</div></div>
       <div class="kpi"><div class="label">Analysis records</div><div class="value">${totalAnalysis}</div>
         <div class="delta">transcripts, summaries, scores…</div></div>
+      <div class="kpi ai"><div class="label">AI agent vCons</div><div class="value">${aiAll.length}</div>
+        <div class="delta">${aiTokens.toLocaleString()} tokens · $${aiCost.toFixed(4)} · ${aiToolCalls} tool calls${aiFailed ? ' · ' + aiFailed + ' failed' : ''}</div></div>
     </div>
 
     <div class="chart-row">
@@ -1066,8 +1095,12 @@ function renderCard(v) {
   const stdBadge   = (!v.extensions || !v.extensions.length) ? '<span class="badge std">standard</span>' : '';
   const channels   = [...vconChannels(v)].slice(0,3).map(badgeForChannel).join('');
   const dialogs    = (v.dialog||[]).length;
+  const isAi       = (v.extensions||[]).includes('ai_agent');
+  const toolCalls  = (v.events||[]).filter(e => e.type === 'tool-call').length;
+  const tokens     = (v.dialog||[]).reduce((sum, d) => sum + (d.token_usage
+                       ? (d.token_usage.total ?? ((d.token_usage.input||0) + (d.token_usage.output||0))) : 0), 0);
   return `
-    <div class="vcon-card" onclick="location.hash='/${v.uuid}'">
+    <div class="vcon-card${isAi ? ' ai' : ''}" onclick="location.hash='/${v.uuid}'">
       <div class="badges">${stdBadge}${extBadges}${channels}</div>
       <div class="subject">${escapeHtml(v.subject || '(no subject)')}</div>
       <div class="muted" style="font-size:.78rem;">${escapeHtml(partyChips)}${more}</div>
@@ -1076,6 +1109,7 @@ function renderCard(v) {
         <span>💬 ${dialogs} dialog${dialogs===1?'':'s'}</span>
         <span>📊 ${(v.analysis||[]).length} analysis</span>
         ${(v.attachments||[]).length ? `<span>📎 ${v.attachments.length}</span>` : ''}
+        ${isAi ? `<span>🤖 ${toolCalls} tool call${toolCalls===1?'':'s'}${tokens ? ' · ' + tokens.toLocaleString() + ' tokens' : ''}</span>` : ''}
       </div>
     </div>`;
 }
@@ -1502,6 +1536,39 @@ function renderEvent(e, v) {
       <div class="ev-detail">${detail}${entry}</div>
     </div>`;
 }
+function sessionCardHtml(v, s, i) {
+  const parts = (s.parties || []).map(p => escapeHtml(partyName(v, p))).join(', ');
+  const env = s.environment ? `<div class="muted">working dir ${escapeHtml(s.environment.working_dir || '—')}` +
+    (s.environment.vcs ? ` · ${escapeHtml(s.environment.vcs.type || '')} ${escapeHtml((s.environment.vcs.revision || '').slice(0, 7))} on ${escapeHtml(s.environment.vcs.branch || '—')}` : '') +
+    `</div>` : '';
+  return `<strong>s${i}</strong>
+      ${s.format ? `<span class="badge ai">${escapeHtml(s.format)}</span>` : ''}
+      <span class="muted">${fmtDate(s.start)}${s.duration != null ? ' · ' + fmtDuration(s.duration) : ''}</span>
+      <div>parties: ${parts || '—'}</div>
+      ${s.agent_session_id ? `<div class="muted">agent session ${escapeHtml(s.agent_session_id)}</div>` : ''}
+      ${env}`;
+}
+// Sessions form a tree through their Session_Reference objects. A session that
+// is referenced by another is drawn under it; the rest are roots.
+function sessionTreeHtml(v, sessions) {
+  const referenced = new Set();
+  sessions.forEach(s => (s.sessions || []).forEach(r => referenced.add(r.session)));
+  const drawn = new Set();
+  const node = (i, rel) => {
+    const s = sessions[i];
+    if (!s || drawn.has(i)) return '';
+    drawn.add(i);
+    const kids = (s.sessions || []).map(r => node(r.session, r)).join('');
+    const badge = rel ? `<span class="badge std">${escapeHtml(rel.type)}${rel.description ? ' · ' + escapeHtml(rel.description) : ''}</span> ` : '';
+    return `<li>${badge}${sessionCardHtml(v, s, i)}${kids ? `<ul class="tree">${kids}</ul>` : ''}</li>`;
+  };
+  const roots = sessions.map((_, i) => i).filter(i => !referenced.has(i));
+  const html = roots.map(i => node(i, null)).join('');
+  // Anything not reached from a root (a cycle, say) is listed flat so nothing is lost.
+  const stray = sessions.map((_, i) => i).filter(i => !drawn.has(i)).map(i => node(i, null)).join('');
+  return `<ul class="tree">${html}${stray}</ul>`;
+}
+
 function renderAgentTrace(v) {
   const sessions = v.sessions || [];
   const events = v.events || [];
@@ -1519,22 +1586,7 @@ function renderAgentTrace(v) {
     return acc;
   }, { total: 0, cost: 0, reasoning: 0 });
 
-  const sessHtml = sessions.map((s, i) => {
-    const parts = (s.parties || []).map(p => escapeHtml(partyName(v, p))).join(', ');
-    const env = s.environment ? `<div class="muted">working dir ${escapeHtml(s.environment.working_dir || '—')}` +
-      (s.environment.vcs ? ` · ${escapeHtml(s.environment.vcs.type || '')} ${escapeHtml((s.environment.vcs.revision || '').slice(0, 7))} on ${escapeHtml(s.environment.vcs.branch || '—')}` : '') +
-      `</div>` : '';
-    const kids = (s.sessions || []).map(r => `${escapeHtml(r.type)} → s${r.session}` +
-      (r.description ? ` (${escapeHtml(r.description)})` : '')).join(', ');
-    return `<li><strong>s${i}</strong>
-        ${s.format ? `<span class="badge ai">${escapeHtml(s.format)}</span>` : ''}
-        <span class="muted">${fmtDate(s.start)}${s.duration != null ? ' · ' + fmtDuration(s.duration) : ''}</span>
-        <div>parties: ${parts || '—'}</div>
-        ${s.agent_session_id ? `<div class="muted">agent session ${escapeHtml(s.agent_session_id)}</div>` : ''}
-        ${env}
-        ${kids ? `<div class="muted">${kids}</div>` : ''}
-      </li>`;
-  }).join('');
+  const sessHtml = sessionTreeHtml(v, sessions);
 
   const fa = v.file_attribution && v.file_attribution.files
     ? v.file_attribution.files.map(f => {
@@ -1553,11 +1605,11 @@ function renderAgentTrace(v) {
     ? `<div class="ai-line"><span class="badge ai">tokens: ${tok.total} (reasoning ${tok.reasoning})</span><span class="badge ai">cost $${tok.cost.toFixed(4)}</span></div>` : '';
 
   return `
-    <div class="section"><h2>Agent trace</h2>
+    <div class="section"><h2>${(v.extensions || []).includes('ai_agent') ? 'Agent trace' : 'Sessions &amp; events'}</h2>
       <div class="meta-grid">${recAgent}${vcsLine}</div>
       ${tokLine}
       <h3>Sessions (${sessions.length})</h3>
-      <ul class="ai-list">${sessHtml || '<li class="muted">No sessions.</li>'}</ul>
+      <div class="ai-list">${sessions.length ? sessHtml : '<div class="muted">No sessions.</div>'}</div>
       <h3>Events (${events.length})</h3>
       <div class="ev-list">${events.map(e => renderEvent(e, v)).join('') || '<div class="muted">No event objects.</div>'}</div>
       ${fa ? `<h3>File attribution</h3><ul class="ai-list">${fa}</ul>` : ''}
@@ -2401,6 +2453,23 @@ function renderStirVerificationReport(r, v, a) {
     </div>`;
 }
 
+function renderSipSignaling(sig, v, a) {
+  const p = sig.passport || {};
+  const uri = x => x ? `${escapeHtml(x.uri || '—')}${x.tag ? ` <span class="muted">tag ${escapeHtml(x.tag)}</span>` : ''}` : '—';
+  const verstat = p.verstat || '—';
+  const vcls = /Passed/i.test(verstat) ? 'ai-ok' : (/Fail/i.test(verstat) ? 'ai-err' : '');
+  const media = (sig.media || []).map(m =>
+    `${escapeHtml(m.m || '')} ${escapeHtml(m.codec || '')}${m.srtp ? ' · ' + escapeHtml(m.srtp) : ''}`).join('<br>');
+  return `<div class="sip-card">
+      <div class="sip-row"><span class="key">Call-ID</span><code>${escapeHtml(sig.call_id || '—')}</code></div>
+      <div class="sip-row"><span class="key">From</span>${uri(sig.from)}</div>
+      <div class="sip-row"><span class="key">To</span>${uri(sig.to)}</div>
+      <div class="sip-row"><span class="key">STIR/SHAKEN</span><span class="${vcls}">${escapeHtml(verstat)}</span>
+        <span class="muted">· attestation ${escapeHtml(p.attestation || '—')} · origid <code>${escapeHtml(p.origid || '—')}</code>${p.iat ? ' · iat ' + fmtDate(new Date(p.iat * 1000).toISOString()) : ''}</span></div>
+      <div class="sip-row"><span class="key">Media</span>${media || '—'}</div>
+    </div>`;
+}
+
 function renderAttachment(a, i, v) {
   const label = a.purpose || a.type || 'attachment';
   const head = `<div class="ahead">
@@ -2426,6 +2495,8 @@ function renderAttachment(a, i, v) {
                || (obj && typeof obj.verifier === 'string' && typeof obj.result === 'string')) {
         body = renderStirVerificationReport(obj, v, a) + rawJsonBlock(obj);
       }
+      else if (a.purpose === 'sip_signaling' || (obj && obj.sip_signaling_version))
+        body = renderSipSignaling(obj, v, a) + rawJsonBlock(obj);
       else if (looksLikeConsent)   body = renderConsent(obj, v, a)   + rawJsonBlock(obj);
       else if (looksLikeLifecycle) body = renderLifecycle(obj, v, a) + rawJsonBlock(obj);
       else                         body = renderJsonKv(obj);
