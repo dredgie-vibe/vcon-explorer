@@ -692,8 +692,40 @@
     }
     /* Compact charts: one height for every chart card, overriding inline min-heights */
     .chart-card .chart-wrap,
-    .chart-card .chart-wrap[style] { height: 190px !important; min-height: 0 !important; }
-    @media (max-width: 640px) { .chart-card .chart-wrap, .chart-card .chart-wrap[style] { height: 200px !important; } }
+    .chart-card .chart-wrap[style] { height: 140px !important; min-height: 0 !important; }
+    @media (max-width: 640px) { .chart-card .chart-wrap, .chart-card .chart-wrap[style] { height: 150px !important; } }
+
+    /* Expand button on chart cards */
+    .chart-card .chart-title { display: flex; align-items: center; gap: 8px; }
+    .expand-btn {
+      margin-left: auto; flex: none;
+      width: 28px; height: 28px; border-radius: 6px;
+      border: 1px solid #d5e6f3; background: #fff; color: var(--navy);
+      font-size: 15px; line-height: 1; cursor: pointer;
+    }
+    .expand-btn:hover, .expand-btn:focus-visible { background: var(--blue-pale); outline: none; }
+
+    /* Chart overlay */
+    .chart-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(23,71,126,.45);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .chart-overlay-box {
+      background: #fff; border-radius: 0 16px 0 16px;
+      box-shadow: 0 12px 40px rgba(23,71,126,.25);
+      width: min(1100px, 100%); height: min(80vh, 760px);
+      display: flex; flex-direction: column; padding: 18px 20px;
+    }
+    .chart-overlay-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .chart-overlay-title { font-size: 1.15rem; font-weight: 500; color: var(--navy); flex: 1; }
+    .chart-overlay-close {
+      width: 34px; height: 34px; border-radius: 6px; border: 1px solid #d5e6f3;
+      background: #fff; color: var(--navy); font-size: 22px; line-height: 1; cursor: pointer;
+    }
+    .chart-overlay-close:hover { background: var(--blue-pale); }
+    .chart-overlay-body { position: relative; flex: 1; min-height: 0; }
   </style>
 </head>
 <body>
@@ -1253,6 +1285,7 @@ function renderList() {
   drawAiFormatChart('c-ai-format', all);
   drawTransfersChart('c-transfers', all);
   drawExtAdoptionChart('c-ext-time', all);
+  addExpandButtons();
 }
 
 function pillHtml(group, val, label) {
@@ -1343,6 +1376,67 @@ function refreshCards() {
 }
 
 //---------------- Charts ----------------------------------------------
+// ---- Chart creation wrapper: remembers each config so a chart can be popped out ----
+const CHART_CFGS = {};
+function mkChart(ctx, cfg) {
+  if (ctx && ctx.id) CHART_CFGS[ctx.id] = cfg;
+  return new Chart(ctx, cfg);
+}
+
+// ---- Expand buttons + overlay ----
+function addExpandButtons() {
+  document.querySelectorAll('#app .chart-card').forEach(card => {
+    const cv = card.querySelector('canvas');
+    const title = card.querySelector('.chart-title');
+    if (!cv || !title || title.querySelector('.expand-btn')) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'expand-btn';
+    b.setAttribute('aria-label', 'Expand chart');
+    b.title = 'Expand';
+    b.textContent = '⤢';
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      openChartOverlay(cv.id, title.childNodes[0]?.textContent?.trim() || 'Chart');
+    });
+    title.appendChild(b);
+  });
+}
+
+let OVERLAY_CHART = null;
+function closeChartOverlay() {
+  if (OVERLAY_CHART) { OVERLAY_CHART.destroy(); OVERLAY_CHART = null; }
+  const o = document.getElementById('chart-overlay');
+  if (o) o.remove();
+  document.removeEventListener('keydown', onOverlayKey);
+}
+function onOverlayKey(e) { if (e.key === 'Escape') closeChartOverlay(); }
+
+function openChartOverlay(canvasId, title) {
+  const cfg = CHART_CFGS[canvasId];
+  if (!cfg) return;
+  closeChartOverlay();
+  const wrap = document.createElement('div');
+  wrap.id = 'chart-overlay';
+  wrap.className = 'chart-overlay';
+  wrap.innerHTML = `
+    <div class="chart-overlay-box" role="dialog" aria-modal="true" aria-label="${escapeHtml(title)}">
+      <div class="chart-overlay-head">
+        <div class="chart-overlay-title">${escapeHtml(title)}</div>
+        <button type="button" class="chart-overlay-close" aria-label="Close">×</button>
+      </div>
+      <div class="chart-overlay-body"><canvas id="chart-overlay-canvas"></canvas></div>
+    </div>`;
+  document.body.appendChild(wrap);
+  wrap.addEventListener('click', e => { if (e.target === wrap) closeChartOverlay(); });
+  wrap.querySelector('.chart-overlay-close').addEventListener('click', closeChartOverlay);
+  document.addEventListener('keydown', onOverlayKey);
+  // Same data and options, but view-only (no click-to-filter) and filling the overlay.
+  const ocfg = {...cfg, options: {...cfg.options, responsive: true, maintainAspectRatio: false,
+                                  onClick: null, onHover: null}};
+  OVERLAY_CHART = new Chart(document.getElementById('chart-overlay-canvas'), ocfg);
+}
+
 function destroyCharts() { for (const k in STATE.charts) STATE.charts[k]?.destroy?.(); STATE.charts = {}; }
 
 const PALETTE = ['#1072ba','#65a7db','#17477e','#fdb73e','#8bad44','#5e91cc','#a4d0ef','#354c59'];
@@ -1407,7 +1501,7 @@ function drawCategoryChart(id, vcons) {
   const labels = ['Standard','Extended','Encrypted'];
   const data   = [std, ext, enc];
   const colors = [PALETTE[1], PALETTE[0], '#354c59'];
-  STATE.charts.cat = new Chart(ctx, {
+  STATE.charts.cat = mkChart(ctx, {
     type: 'doughnut',
     data: {labels, datasets:[{data, backgroundColor: colors, borderColor:'#fff', borderWidth:2}]},
     options: {
@@ -1433,7 +1527,7 @@ function drawExtensionChart(id, vcons) {
   const counts = {};
   for (const v of vcons) for (const e of (v.extensions||[])) counts[e] = (counts[e]||0)+1;
   const labels = Object.keys(counts).sort();
-  STATE.charts.ext = new Chart(ctx, {
+  STATE.charts.ext = mkChart(ctx, {
     type: 'bar',
     data: {labels, datasets:[{data: labels.map(l => counts[l]), backgroundColor: PALETTE, borderRadius:4}]},
     options: {
@@ -1450,7 +1544,7 @@ function drawChannelChart(id, vcons) {
   const counts = {};
   for (const v of vcons) for (const ch of vconChannels(v)) counts[ch] = (counts[ch]||0)+1;
   const labels = Object.keys(counts).sort();
-  STATE.charts.chan = new Chart(ctx, {
+  STATE.charts.chan = mkChart(ctx, {
     type: 'bar',
     data: {labels, datasets:[{data: labels.map(l => counts[l]), backgroundColor: PALETTE[0], borderRadius:4}]},
     options: {
@@ -1472,7 +1566,7 @@ function drawTimelineChart(id, vcons) {
     buckets[key] = (buckets[key]||0)+1;
   }
   const labels = Object.keys(buckets).sort();
-  STATE.charts.time = new Chart(ctx, {
+  STATE.charts.time = mkChart(ctx, {
     type: 'line',
     data: {labels, datasets:[{data: labels.map(l => buckets[l]), borderColor: PALETTE[0], backgroundColor:'rgba(16,114,186,.15)', tension:.3, fill:true, pointRadius:3, pointBackgroundColor:PALETTE[0]}]},
     options: {responsive:true, maintainAspectRatio:false,
@@ -1497,7 +1591,7 @@ function drawDurationChart(id, vcons) {
     else if (total < 3600)  counts[3]++;
     else                    counts[4]++;
   }
-  STATE.charts.dur = new Chart(ctx, {
+  STATE.charts.dur = mkChart(ctx, {
     type: 'bar',
     data: {labels: buckets, datasets:[{data: counts, backgroundColor: PALETTE[1], borderRadius:4}]},
     options: {responsive:true, maintainAspectRatio:false,
@@ -1514,7 +1608,7 @@ function drawHourChart(id, vcons) {
     if (!isNaN(t)) hours[t.getUTCHours()]++;
   }
   const labels = hours.map((_,i) => String(i).padStart(2,'0'));
-  STATE.charts.hour = new Chart(ctx, {
+  STATE.charts.hour = mkChart(ctx, {
     type: 'bar',
     data: {labels, datasets:[{data: hours, backgroundColor: PALETTE[3], borderRadius:3}]},
     options: {responsive:true, maintainAspectRatio:false,
@@ -1532,7 +1626,7 @@ function drawTopPhonesChart(id, vcons) {
   }
   const labels = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k])=>k);
   const data   = labels.map(l => counts[l]);
-  STATE.charts.phones = new Chart(ctx, {
+  STATE.charts.phones = mkChart(ctx, {
     type: 'bar',
     data: {labels, datasets:[{data, backgroundColor: PALETTE[0], borderRadius:4}]},
     options: {
@@ -1565,7 +1659,7 @@ function drawAiTokensChart(id, vcons) {
   const labels = ai.map(shortLabel);
   const tokens = ai.map(v => (v.dialog || []).reduce((t, d) => t + aiTokensOf(d), 0));
   const cost   = ai.map(v => +(v.dialog || []).reduce((t, d) => t + (d.token_usage?.cost || 0), 0).toFixed(4));
-  STATE.charts.aiTokens = new Chart(ctx, {
+  STATE.charts.aiTokens = mkChart(ctx, {
     type: 'bar',
     data: {labels, datasets: [
       {label:'Tokens', data: tokens, backgroundColor: PALETTE[0], borderRadius: 4, yAxisID: 'y'},
@@ -1601,7 +1695,7 @@ function drawAiToolsChart(id, vcons) {
   const names = Object.keys(tools).sort((a, b) =>
     (tools[b].ok + tools[b].err) - (tools[a].ok + tools[a].err));
   if (!names.length) return emptyChart(ctx, 'No tool results in ai_agent vCons yet.');
-  STATE.charts.aiTools = new Chart(ctx, {
+  STATE.charts.aiTools = mkChart(ctx, {
     type: 'bar',
     data: {labels: names, datasets: [
       {label:'Completed', data: names.map(n => tools[n].ok),  backgroundColor: '#8bad44', borderRadius: 4},
@@ -1630,7 +1724,7 @@ function drawAiModelsChart(id, vcons) {
   }
   const labels = Object.keys(totals).filter(k => totals[k] > 0).sort((a, b) => totals[b] - totals[a]);
   if (!labels.length) return emptyChart(ctx, 'No model token usage recorded yet.');
-  STATE.charts.aiModels = new Chart(ctx, {
+  STATE.charts.aiModels = mkChart(ctx, {
     type: 'doughnut',
     data: {labels, datasets: [{data: labels.map(l => totals[l]), backgroundColor: PALETTE, borderWidth: 0}]},
     options: {
@@ -1650,7 +1744,7 @@ function drawAiFormatChart(id, vcons) {
     }
   const labels = Object.keys(counts).sort();
   if (!labels.length) return emptyChart(ctx, 'No agent sessions recorded yet.');
-  STATE.charts.aiFormat = new Chart(ctx, {
+  STATE.charts.aiFormat = mkChart(ctx, {
     type: 'doughnut',
     data: {labels, datasets: [{data: labels.map(l => counts[l]), backgroundColor: PALETTE, borderWidth: 0}]},
     options: {
@@ -1670,7 +1764,7 @@ function drawTransfersChart(id, vcons) {
     if (blind || consult) rows.push({label: shortLabel(v), blind, consult});
   }
   if (!rows.length) return emptyChart(ctx, 'No transfer events yet.');
-  STATE.charts.transfers = new Chart(ctx, {
+  STATE.charts.transfers = mkChart(ctx, {
     type: 'bar',
     data: {labels: rows.map(r => r.label), datasets: [
       {label:'Blind transfer',        data: rows.map(r => r.blind),   backgroundColor: PALETTE[0], borderRadius: 4},
@@ -1711,7 +1805,7 @@ function drawExtAdoptionChart(id, vcons) {
     label: e, data: months.map(m => byMonth[m][e] || 0),
     backgroundColor: PALETTE[i % PALETTE.length], borderRadius: 4,
   }));
-  STATE.charts.extTime = new Chart(ctx, {
+  STATE.charts.extTime = mkChart(ctx, {
     type: 'bar',
     data: {labels: months, datasets},
     options: {
@@ -1755,7 +1849,7 @@ function drawMosChart(id, vcons) {
   const mosData = pts.map(p => p.mos);
   const rfData  = pts.map(p => p.rf);
 
-  STATE.charts.mos = new Chart(ctx, {
+  STATE.charts.mos = mkChart(ctx, {
     type: 'line',
     data: {labels, datasets: [
       {label:'MOS', data: mosData, yAxisID:'y',
@@ -1827,7 +1921,7 @@ function drawVendorsChart(id, vcons) {
   }
   const labels = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k])=>k);
   const data   = labels.map(l => counts[l]);
-  STATE.charts.vendors = new Chart(ctx, {
+  STATE.charts.vendors = mkChart(ctx, {
     type: 'bar',
     data: {labels, datasets:[{data, backgroundColor: PALETTE.slice(0, labels.length), borderRadius:4}]},
     options: {responsive:true, maintainAspectRatio:false,
