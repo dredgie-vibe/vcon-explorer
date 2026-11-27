@@ -564,7 +564,7 @@
       content: ""; position: absolute; right: -36px; top: -36px; width: 110px; height: 110px; border-radius: 50%;
       background: radial-gradient(circle, rgba(16,114,186,.13), transparent 70%); pointer-events: none;
     }
-    .kpi .value { font-weight: 400; font-size: 2.2rem; font-variant-numeric: tabular-nums; }
+    .kpi .value { font-weight: 400; font-size: 1.9rem; font-variant-numeric: tabular-nums; }
     .kpi .label { font-weight: 500; }
     .kpi.ai::after { background: radial-gradient(circle, rgba(11,79,108,.16), transparent 70%); }
 
@@ -616,8 +616,9 @@
       background: radial-gradient(circle, rgba(253,183,62,.25), transparent 70%); pointer-events: none;
     }
     .detail-header h1 { color: #fff; font-weight: 500; }
-    .detail-header .key { color: rgba(255,255,255,.72); }
-    .detail-header .val { color: #fff; }
+    /* Higher-specificity overrides so the header labels stay readable on the gradient */
+    .detail-header .meta-grid .key { color: rgba(255,255,255,.88) !important; min-width: 96px; }
+    .detail-header .meta-grid .val { color: #fff !important; font-weight: 500; }
     .detail-header .muted { color: rgba(255,255,255,.8); }
     .detail-header .badge.std { background: rgba(255,255,255,.18); color: #fff; border-color: rgba(255,255,255,.35); }
     .detail-header .badge.cc, .detail-header .badge.wtf, .detail-header .badge.ai { box-shadow: 0 2px 8px -2px rgba(0,0,0,.25); }
