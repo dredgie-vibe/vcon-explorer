@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>vCon Explorer | Alianza</title>
+  <title>vCon Explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -14,7 +14,7 @@
       --gold: #fdb73e; --navy: #17477e; --navy-deep: #354c59;
       --blue-pale: #b9e0f7; --green: #8bad44;
       --bg-soft: #f5f7f8;
-      --card-radius: 0 16px 0 16px;  /* Alianza signature */
+      --card-radius: 0 16px 0 16px;  /* corner accent */
       --shadow-sm: 0 1px 2px rgba(23,71,126,.06), 0 2px 8px rgba(23,71,126,.04);
       --shadow-md: 0 2px 4px rgba(23,71,126,.08), 0 8px 24px rgba(23,71,126,.06);
     }
@@ -637,13 +637,68 @@
     .tree { border-left: 2px solid rgba(101,167,219,.55); }
     .sip-card { border-radius: 12px; }
     a.back-link { display: inline-block; margin-bottom: 10px; font-weight: 500; }
+
+    /* ===== Responsive pass ===== */
+    main > *, .section, .chart-card, .card-grid > *, .kpi, .party-card, .dialog-card { min-width: 0; }
+    video, audio, img, canvas, iframe { max-width: 100%; }
+    .pill-group { flex-wrap: wrap; }
+    .card-grid  { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+    .kpi-row    { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+    .chart-row  { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .party-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+    .meta-grid  { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+    .kv-grid    { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+
+    @media (max-width: 1000px) {
+      header.app-header { flex-wrap: wrap; row-gap: 8px; padding: 12px 20px; }
+      header.app-header .title-block { flex-basis: 100%; order: 2; }
+      header.app-header .header-right { margin-left: auto; }
+      main { padding: 20px 20px 40px; }
+      .filter-bar { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      html { -webkit-text-size-adjust: 100%; }
+      body { font-size: 15px; }
+      header.app-header { padding: 10px 14px; }
+      header.app-header .title-block h1 { font-size: .95rem; }
+      header.app-header .title-block span.sub { display: none; }
+      main { padding: 14px 14px 32px; }
+      h2 { font-size: 1rem; margin: 22px 0 10px; }
+      .kpi-row, .chart-row { grid-template-columns: 1fr 1fr; }
+      .chart-wrap { height: 220px; }
+      .filter-bar { grid-template-columns: 1fr; padding: 14px; }
+      .filter-bar .field[style] { grid-column: 1 / -1 !important; }
+      .card-grid { grid-template-columns: 1fr; gap: 12px; }
+      .vcon-card { padding: 14px 14px 12px 18px; }
+      .vcon-card .meta { flex-wrap: wrap; gap: 6px 12px; }
+      .detail-header { padding: 18px 16px; border-radius: 16px; }
+      .detail-header h1 { font-size: 1.2rem; line-height: 1.3; }
+      .detail-header .meta-grid { grid-template-columns: 1fr; }
+      .section { padding: 14px; border-radius: 14px; }
+      .party-grid { grid-template-columns: 1fr; }
+      .dialog-head { flex-wrap: wrap; }
+      .wtf-seg { grid-template-columns: 78px 1fr; }
+      .wtf-seg .text { grid-column: 1 / -1; }
+      .sip-ladder, .stir-headline, .cq-panel, .cdr-route { grid-template-columns: 1fr !important; }
+      .sip-row .key { min-width: 0; width: 100%; }
+      table { display: block; overflow-x: auto; max-width: 100%; }
+      .ev-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+    @media (max-width: 380px) {
+      .kpi-row, .chart-row { grid-template-columns: 1fr; }
+      .kpi .value { font-size: 1.6rem; }
+    }
+    /* Compact charts: one height for every chart card, overriding inline min-heights */
+    .chart-card .chart-wrap,
+    .chart-card .chart-wrap[style] { height: 190px !important; min-height: 0 !important; }
+    @media (max-width: 640px) { .chart-card .chart-wrap, .chart-card .chart-wrap[style] { height: 200px !important; } }
   </style>
 </head>
 <body>
 
   <header class="app-header">
-    <img class="logo" alt="ALIANZA"
-         src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDQwMC4yIDExNS45Ij48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6IzE3NDc3ZTt9PC9zdHlsZT48L2RlZnM+PGc+PGcgaWQ9IkxheWVyXzEiPjxnPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTcwLjgsNjIuNGwtNy45LTE1LjUtOC4yLDE1LjVoMTYuMlpNNTksMzkuNWg4LjNsMjEuMiwzOC4xaC05LjdsLTQuNC04LjNoLTIzLjRsLTQuMyw4LjNoLTguNmwyMC45LTM4LjEiLz48cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iOTYuMSAzOS41IDEwNC43IDM5LjUgMTA0LjcgNzAuNCAxMzIuNCA3MC40IDEzMi40IDc3LjYgOTYuMSA3Ny42IDk2LjEgMzkuNSIvPjxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iMTQyLjIiIHk9IjM5LjUiIHdpZHRoPSI4LjYiIGhlaWdodD0iMzguMSIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE5Mi40LDYyLjRsLTcuOS0xNS41LTguMywxNS41aDE2LjJaTTE4MC42LDM5LjVoOC4zbDIxLjIsMzguMWgtOS43bC00LjQtOC4zaC0yMy40bC00LjMsOC4zaC04LjZsMjAuOS0zOC4xIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjE2LjIsMzkuNWg1LjlsMjYsMjIuNGMxLjUsMS4yLDIuOSwyLjYsNC4yLDQuMS0uMi0zLjItLjQtNS40LS40LTYuNnYtMjBoNy43djM4LjFoLTUuOWwtMjcuMi0yMy42Yy0xLjEtMS0yLjEtMS45LTMuMS0zLjEuMywyLjkuNCw0LjkuNCw2djIwLjZoLTcuN3YtMzguMVoiLz48cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iMjY3LjcgNzMuNCAyOTMuNiA0Ni4zIDI3MC4zIDQ2LjMgMjcwLjMgMzkuNSAzMDcuNCAzOS41IDMwNy40IDQzLjIgMjgxLjIgNzAuNCAzMDcuNCA3MC40IDMwNy40IDc3LjYgMjY3LjcgNzcuNiAyNjcuNyA3My40Ii8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMzQ0LjQsNjIuNGwtNy45LTE1LjUtOC4yLDE1LjVoMTYuMlpNMzMyLjYsMzkuNWg4LjNsMjEuMiwzOC4xaC05LjdsLTQuNC04LjNoLTIzLjRsLTQuMyw4LjNoLTguNmwyMC45LTM4LjEiLz48L2c+PC9nPjwvZz48L3N2Zz4=" />
     <div class="title-block">
       <h1>vCon Explorer</h1>
     </div>
@@ -685,8 +740,6 @@
   </div>
 
   <footer class="app-footer">
-    <img alt="" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDEwMjQuMjggNzguMDQiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojMTA3MmJhO30uY2xzLTJ7ZmlsbDojNjVhN2RiO30uY2xzLTN7ZmlsbDojZmRiNzNlO30uY2xzLTR7ZmlsbDojYTRkMGVmO30uY2xzLTV7ZmlsbDojYjllMGY3O30uY2xzLTZ7ZmlsbDojNWU5MWNjO30uY2xzLTd7ZmlsbDojMDg0Y2ExO308L3N0eWxlPjwvZGVmcz48cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iMCA2NC40IDAgNjMuNCA2NTAuNzYgNjMuNCA3MzQuNjIgNTUuMiA4MzMuODggMjAuMzMgODc5LjM3IDM3LjczIDkyNi41MyA5LjkxIDkyNi43NyAxMC4wMyA5NjkuMjYgMzAuODIgMTAyMS4xNyAxMC45MSAxMDIxLjUzIDExLjg0IDk2OS4yMSAzMS45MSA5MjYuNTcgMTEuMDUgODc5LjQ2IDM4Ljg0IDgzMy44NiAyMS4zOSA3MzQuODQgNTYuMTggNjUwLjgxIDY0LjM5IDAgNjQuNCIvPjxwb2x5Z29uIGNsYXNzPSJjbHMtMiIgcG9pbnRzPSI1NDMuOCA2Ni4zMiAwIDY2LjMyIDAgNjUuMzIgNTQzLjY3IDY1LjMyIDY2NS4wNCAzMy40MyA2NzguNDIgNDEuODkgNzUxLjk4IDE0LjEzIDc1Mi4xNyAxNC4yMiA4MDIuNjEgMzcuMDggODkyLjg3IDE0LjE1IDg5My4wMSAxNC4yIDk2My4xNyAzOS4zMSAxMDIzLjg2IDExLjQ3IDEwMjQuMjggMTIuMzggOTYzLjIyIDQwLjM5IDk2My4wMyA0MC4zMiA4OTIuODIgMTUuMTkgODAyLjUyIDM4LjEzIDc1MS45NCAxNS4yMSA2NzguMzEgNDMgNjY0Ljg3IDM0LjUxIDU0My44IDY2LjMyIi8+PHBvbHlnb24gY2xhc3M9ImNscy0zIiBwb2ludHM9IjAgNjguMjYgMCA2Ny4yNiA1NjUuNTcgNjcuMjYgNjY4LjQgNDYuNTMgNjc4LjYxIDU3LjEgODEyLjcgNDEuMTIgODQ3Ljc0IDMxLjI1IDg0Ny45IDMxLjMyIDg4NC40MiA0Ny4wNiA5MTguMTkgMzEuNTEgOTMyLjE2IDM2LjY1IDEwMTIuMjYgMS4zMSAxMDEyLjY3IDIuMjMgOTMyLjE5IDM3LjczIDkxOC4yMyAzMi41OSA4ODQuNDMgNDguMTUgODg0LjIyIDQ4LjA2IDg0Ny42NyAzMi4zMSA4MTIuODkgNDIuMDkgNjc4LjI0IDU4LjE1IDY3OC4wNyA1Ny45OCA2NjguMDYgNDcuNjIgNTY1LjY3IDY4LjI1IDAgNjguMjYiLz48cG9seWdvbiBjbGFzcz0iY2xzLTYiIHBvaW50cz0iNTg2Ljc0IDcwLjE5IDAgNzAuMTkgMCA2OS4xOSA1ODYuNjMgNjkuMTkgODM1LjczIDEyLjY5IDgzNS44OCAxMi43NSA4NzQuNjQgMjguMzMgOTQwLjM2IDAgOTQwLjU5IC4xOSA5NzEuMDQgMjQuNDcgMTAxNy41MSAyLjk1IDEwMTcuOTMgMy44NSA5NzAuOSAyNS42NCA5NzAuNjYgMjUuNDQgOTQwLjIgMS4xNiA4NzQuNjUgMjkuNDEgODc0LjQ2IDI5LjMzIDgzNS42NSAxMy43NCA1ODYuNzQgNzAuMTkiLz48cmVjdCBjbGFzcz0iY2xzLTUiIHk9IjcxLjI0IiB3aWR0aD0iNzMwLjI2IiBoZWlnaHQ9IjEiLz48cmVjdCBjbGFzcz0iY2xzLTQiIHk9IjczLjE3IiB3aWR0aD0iNjg5LjM1IiBoZWlnaHQ9IjEiLz48cmVjdCBjbGFzcz0iY2xzLTIiIHk9Ijc1LjExIiB3aWR0aD0iNTE5LjcxIiBoZWlnaHQ9IjEiLz48cmVjdCBjbGFzcz0iY2xzLTIiIHk9Ijc3LjA0IiB3aWR0aD0iNzY0LjgiIGhlaWdodD0iMSIvPjxnPjxwYXRoIGNsYXNzPSJjbHMtNyIgZD0iTTc5OS43OSw3MS4yNGwtMy41NC02LjkxLTMuNjcsNi45MWg3LjIxWk03OTQuNTMsNjEuMDVoMy43bDkuNDQsMTYuOTdoLTQuM2wtMS45OC0zLjcyaC0xMC40M2wtMS45MSwzLjcyaC0zLjgzbDkuMzEtMTYuOTciLz48cG9seWdvbiBjbGFzcz0iY2xzLTciIHBvaW50cz0iODExLjA1IDYxLjA1IDgxNC44OCA2MS4wNSA4MTQuODggNzQuODMgODI3LjIyIDc0LjgzIDgyNy4yMiA3OC4wMiA4MTEuMDUgNzguMDIgODExLjA1IDYxLjA1Ii8+PHJlY3QgY2xhc3M9ImNscy03IiB4PSI4MzEuNTYiIHk9IjYxLjA1IiB3aWR0aD0iMy44MyIgaGVpZ2h0PSIxNi45NyIvPjxwYXRoIGNsYXNzPSJjbHMtNyIgZD0iTTg1My45NSw3MS4yNGwtMy41NC02LjkxLTMuNjcsNi45MWg3LjIxWk04NDguNjgsNjEuMDVoMy43bDkuNDQsMTYuOTdoLTQuM2wtMS45OC0zLjcyaC0xMC40M2wtMS45MSwzLjcyaC0zLjgzbDkuMzEtMTYuOTciLz48cGF0aCBjbGFzcz0iY2xzLTciIGQ9Ik04NjQuNTQsNjEuMDVoMi42MmwxMS41OCwxMGMuNjcuNTYsMS4zMSwxLjE1LDEuODgsMS44NC0uMDktMS40Mi0uMTYtMi40LS4xNi0yLjkzdi04LjkxaDMuNDR2MTYuOTdoLTIuNjFsLTEyLjA5LTEwLjQ5Yy0uNDgtLjQzLS45Mi0uODUtMS4zNy0xLjM4LjEzLDEuMzEuMTYsMi4yLjE2LDIuNjl2OS4xN2gtMy40NXYtMTYuOTdaIi8+PHBvbHlnb24gY2xhc3M9ImNscy03IiBwb2ludHM9Ijg4Ny40NyA3Ni4xNyA4OTguOTggNjQuMDggODg4LjYxIDY0LjA3IDg4OC42MSA2MS4wNSA5MDUuMTQgNjEuMDYgOTA1LjE0IDYyLjczIDg5My40NiA3NC44MyA5MDUuMTQgNzQuODMgOTA1LjE0IDc4LjAyIDg4Ny40NyA3OC4wMiA4ODcuNDcgNzYuMTciLz48cGF0aCBjbGFzcz0iY2xzLTciIGQ9Ik05MjEuNjIsNzEuMjRsLTMuNTQtNi45MS0zLjY3LDYuOTFoNy4yMVpNOTE2LjM2LDYxLjA2aDMuN2w5LjQ0LDE2Ljk2aC00LjMxbC0xLjk4LTMuNzJoLTEwLjQzbC0xLjkxLDMuNzJoLTMuODJsOS4zMS0xNi45NiIvPjwvZz48L3N2Zz4=" />
-    <div class="confidential">Alianza, LLC Confidential &copy; <span id="yr"></span></div>
   </footer>
 
 <script>
@@ -713,7 +766,6 @@ const STATE = {
   charts: {},
 };
 
-document.getElementById('yr').textContent = new Date().getFullYear();
 document.getElementById('help-btn').addEventListener('click',  () => document.getElementById('help-modal').classList.add('show'));
 document.getElementById('help-close').addEventListener('click',() => document.getElementById('help-modal').classList.remove('show'));
 document.getElementById('help-modal').addEventListener('click',(e) => {
@@ -1097,6 +1149,34 @@ function renderList() {
       </div>
     </div>
 
+    <h2>AI agents &amp; transfers</h2>
+    <div class="chart-row" style="grid-template-columns: repeat(auto-fit, minmax(min(100%,420px), 1fr)); margin-top:8px;">
+      <div class="chart-card">
+        <div class="chart-title">AI tokens &amp; cost per AI vCon</div>
+        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ai-tokens"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Tool-call outcomes by tool</div>
+        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ai-tools"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Tokens by model</div>
+        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ai-models"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Agent session format mix</div>
+        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ai-format"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Transfers: blind vs consultative</div>
+        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-transfers"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Extension adoption by month</div>
+        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ext-time"></canvas></div>
+      </div>
+    </div>
+
     <h2>Filter &amp; search</h2>
     <div class="filter-bar">
       <div class="field">
@@ -1167,6 +1247,12 @@ function renderList() {
   drawTopPhonesChart('c-phones', all);
   drawVendorsChart('c-vendors',  all);
   drawMosChart('c-mos',          all);
+  drawAiTokensChart('c-ai-tokens', all);
+  drawAiToolsChart('c-ai-tools',   all);
+  drawAiModelsChart('c-ai-models', all);
+  drawAiFormatChart('c-ai-format', all);
+  drawTransfersChart('c-transfers', all);
+  drawExtAdoptionChart('c-ext-time', all);
 }
 
 function pillHtml(group, val, label) {
@@ -1458,6 +1544,187 @@ function drawTopPhonesChart(id, vcons) {
     },
   });
 }
+// ---- AI agent + transfer + extension-adoption charts ----
+function emptyChart(ctx, msg) {
+  ctx.parentElement.innerHTML = `<div class="muted" style="padding:60px 0;text-align:center;">${msg}</div>`;
+}
+function isAiVcon(v) { return (v.extensions || []).includes('ai_agent'); }
+function aiTokensOf(d) {
+  const t = d.token_usage;
+  return t ? (t.total ?? ((t.input || 0) + (t.output || 0))) : 0;
+}
+function shortLabel(v) {
+  const s = v.subject || v.uuid || '';
+  return s.length > 30 ? s.slice(0, 29) + '…' : s;
+}
+
+function drawAiTokensChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const ai = vcons.filter(isAiVcon);
+  if (!ai.length) return emptyChart(ctx, 'No ai_agent vCons yet.');
+  const labels = ai.map(shortLabel);
+  const tokens = ai.map(v => (v.dialog || []).reduce((t, d) => t + aiTokensOf(d), 0));
+  const cost   = ai.map(v => +(v.dialog || []).reduce((t, d) => t + (d.token_usage?.cost || 0), 0).toFixed(4));
+  STATE.charts.aiTokens = new Chart(ctx, {
+    type: 'bar',
+    data: {labels, datasets: [
+      {label:'Tokens', data: tokens, backgroundColor: PALETTE[0], borderRadius: 4, yAxisID: 'y'},
+      {type:'line', label:'Cost', data: cost, borderColor: PALETTE[3], backgroundColor: PALETTE[3],
+        pointRadius: 4, tension: .2, yAxisID: 'y2'},
+    ]},
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {legend: {position: 'bottom', labels: {color: '#5a646a'}}},
+      scales: {
+        x:  {ticks: {color: '#5a646a', maxRotation: 60, minRotation: 30, autoSkip: false}},
+        y:  {beginAtZero: true, title: {display: true, text: 'tokens'}},
+        y2: {beginAtZero: true, position: 'right', grid: {drawOnChartArea: false}, title: {display: true, text: 'cost'}},
+      },
+    },
+  });
+}
+
+function drawAiToolsChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const tools = {};
+  for (const v of vcons.filter(isAiVcon)) {
+    const nameByCall = {};
+    const events = v.events || [];
+    for (const e of events) if (e.type === 'tool-call' && e.call_id) nameByCall[e.call_id] = e.tool_name || 'unknown';
+    for (const e of events) {
+      if (e.type !== 'tool-result') continue;
+      const name = nameByCall[e.call_id] || 'unknown';
+      tools[name] = tools[name] || {ok: 0, err: 0};
+      if (e.is_error) tools[name].err++; else tools[name].ok++;
+    }
+  }
+  const names = Object.keys(tools).sort((a, b) =>
+    (tools[b].ok + tools[b].err) - (tools[a].ok + tools[a].err));
+  if (!names.length) return emptyChart(ctx, 'No tool results in ai_agent vCons yet.');
+  STATE.charts.aiTools = new Chart(ctx, {
+    type: 'bar',
+    data: {labels: names, datasets: [
+      {label:'Completed', data: names.map(n => tools[n].ok),  backgroundColor: '#8bad44', borderRadius: 4},
+      {label:'Error',     data: names.map(n => tools[n].err), backgroundColor: '#d9534f', borderRadius: 4},
+    ]},
+    options: {
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+      plugins: {legend: {position: 'bottom', labels: {color: '#5a646a'}}},
+      scales: {
+        x: {stacked: true, beginAtZero: true, ticks: {stepSize: 1, color: '#5a646a'}},
+        y: {stacked: true, ticks: {color: '#17477e'}},
+      },
+    },
+  });
+}
+
+function drawAiModelsChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const totals = {};
+  for (const v of vcons.filter(isAiVcon)) {
+    const partyModel = (v.parties || []).find(p => p.agent_meta?.model_id)?.agent_meta.model_id;
+    for (const d of v.dialog || []) {
+      const m = d.model_id || partyModel || 'unknown';
+      totals[m] = (totals[m] || 0) + aiTokensOf(d);
+    }
+  }
+  const labels = Object.keys(totals).filter(k => totals[k] > 0).sort((a, b) => totals[b] - totals[a]);
+  if (!labels.length) return emptyChart(ctx, 'No model token usage recorded yet.');
+  STATE.charts.aiModels = new Chart(ctx, {
+    type: 'doughnut',
+    data: {labels, datasets: [{data: labels.map(l => totals[l]), backgroundColor: PALETTE, borderWidth: 0}]},
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '55%',
+      plugins: {legend: {position: 'right', labels: {color: '#5a646a', boxWidth: 12}}},
+    },
+  });
+}
+
+function drawAiFormatChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const counts = {};
+  for (const v of vcons.filter(isAiVcon))
+    for (const s of v.sessions || []) {
+      const f = s.format || 'unspecified';
+      counts[f] = (counts[f] || 0) + 1;
+    }
+  const labels = Object.keys(counts).sort();
+  if (!labels.length) return emptyChart(ctx, 'No agent sessions recorded yet.');
+  STATE.charts.aiFormat = new Chart(ctx, {
+    type: 'doughnut',
+    data: {labels, datasets: [{data: labels.map(l => counts[l]), backgroundColor: PALETTE, borderWidth: 0}]},
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '55%',
+      plugins: {legend: {position: 'right', labels: {color: '#5a646a', boxWidth: 12}}},
+    },
+  });
+}
+
+function drawTransfersChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const rows = [];
+  for (const v of vcons) {
+    const ev = v.events || [];
+    const blind = ev.filter(e => e.type === 'blind-transfer').length;
+    const consult = ev.filter(e => e.type === 'consultative-transfer').length;
+    if (blind || consult) rows.push({label: shortLabel(v), blind, consult});
+  }
+  if (!rows.length) return emptyChart(ctx, 'No transfer events yet.');
+  STATE.charts.transfers = new Chart(ctx, {
+    type: 'bar',
+    data: {labels: rows.map(r => r.label), datasets: [
+      {label:'Blind transfer',        data: rows.map(r => r.blind),   backgroundColor: PALETTE[0], borderRadius: 4},
+      {label:'Consultative transfer', data: rows.map(r => r.consult), backgroundColor: PALETTE[3], borderRadius: 4},
+    ]},
+    options: {
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+      plugins: {legend: {position: 'bottom', labels: {color: '#5a646a'}}},
+      scales: {
+        x: {stacked: true, beginAtZero: true, ticks: {stepSize: 1, color: '#5a646a'}},
+        y: {stacked: true, ticks: {color: '#17477e'}},
+      },
+    },
+  });
+}
+
+function drawExtAdoptionChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const byMonth = {};
+  const exts = new Set();
+  for (const v of vcons) {
+    if (!v.created_at) continue;
+    const m = String(v.created_at).slice(0, 7);
+    byMonth[m] = byMonth[m] || {none: 0};
+    const list = [...new Set(v.extensions || [])];
+    if (!list.length) byMonth[m].none++;
+    for (const e of list) {
+      exts.add(e);
+      byMonth[m][e] = (byMonth[m][e] || 0) + 1;
+    }
+  }
+  const months = Object.keys(byMonth).sort();
+  if (!months.length) return emptyChart(ctx, 'No dated vCons yet.');
+  const extList = [...exts].sort();
+  const datasets = [{label: 'No extension', data: months.map(m => byMonth[m].none),
+                     backgroundColor: '#c9d1d6', borderRadius: 4}];
+  extList.forEach((e, i) => datasets.push({
+    label: e, data: months.map(m => byMonth[m][e] || 0),
+    backgroundColor: PALETTE[i % PALETTE.length], borderRadius: 4,
+  }));
+  STATE.charts.extTime = new Chart(ctx, {
+    type: 'bar',
+    data: {labels: months, datasets},
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {legend: {position: 'bottom', labels: {color: '#5a646a'}}},
+      scales: {
+        x: {stacked: true, ticks: {color: '#5a646a'}},
+        y: {stacked: true, beginAtZero: true, ticks: {stepSize: 1, color: '#5a646a'}},
+      },
+    },
+  });
+}
+
 function drawMosChart(id, vcons) {
   const ctx = document.getElementById(id);
   // collect (start_time, mos, r_factor, vcon_uuid, subject) for every vCon with a call_quality analysis
