@@ -1,33 +1,28 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "4879312b-2c1e-5094-b78e-b1b58fec8a81",
   "created_at": "2026-04-30T16:10:00+00:00",
-  "subject": "Billing platform migration \u2014 architecture review",
+  "subject": "Billing platform migration — architecture review",
   "parties": [
     {
       "name": "Renata Oduya (Host, Architecture)",
-      "mailto": "renata@northwind.example",
-      "timezone": "America/New_York"
+      "mailto": "renata@northwind.example"
     },
     {
-      "name": "Engineering \u2014 Hiro Tanaka",
-      "mailto": "hiro@northwind.example",
-      "timezone": "America/New_York"
+      "name": "Engineering — Hiro Tanaka",
+      "mailto": "hiro@northwind.example"
     },
     {
-      "name": "Finance Ops \u2014 Marlene Sokol",
-      "mailto": "marlene@northwind.example",
-      "timezone": "America/New_York"
+      "name": "Finance Ops — Marlene Sokol",
+      "mailto": "marlene@northwind.example"
     },
     {
-      "name": "Security \u2014 Quentin Yarrow",
-      "mailto": "quentin@northwind.example",
-      "timezone": "America/New_York"
+      "name": "Security — Quentin Yarrow",
+      "mailto": "quentin@northwind.example"
     },
     {
-      "name": "Legal \u2014 Anya Petrovi\u0107",
-      "mailto": "anya@northwind.example",
-      "timezone": "America/New_York"
+      "name": "Legal — Anya Petrović",
+      "mailto": "anya@northwind.example"
     }
   ],
   "dialog": [
@@ -42,7 +37,6 @@
         3,
         4
       ],
-      "originator": 0,
       "mediatype": "audio/x-wav",
       "filename": "08-conference-billing-arch-review.wav",
       "url": "https://media.vcon.example.net/08-conference-billing-arch-review.wav",
@@ -60,7 +54,7 @@
       "mediatype": "text/plain",
       "vendor": "Otter.ai",
       "product": "Otter v3",
-      "body": "[00:00:00] Host: Welcome everyone \u2014 this is the architecture review for the\nbilling platform migration. We've got engineering, finance ops, and security on the line.\n[00:00:18] Engineering: We're proposing a strangler-fig approach over six months...\n[00:08:42] Security: I want to flag the PCI scope expansion that comes with the new tokenizer.",
+      "body": "[00:00:00] Host: Welcome everyone — this is the architecture review for the\nbilling platform migration. We've got engineering, finance ops, and security on the line.\n[00:00:18] Engineering: We're proposing a strangler-fig approach over six months...\n[00:08:42] Security: I want to flag the PCI scope expansion that comes with the new tokenizer.",
       "encoding": "none"
     },
     {
@@ -73,6 +67,22 @@
       "product": "Claude Sonnet 4.6",
       "body": "Architecture review for billing platform migration. Engineering proposed strangler-fig over six months; Security flagged PCI scope expansion from new tokenizer; Legal noted contractual carve-outs in two key processor agreements.",
       "encoding": "none"
+    }
+  ],
+  "attachments": [],
+  "sessions": [
+    {
+      "start": "2026-04-30T15:00:00+00:00",
+      "parties": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "dialog": [
+        0
+      ]
     }
   ]
 }

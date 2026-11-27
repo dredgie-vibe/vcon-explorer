@@ -1,31 +1,27 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "4bc300a4-cc7a-5326-99f8-f02b0afc299e",
   "created_at": "2026-05-08T17:25:00+00:00",
-  "subject": "Tier-3 escalation \u2014 duplicate charge refund",
+  "subject": "Tier-3 escalation — duplicate charge refund",
   "parties": [
     {
-      "name": "Agent \u2014 Khalid Mansoor",
+      "name": "Agent — Khalid Mansoor",
       "tel": "+1-303-555-0301",
-      "timezone": "America/New_York",
       "role": "agent"
     },
     {
-      "name": "Supervisor \u2014 Reina Esposito",
+      "name": "Supervisor — Reina Esposito",
       "tel": "+1-303-555-0302",
-      "timezone": "America/New_York",
       "role": "supervisor"
     },
     {
-      "name": "Customer \u2014 Hilde Bjornson",
+      "name": "Customer — Hilde Bjornson",
       "tel": "+1-415-555-0421",
-      "timezone": "America/New_York",
       "role": "customer"
     },
     {
-      "name": "SME \u2014 Olamide Ajayi",
+      "name": "SME — Olamide Ajayi",
       "tel": "+1-303-555-0388",
-      "timezone": "America/New_York",
       "role": "sme"
     }
   ],
@@ -40,7 +36,6 @@
         2,
         3
       ],
-      "originator": 2,
       "mediatype": "audio/x-wav",
       "filename": "14-cc-wtf-multispeaker-conference.wav",
       "url": "https://media.vcon.example.net/14-cc-wtf-multispeaker-conference.wav",
@@ -55,16 +50,14 @@
   ],
   "analysis": [
     {
-      "type": "transcript",
+      "type": "wtf_transcription",
       "dialog": [
         0
       ],
       "mediatype": "application/json",
       "vendor": "AssemblyAI",
-      "product": "Universal-2",
-      "schema": "WTF/1.0",
-      "filename": "14-cc-wtf-multispeaker-conference-wtf.json",
-      "body": "{\"wtf_version\": \"1.0\", \"provider\": {\"name\": \"AssemblyAI\", \"model\": \"universal-2\", \"language\": \"en-US\"}, \"channels\": 4, \"speakers\": [{\"speaker\": \"S0\", \"party\": 0, \"role\": \"agent\", \"talk_time_s\": 410.0}, {\"speaker\": \"S1\", \"party\": 1, \"role\": \"supervisor\", \"talk_time_s\": 120.0}, {\"speaker\": \"S2\", \"party\": 2, \"role\": \"customer\", \"talk_time_s\": 540.0}, {\"speaker\": \"S3\", \"party\": 3, \"role\": \"sme\", \"talk_time_s\": 210.0}], \"segments\": [{\"start\": 3.2, \"end\": 11.7, \"speaker\": \"S2\", \"text\": \"This is the third time I've been transferred and I just want a refund.\"}, {\"start\": 12.0, \"end\": 17.4, \"speaker\": \"S0\", \"text\": \"I'm sorry \\u2014 I'm bringing my supervisor onto the line right now.\"}, {\"start\": 17.6, \"end\": 24.1, \"speaker\": \"S1\", \"text\": \"Hi Hilde, this is Reina, the supervisor. I'm reviewing the case now.\"}], \"quality\": {\"overall_confidence\": 0.88, \"redaction_applied\": true}}",
+      "product": "universal-2",
+      "body": "{\"transcript\": {\"text\": \"This is the third time I've been transferred and I just want a refund. I'm sorry \\u2014 I'm bringing my supervisor onto the line right now. Hi Hilde, this is Reina, the supervisor. I'm reviewing the case now.\", \"language\": \"en-US\", \"duration\": 24.1, \"confidence\": 0.88}, \"segments\": [{\"id\": 0, \"start\": 3.2, \"end\": 11.7, \"text\": \"This is the third time I've been transferred and I just want a refund.\", \"confidence\": 0.88, \"speaker\": 2}, {\"id\": 1, \"start\": 12.0, \"end\": 17.4, \"text\": \"I'm sorry \\u2014 I'm bringing my supervisor onto the line right now.\", \"confidence\": 0.88, \"speaker\": 0}, {\"id\": 2, \"start\": 17.6, \"end\": 24.1, \"text\": \"Hi Hilde, this is Reina, the supervisor. I'm reviewing the case now.\", \"confidence\": 0.88, \"speaker\": 1}], \"speakers\": {\"0\": {\"id\": 0, \"label\": \"Agent \\u2014 Khalid Mansoor\", \"segments\": [1], \"total_time\": 410.0, \"confidence\": 0.88}, \"1\": {\"id\": 1, \"label\": \"Supervisor \\u2014 Reina Esposito\", \"segments\": [2], \"total_time\": 120.0, \"confidence\": 0.88}, \"2\": {\"id\": 2, \"label\": \"Customer \\u2014 Hilde Bjornson\", \"segments\": [0], \"total_time\": 540.0, \"confidence\": 0.88}, \"3\": {\"id\": 3, \"label\": \"SME \\u2014 Olamide Ajayi\", \"segments\": [], \"total_time\": 210.0, \"confidence\": 0.88}}, \"metadata\": {\"created_at\": \"2026-05-08T17:25:00+00:00\", \"processed_at\": \"2026-05-08T17:25:00+00:00\", \"provider\": \"assemblyai\", \"model\": \"universal-2\", \"audio\": {\"duration\": 24.1}, \"options\": {\"language\": \"en-US\"}}, \"quality\": {\"average_confidence\": 0.88, \"processing_warnings\": []}}",
       "encoding": "json"
     },
     {
@@ -81,9 +74,21 @@
   ],
   "extensions": [
     "CC",
-    "WTF"
+    "wtf_transcription"
   ],
-  "must_support": [
-    "WTF"
+  "attachments": [],
+  "sessions": [
+    {
+      "start": "2026-05-08T17:00:00+00:00",
+      "parties": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "dialog": [
+        0
+      ]
+    }
   ]
 }

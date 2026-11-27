@@ -1,28 +1,24 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "3a9e23b7-98b6-5717-a185-2fe25a72a78e",
   "created_at": "2026-05-04T13:20:00+00:00",
-  "subject": "Platform standup \u2014 vCon dashboard initiative",
+  "subject": "Platform standup — vCon dashboard initiative",
   "parties": [
     {
       "name": "Maya Lindholm",
-      "mailto": "maya@alianza.example",
-      "timezone": "America/New_York"
+      "mailto": "maya@alianza.example"
     },
     {
       "name": "Eli Chen",
-      "mailto": "eli@alianza.example",
-      "timezone": "America/New_York"
+      "mailto": "eli@alianza.example"
     },
     {
       "name": "Devi Rao",
-      "mailto": "devi@alianza.example",
-      "timezone": "America/New_York"
+      "mailto": "devi@alianza.example"
     },
     {
-      "name": "Tom\u00e1s Fuentes",
-      "mailto": "tomas@alianza.example",
-      "timezone": "America/New_York"
+      "name": "Tomás Fuentes",
+      "mailto": "tomas@alianza.example"
     }
   ],
   "dialog": [
@@ -36,7 +32,6 @@
         2,
         3
       ],
-      "originator": 0,
       "mediatype": "video/mp4",
       "filename": "03-team-standup-vcon-dashboard.mp4",
       "url": "https://media.vcon.example.net/03-team-standup-vcon-dashboard.mp4",
@@ -54,7 +49,7 @@
       "mediatype": "text/plain",
       "vendor": "Otter.ai",
       "product": "Otter v3",
-      "body": "Standup notes \u2014 Platform team \u2014 vCon dashboard initiative.\nYesterday: Maya finished the parties parser; Eli wired up the search index.\nToday: Maya integrates analysis filtering; Eli adds attachment previews; Devi\ninvestigates SCITT receipt verification. Blockers: waiting on the design system\nupdate from Brand for the dialog timeline component.",
+      "body": "Standup notes — Platform team — vCon dashboard initiative.\nYesterday: Maya finished the parties parser; Eli wired up the search index.\nToday: Maya integrates analysis filtering; Eli adds attachment previews; Devi\ninvestigates SCITT receipt verification. Blockers: waiting on the design system\nupdate from Brand for the dialog timeline component.",
       "encoding": "none"
     },
     {
@@ -71,7 +66,6 @@
   ],
   "attachments": [
     {
-      "type": "slides",
       "mediatype": "application/pdf",
       "filename": "03-team-standup-vcon-dashboard-slides.pdf",
       "dialog": [
@@ -79,7 +73,22 @@
       ],
       "url": "https://media.vcon.example.net/03-team-standup-vcon-dashboard-slides.pdf",
       "content_hash": "sha512-5af10c1ba01424bce8854ec9646b041f2a5c028971efe5267034d96faa118d5f9ba69be751e50cefbe719b599252dcb3d16ae69493648078daa7919dbec80c30",
-      "alg": "SHA-512"
+      "alg": "SHA-512",
+      "purpose": "slides"
+    }
+  ],
+  "sessions": [
+    {
+      "start": "2026-05-04T13:00:00+00:00",
+      "parties": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "dialog": [
+        0
+      ]
     }
   ]
 }

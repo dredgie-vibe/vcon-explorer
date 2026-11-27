@@ -1,18 +1,16 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "e333d68d-5264-5cf7-9ad8-1a16611dfdf2",
   "created_at": "2026-04-26T17:00:00+00:00",
-  "subject": "Interview \u2014 Staff Platform Engineer (River Kobayashi)",
+  "subject": "Interview — Staff Platform Engineer (River Kobayashi)",
   "parties": [
     {
       "name": "Yusuf Ademola (Interviewer, Eng Manager)",
-      "mailto": "yusuf@northwind.example",
-      "timezone": "America/New_York"
+      "mailto": "yusuf@northwind.example"
     },
     {
-      "name": "Candidate \u2014 River Kobayashi",
-      "mailto": "river.kobayashi@example.com",
-      "timezone": "America/New_York"
+      "name": "Candidate — River Kobayashi",
+      "mailto": "river.kobayashi@example.com"
     }
   ],
   "dialog": [
@@ -24,7 +22,6 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "video/mp4",
       "filename": "10-interview-staff-platform-eng.mp4",
       "url": "https://media.vcon.example.net/10-interview-staff-platform-eng.mp4",
@@ -42,7 +39,7 @@
       "mediatype": "text/plain",
       "vendor": "OpenAI",
       "product": "Whisper Large v3",
-      "body": "[00:00:00] Interviewer: Welcome, thanks for making the time. Tell me a bit about your last project.\n[00:00:08] Candidate: Sure \u2014 I led the rebuild of the realtime media stack at my previous company...\n[00:14:22] Interviewer: How did you handle the SIP/WebRTC interop edge cases?\n[00:14:30] Candidate: We sat between a Kamailio edge proxy and an Asterisk B2BUA...",
+      "body": "[00:00:00] Interviewer: Welcome, thanks for making the time. Tell me a bit about your last project.\n[00:00:08] Candidate: Sure — I led the rebuild of the realtime media stack at my previous company...\n[00:14:22] Interviewer: How did you handle the SIP/WebRTC interop edge cases?\n[00:14:30] Candidate: We sat between a Kamailio edge proxy and an Asterisk B2BUA...",
       "encoding": "none"
     },
     {
@@ -55,6 +52,19 @@
       "product": "Structured Interview",
       "body": "{\"rubric\": \"staff_platform_engineer_v3\", \"scores\": {\"systems_design\": 4, \"rt_media\": 5, \"leadership\": 4, \"communication\": 4}, \"recommendation\": \"hire\"}",
       "encoding": "json"
+    }
+  ],
+  "attachments": [],
+  "sessions": [
+    {
+      "start": "2026-04-26T16:00:00+00:00",
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0
+      ]
     }
   ]
 }

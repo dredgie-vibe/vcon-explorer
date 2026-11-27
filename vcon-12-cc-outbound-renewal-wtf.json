@@ -1,21 +1,19 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "338cf4ca-f2cc-5a74-8201-7a6d690e2540",
   "created_at": "2026-05-06T19:25:00+00:00",
-  "subject": "Outbound renewal \u2014 Yuki Watanabe (Q2 2026)",
+  "subject": "Outbound renewal — Yuki Watanabe (Q2 2026)",
   "parties": [
     {
-      "name": "Agent \u2014 Tom\u00e1s Caballero",
+      "name": "Agent — Tomás Caballero",
       "tel": "+1-303-555-0144",
       "mailto": "tomas.c@kestrelpay.example",
-      "timezone": "America/New_York",
       "role": "agent"
     },
     {
-      "name": "Customer \u2014 Yuki Watanabe",
+      "name": "Customer — Yuki Watanabe",
       "tel": "+1-415-555-0167",
       "mailto": "yuki.w@example.com",
-      "timezone": "America/New_York",
       "role": "customer",
       "contact_list": "renewals-q2-2026"
     }
@@ -29,7 +27,6 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "audio/x-wav",
       "filename": "12-cc-outbound-renewal-campaign.wav",
       "url": "https://media.vcon.example.net/12-cc-outbound-renewal-campaign.wav",
@@ -44,16 +41,14 @@
   ],
   "analysis": [
     {
-      "type": "transcript",
+      "type": "wtf_transcription",
       "dialog": [
         0
       ],
       "mediatype": "application/json",
       "vendor": "Deepgram",
-      "product": "Nova-3",
-      "schema": "WTF/1.0",
-      "filename": "12-cc-outbound-renewal-campaign-wtf.json",
-      "body": "{\"wtf_version\": \"1.0\", \"provider\": {\"name\": \"Deepgram\", \"model\": \"nova-3\", \"language\": \"en-US\"}, \"channels\": 2, \"speakers\": [{\"speaker\": \"S0\", \"party\": 0, \"role\": \"agent\", \"talk_time_s\": 201.4}, {\"speaker\": \"S1\", \"party\": 1, \"role\": \"customer\", \"talk_time_s\": 174.1}], \"segments\": [{\"start\": 2.1, \"end\": 7.4, \"speaker\": \"S0\", \"text\": \"Hi Yuki, this is Tom\\u00e1s from Kestrel Pay calling about your annual renewal.\"}, {\"start\": 7.5, \"end\": 11.2, \"speaker\": \"S1\", \"text\": \"Hey Tom\\u00e1s \\u2014 yeah, I saw the email.\"}, {\"start\": 11.3, \"end\": 18.85, \"speaker\": \"S0\", \"text\": \"We have a multi-year option this year that would lock pricing for 24 months.\"}], \"quality\": {\"overall_confidence\": 0.91, \"redaction_applied\": true}}",
+      "product": "nova-3",
+      "body": "{\"transcript\": {\"text\": \"Hi Yuki, this is Tom\\u00e1s from Kestrel Pay calling about your annual renewal. Hey Tom\\u00e1s \\u2014 yeah, I saw the email. We have a multi-year option this year that would lock pricing for 24 months.\", \"language\": \"en-US\", \"duration\": 18.85, \"confidence\": 0.91}, \"segments\": [{\"id\": 0, \"start\": 2.1, \"end\": 7.4, \"text\": \"Hi Yuki, this is Tom\\u00e1s from Kestrel Pay calling about your annual renewal.\", \"confidence\": 0.91, \"speaker\": 0}, {\"id\": 1, \"start\": 7.5, \"end\": 11.2, \"text\": \"Hey Tom\\u00e1s \\u2014 yeah, I saw the email.\", \"confidence\": 0.91, \"speaker\": 1}, {\"id\": 2, \"start\": 11.3, \"end\": 18.85, \"text\": \"We have a multi-year option this year that would lock pricing for 24 months.\", \"confidence\": 0.91, \"speaker\": 0}], \"speakers\": {\"0\": {\"id\": 0, \"label\": \"Agent \\u2014 Tom\\u00e1s Caballero\", \"segments\": [0, 2], \"total_time\": 201.4, \"confidence\": 0.91}, \"1\": {\"id\": 1, \"label\": \"Customer \\u2014 Yuki Watanabe\", \"segments\": [1], \"total_time\": 174.1, \"confidence\": 0.91}}, \"metadata\": {\"created_at\": \"2026-05-06T19:25:00+00:00\", \"processed_at\": \"2026-05-06T19:25:00+00:00\", \"provider\": \"deepgram\", \"model\": \"nova-3\", \"audio\": {\"duration\": 18.85}, \"options\": {\"language\": \"en-US\"}}, \"quality\": {\"average_confidence\": 0.91, \"processing_warnings\": []}}",
       "encoding": "json"
     },
     {
@@ -81,9 +76,19 @@
   ],
   "extensions": [
     "CC",
-    "WTF"
+    "wtf_transcription"
   ],
-  "must_support": [
-    "WTF"
+  "attachments": [],
+  "sessions": [
+    {
+      "start": "2026-05-06T19:15:00+00:00",
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0
+      ]
+    }
   ]
 }

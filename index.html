@@ -774,13 +774,13 @@ function vconChannels(v) {
   return set;
 }
 function badgeForExt(e) {
-  const map = {CC:'cc', WTF:'wtf', Consent:'cons', SIP:'sip',
+  const map = {CC:'cc', WTF:'wtf', wtf_transcription:'wtf', Consent:'cons', SIP:'sip',
                'sip-signaling':'sip', Lifecycle:'life'};
   return `<span class="badge ${map[e] || 'std'}">${escapeHtml(e)}</span>`;
 }
 // The "SIP" filter pill matches the legacy "SIP" extension token AND the
 // formal "sip-signaling" token registered by draft-howe-vcon-sip-signaling.
-const EXT_ALIASES = { SIP: ['SIP', 'sip-signaling'] };
+const EXT_ALIASES = { SIP: ['SIP', 'sip-signaling'], WTF: ['WTF', 'wtf_transcription'] };
 function badgeForChannel(c) {
   return `<span class="badge channel">${escapeHtml(c)}</span>`;
 }
@@ -1603,11 +1603,19 @@ const CHANNEL_ICONS = {
   audio:    '🎙️', video: '🎬', text: '💬', sms: '💬',
   webchat:  '💻', email: '✉️', voicemail: '📭', other: '📦',
 };
+// core-05: the originator is a Session Object property. The first party of a
+// session is the originator unless the session says otherwise.
+function originatorName(v, dialogIdx) {
+  const s = (v.sessions || []).find(s => (s.dialog || []).includes(dialogIdx));
+  if (!s) return '—';
+  const idx = (s.originator != null) ? s.originator : (s.parties || [])[0];
+  return idx != null ? (v.parties[idx]?.name || `party#${idx}`) : '—';
+}
 function renderDialog(d, i, v) {
   const ch = classifyChannel(d);
   const icon = CHANNEL_ICONS[ch] || '📦';
   const partiesNames = (d.parties||[]).map(p => (v.parties[p]?.name || `party#${p}`)).join(', ');
-  const orig = (d.originator != null) ? (v.parties[d.originator]?.name || `party#${d.originator}`) : '—';
+  const orig = originatorName(v, i);
   let body = '';
 
   if (d.type === 'recording' && d.metadata_only) {
@@ -1693,22 +1701,36 @@ function renderAnalysis(a, i, v) {
   } else if (parsed && Array.isArray(parsed.segments)) {
     // WTF-style transcript
     const refDialog = (a.dialog && a.dialog.length) ? a.dialog[0] : null;
-    const speakers = parsed.speakers || [];
+    // wtf-03 shape: speakers is an object keyed by id; legacy WTF/1.0: array of {speaker, party, role}
     const speakerLookup = {};
-    for (const sp of speakers) speakerLookup[sp.speaker] = sp;
+    if (Array.isArray(parsed.speakers)) {
+      for (const sp of parsed.speakers) {
+        speakerLookup[String(sp.speaker)] = {
+          name: (sp.party != null && v.parties[sp.party]) ? v.parties[sp.party].name : sp.speaker,
+          role: sp.role,
+        };
+      }
+    } else {
+      for (const k of Object.keys(parsed.speakers || {})) {
+        speakerLookup[k] = { name: parsed.speakers[k].label, role: null };
+      }
+    }
+    const redacted = new Set(((parsed.extensions || {}).redactions || []).map(r => r.segment));
     const segs = parsed.segments.map(seg => {
-      const sp = speakerLookup[seg.speaker] || {};
-      const partyName = (sp.party != null && v.parties[sp.party]) ? v.parties[sp.party].name : seg.speaker;
+      const sp = speakerLookup[String(seg.speaker)] || {};
+      const partyName = sp.name || `speaker ${seg.speaker}`;
       const role = sp.role ? `<span class="role">${escapeHtml(sp.role)}</span>` : '';
       const ts = `${seg.start.toFixed(1)}s → ${seg.end.toFixed(1)}s`;
-      const cls = seg.redaction ? 'wtf-seg redacted' : 'wtf-seg';
+      const cls = (seg.redaction || redacted.has(seg.id)) ? 'wtf-seg redacted' : 'wtf-seg';
       return `<div class="${cls}" data-dialog="${refDialog!=null?refDialog:''}" data-start="${seg.start}">
         <span class="ts">${escapeHtml(ts)}</span>
         <span class="speaker">${escapeHtml(partyName)}${role}</span>
         <span class="text">${escapeHtml(seg.text)}</span>
       </div>`;
     }).join('');
-    const meta = parsed.quality ? `<div class="muted" style="font-size:.78rem;margin-bottom:6px;">confidence: ${parsed.quality.overall_confidence ?? '—'} · redaction: ${parsed.quality.redaction_applied ? 'yes' : 'no'}</div>` : '';
+    const q = parsed.quality || {};
+    const conf = q.overall_confidence ?? q.average_confidence ?? '—';
+    const meta = parsed.quality ? `<div class="muted" style="font-size:.78rem;margin-bottom:6px;">confidence: ${conf} · redaction: ${(q.redaction_applied || redacted.size) ? 'yes' : 'no'}</div>` : '';
     body = `${meta}<div class="wtf-segments">${segs}</div>`;
   } else if (parsed && typeof parsed === 'object') {
     // Generic JSON (sentiment / scorecard / disposition / etc.) — pretty kv
@@ -2240,10 +2262,9 @@ function renderAttachment(a, i, v) {
     const [ok, obj] = tryParseJson(a.body);
     if (ok) {
       // Consent and lifecycle get dedicated visual panels + raw JSON underneath.
-      const looksLikeConsent = a.type === 'consent'
+      const looksLikeConsent = a.purpose === 'consent'
         || (obj && Array.isArray(obj.consents) && typeof obj.consent_version === 'string');
-      const looksLikeLifecycle = a.type === 'lifecycle'
-        || (obj && Array.isArray(obj.events) && typeof obj.lifecycle_version === 'string');
+      const looksLikeLifecycle = (obj && Array.isArray(obj.events) && typeof obj.lifecycle_version === 'string');
       // draft-howe-vcon-sip-signaling attachments — dispatch by `purpose`.
       if      (a.purpose === 'sip-message-trace'
                || (obj && Array.isArray(obj.messages) && obj.version && obj.call_id)) {

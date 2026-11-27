@@ -1,25 +1,22 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "ab05e8b7-6973-5296-8898-81e51c7cf6f9",
   "created_at": "2026-05-04T17:00:00+00:00",
   "subject": "QM-monitored support call (router intermittent)",
   "parties": [
     {
-      "name": "Agent \u2014 Paloma Ibarra",
+      "name": "Agent — Paloma Ibarra",
       "tel": "+1-737-555-0801",
-      "timezone": "America/New_York",
       "role": "agent"
     },
     {
-      "name": "Customer \u2014 Felipe Gallego",
+      "name": "Customer — Felipe Gallego",
       "tel": "+1-415-555-0455",
-      "timezone": "America/New_York",
       "role": "customer"
     },
     {
-      "name": "Supervisor \u2014 Naila Khoury",
+      "name": "Supervisor — Naila Khoury",
       "tel": "+1-737-555-0888",
-      "timezone": "America/New_York",
       "role": "supervisor"
     }
   ],
@@ -33,7 +30,6 @@
         1,
         2
       ],
-      "originator": 1,
       "mediatype": "audio/x-wav",
       "filename": "17-cc-supervisor-monitor.wav",
       "url": "https://media.vcon.example.net/17-cc-supervisor-monitor.wav",
@@ -43,19 +39,7 @@
       "campaign": "qm-coaching-may26",
       "interaction_type": "voice",
       "interaction_id": "INT-QM-44189",
-      "skill": "general-tier1",
-      "party_history": [
-        {
-          "party": 2,
-          "event": "silent_join",
-          "time": "2026-05-04T16:45:30+00:00"
-        },
-        {
-          "party": 2,
-          "event": "drop",
-          "time": "2026-05-04T16:57:00+00:00"
-        }
-      ]
+      "skill": "general-tier1"
     }
   ],
   "analysis": [
@@ -84,5 +68,37 @@
   ],
   "extensions": [
     "CC"
+  ],
+  "attachments": [],
+  "sessions": [
+    {
+      "start": "2026-05-04T16:45:00+00:00",
+      "parties": [
+        1,
+        0,
+        2
+      ],
+      "dialog": [
+        0
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "join",
+      "time": "2026-05-04T16:45:30+00:00",
+      "party": 2,
+      "sessions": [
+        0
+      ]
+    },
+    {
+      "type": "drop",
+      "time": "2026-05-04T16:57:00+00:00",
+      "party": 2,
+      "sessions": [
+        0
+      ]
+    }
   ]
 }

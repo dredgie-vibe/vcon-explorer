@@ -1,8 +1,8 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "fd3c18f5-e7fe-5596-a315-4fe51d6c30f8",
   "created_at": "2026-05-05T14:36:18+00:00",
-  "subject": "Manhattan NY \u2192 Boston MA \u2014 good narrowband",
+  "subject": "Manhattan NY → Boston MA — good narrowband",
   "parties": [
     {
       "name": "Devorah Greenwald",
@@ -16,7 +16,6 @@
         "region": "NY",
         "country": "US"
       },
-      "timezone": "America/New_York",
       "stir": "eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9jZXJ0LnN0aXJzaGFrZW4uYWxpYW56YS5leGFtcGxlL3N0aS1jZXJ0LnBlbSJ9.eyJhdHRlc3QiOiJCIiwiZGVzdCI6eyJ0biI6WyIxNjE3NTU1MDcxOSJdfSwiaWF0IjoxNzc3OTkxNTk4LCJvcmlnIjp7InRuIjoiMTIxMjU1NTAzMDEifSwib3JpZ2lkIjoiMTRGMzc3RUI4QUQzNUFERTg1RDZDNjVCMjMifQ.ezgx6Q0zxv__l5KqmfKSBkr_j7HCO6b4PCCeRQIbd_PYQDlMc4eG_i0x0MzzZqJGLL8xldzBaSPu7wdb1-ZCqg"
     },
     {
@@ -30,8 +29,7 @@
         "locality": "Boston",
         "region": "MA",
         "country": "US"
-      },
-      "timezone": "America/New_York"
+      }
     }
   ],
   "dialog": [
@@ -43,7 +41,6 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "audio/x-wav",
       "disposition": "answered",
       "metadata_only": true,
@@ -115,7 +112,6 @@
       "body": "{\n  \"verifier\": \"Alianza STI-VS / shaken-verify-01.alianza.example\",\n  \"timestamp\": \"2026-05-05T14:33:18.120000+00:00\",\n  \"result\": \"verified\",\n  \"attestation\": \"B\",\n  \"orig_tn\": \"+12125550301\",\n  \"dest_tn\": [\n    \"+16175550719\"\n  ]\n}"
     },
     {
-      "type": "sip_pcap",
       "mediatype": "application/vnd.tcpdump.pcap",
       "filename": "22-quality-nyc-boston-good-trace.pcap",
       "dialog": [
@@ -123,10 +119,23 @@
       ],
       "url": "https://media.vcon.example.net/22-quality-nyc-boston-good-trace.pcap",
       "content_hash": "sha512-592436ca085a2db3d51aa260fa80d4d5a8b1b3c654dc64b48089f9b16f09ef03230e13be21910742069ba5268f4c29f37b2c66a4c418f78d7dc1046d220338d9",
-      "alg": "SHA-512"
+      "alg": "SHA-512",
+      "purpose": "sip_pcap"
     }
   ],
   "extensions": [
     "sip-signaling"
+  ],
+  "sessions": [
+    {
+      "start": "2026-05-05T14:33:18+00:00",
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0
+      ]
+    }
   ]
 }

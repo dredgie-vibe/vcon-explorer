@@ -1,8 +1,8 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "cd2e0b4f-032b-5740-ba00-b6c6b77ad654",
   "created_at": "2026-05-06T09:50:05+00:00",
-  "subject": "Chicago IL \u2192 Denver CO \u2014 degraded (jitter+loss)",
+  "subject": "Chicago IL → Denver CO — degraded (jitter+loss)",
   "parties": [
     {
       "name": "Solomon Patel",
@@ -16,7 +16,6 @@
         "region": "IL",
         "country": "US"
       },
-      "timezone": "America/Chicago",
       "stir": "eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9jZXJ0LnN0aXJzaGFrZW4uYWxpYW56YS5leGFtcGxlL3N0aS1jZXJ0LnBlbSJ9.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxNzIwNTU1MDIxMCJdfSwiaWF0IjoxNzc4MDYwODI1LCJvcmlnIjp7InRuIjoiMTMxMjU1NTA0NjYifSwib3JpZ2lkIjoiRDJBRUVGMzJEN0UxNUE4MUFEODA5NjRENzAifQ.pHaO_Haxc7es3hCdT1mwSqbEOds_XlNHhEPb5vTjLniB0Br74i9xBgGX6yZcCG4_BrLk6VNoHPPk4Ik36a-20Q"
     },
     {
@@ -30,8 +29,7 @@
         "locality": "Denver",
         "region": "CO",
         "country": "US"
-      },
-      "timezone": "America/Denver"
+      }
     }
   ],
   "dialog": [
@@ -43,7 +41,6 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "audio/x-wav",
       "disposition": "answered",
       "metadata_only": true,
@@ -115,7 +112,6 @@
       "body": "{\n  \"verifier\": \"Alianza STI-VS / shaken-verify-01.alianza.example\",\n  \"timestamp\": \"2026-05-06T09:47:05.120000+00:00\",\n  \"result\": \"verified\",\n  \"attestation\": \"A\",\n  \"orig_tn\": \"+13125550466\",\n  \"dest_tn\": [\n    \"+17205550210\"\n  ]\n}"
     },
     {
-      "type": "sip_pcap",
       "mediatype": "application/vnd.tcpdump.pcap",
       "filename": "23-quality-chicago-denver-degraded-trace.pcap",
       "dialog": [
@@ -123,10 +119,23 @@
       ],
       "url": "https://media.vcon.example.net/23-quality-chicago-denver-degraded-trace.pcap",
       "content_hash": "sha512-2842faf0ee5a8a2732039e75803be81683da4083d4cad6a0a96d7cd39fda603f8ca48db191c14d46989a21a0215bea319f02f52caa2d960331464becc57a007a",
-      "alg": "SHA-512"
+      "alg": "SHA-512",
+      "purpose": "sip_pcap"
     }
   ],
   "extensions": [
     "sip-signaling"
+  ],
+  "sessions": [
+    {
+      "start": "2026-05-06T09:47:05+00:00",
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0
+      ]
+    }
   ]
 }

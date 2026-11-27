@@ -1,18 +1,16 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "5bc6ad31-340f-55c1-8e30-38ba60b0469c",
   "created_at": "2026-04-22T19:12:00+00:00",
-  "subject": "SMS \u2014 3pm walkthrough confirmation",
+  "subject": "SMS — 3pm walkthrough confirmation",
   "parties": [
     {
       "name": "Aisha Holloway",
-      "tel": "+1-646-555-0190",
-      "timezone": "America/New_York"
+      "tel": "+1-646-555-0190"
     },
     {
       "name": "Lisa Bertrand",
-      "tel": "+1-646-555-0123",
-      "timezone": "America/New_York"
+      "tel": "+1-646-555-0123"
     }
   ],
   "dialog": [
@@ -23,7 +21,6 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "text/plain",
       "body": "Hey, are we still on for the 3pm walkthrough?",
       "encoding": "none"
@@ -35,9 +32,8 @@
         0,
         1
       ],
-      "originator": 1,
       "mediatype": "text/plain",
-      "body": "Yes \u2014 sending the Zoom link in a sec.",
+      "body": "Yes — sending the Zoom link in a sec.",
       "encoding": "none"
     },
     {
@@ -47,7 +43,6 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "text/plain",
       "body": "Thanks. Should I bring the redlined SOW?",
       "encoding": "none"
@@ -59,10 +54,25 @@
         0,
         1
       ],
-      "originator": 1,
       "mediatype": "text/plain",
       "body": "Please. Lisa wants to see the changes before we sign.",
       "encoding": "none"
+    }
+  ],
+  "attachments": [],
+  "sessions": [
+    {
+      "start": "2026-04-22T18:12:00+00:00",
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0,
+        1,
+        2,
+        3
+      ]
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "fd41d640-10b8-5623-87ea-c3ca010b1c33",
   "created_at": "2026-05-04T17:15:00+00:00",
-  "subject": "Santa Clarita CA \u2192 Scottsdale AZ \u2014 pristine line",
+  "subject": "Santa Clarita CA → Scottsdale AZ — pristine line",
   "parties": [
     {
       "name": "Mariana Velasco",
@@ -16,7 +16,6 @@
         "region": "CA",
         "country": "US"
       },
-      "timezone": "America/Los_Angeles",
       "stir": "eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9jZXJ0LnN0aXJzaGFrZW4uYWxpYW56YS5leGFtcGxlL3N0aS1jZXJ0LnBlbSJ9.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxNDgwNTU1MDE4OCJdfSwiaWF0IjoxNzc3OTE0NzIwLCJvcmlnIjp7InRuIjoiMTY2MTU1NTAxNDIifSwib3JpZ2lkIjoiNTU3OEJFREFEQUJFNUI2RkE4RUFFQ0RGQjUifQ.MO8jWkIXSmtGK0NPF2SmvjNZilRXhXDMbyjpTLApXR2RDUrdelmLb7nNo1PEtbQiyynJ1Db1OrbtgsBmSIavKA"
     },
     {
@@ -30,8 +29,7 @@
         "locality": "Scottsdale",
         "region": "AZ",
         "country": "US"
-      },
-      "timezone": "America/Phoenix"
+      }
     }
   ],
   "dialog": [
@@ -43,7 +41,6 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "audio/x-wav",
       "disposition": "answered",
       "metadata_only": true,
@@ -115,7 +112,6 @@
       "body": "{\n  \"verifier\": \"Alianza STI-VS / shaken-verify-01.alianza.example\",\n  \"timestamp\": \"2026-05-04T17:12:00.120000+00:00\",\n  \"result\": \"verified\",\n  \"attestation\": \"A\",\n  \"orig_tn\": \"+16615550142\",\n  \"dest_tn\": [\n    \"+14805550188\"\n  ]\n}"
     },
     {
-      "type": "sip_pcap",
       "mediatype": "application/vnd.tcpdump.pcap",
       "filename": "21-quality-santaclarita-scottsdale-pristine-trace.pcap",
       "dialog": [
@@ -123,10 +119,23 @@
       ],
       "url": "https://media.vcon.example.net/21-quality-santaclarita-scottsdale-pristine-trace.pcap",
       "content_hash": "sha512-4357e443d164c5fb0c8a6e3416fc8e00f9c0927cea558a41a6814734ae1f75b561c17452b6c6388d20cfaa12bcda067e850e8de5a329c87bb323ec130d841276",
-      "alg": "SHA-512"
+      "alg": "SHA-512",
+      "purpose": "sip_pcap"
     }
   ],
   "extensions": [
     "sip-signaling"
+  ],
+  "sessions": [
+    {
+      "start": "2026-05-04T17:12:00+00:00",
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0
+      ]
+    }
   ]
 }

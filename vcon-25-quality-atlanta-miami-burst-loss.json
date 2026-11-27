@@ -1,8 +1,8 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "c413f494-8ba4-5670-8efb-55cae0dc8b57",
   "created_at": "2026-05-08T21:22:41+00:00",
-  "subject": "Atlanta GA \u2192 Miami FL \u2014 heavy burst loss",
+  "subject": "Atlanta GA → Miami FL — heavy burst loss",
   "parties": [
     {
       "name": "Tyrese Rutherford",
@@ -16,7 +16,6 @@
         "region": "GA",
         "country": "US"
       },
-      "timezone": "America/New_York",
       "stir": "eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9jZXJ0LnN0aXJzaGFrZW4uYWxpYW56YS5leGFtcGxlL3N0aS1jZXJ0LnBlbSJ9.eyJhdHRlc3QiOiJCIiwiZGVzdCI6eyJ0biI6WyIxMzA1NTU1MDUwMSJdfSwiaWF0IjoxNzc4Mjc1MTgxLCJvcmlnIjp7InRuIjoiMTQwNDU1NTA5MjIifSwib3JpZ2lkIjoiMDczOUUwNTFFOUE3NUIxODhDQzcwRDIwNTQifQ.x7QCz_EklQ_3D36irKIcCfehAJADermE3Ihxhb6cxyAWCAzVUUqElBbCJbcwXVsnchi9y5m-uIxEeeVxUbFSEA"
     },
     {
@@ -30,8 +29,7 @@
         "locality": "Miami",
         "region": "FL",
         "country": "US"
-      },
-      "timezone": "America/New_York"
+      }
     }
   ],
   "dialog": [
@@ -43,7 +41,6 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "audio/x-wav",
       "disposition": "answered",
       "metadata_only": true,
@@ -115,7 +112,6 @@
       "body": "{\n  \"verifier\": \"Alianza STI-VS / shaken-verify-01.alianza.example\",\n  \"timestamp\": \"2026-05-08T21:19:41.120000+00:00\",\n  \"result\": \"failed\",\n  \"attestation\": \"B\",\n  \"orig_tn\": \"+14045550922\",\n  \"dest_tn\": [\n    \"+13055550501\"\n  ],\n  \"reason\": \"Certificate chain rejected: issuer not in STI-PA trust list\"\n}"
     },
     {
-      "type": "sip_pcap",
       "mediatype": "application/vnd.tcpdump.pcap",
       "filename": "25-quality-atlanta-miami-burst-loss-trace.pcap",
       "dialog": [
@@ -123,10 +119,23 @@
       ],
       "url": "https://media.vcon.example.net/25-quality-atlanta-miami-burst-loss-trace.pcap",
       "content_hash": "sha512-83c77909746b24545fc5ac0898d1b145e83e64f2b3235b3968163da1b0a44b68033d059c8b8ebf86336b5152df5f8599586e45236ffc80ff5adb4a95167bef85",
-      "alg": "SHA-512"
+      "alg": "SHA-512",
+      "purpose": "sip_pcap"
     }
   ],
   "extensions": [
     "sip-signaling"
+  ],
+  "sessions": [
+    {
+      "start": "2026-05-08T21:19:41+00:00",
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0
+      ]
+    }
   ]
 }

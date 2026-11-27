@@ -1,22 +1,21 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "23f3b52a-ca86-5e1a-b7f4-e8507011a387",
   "created_at": "2026-05-07T11:07:12+00:00",
-  "subject": "London \u2192 Tokyo \u2014 high-latency international",
+  "subject": "London → Tokyo — high-latency international",
   "parties": [
     {
-      "name": "Niamh \u00d3 Briain",
+      "name": "Niamh Ó Briain",
       "tel": "+44-20-7946-0123",
       "sip": "sip:+442079460123@alianza.example",
       "sip_contact": "sip:+442079460123@198.51.100.40:5060",
       "sip_user_agent": "BT-Cloud-Voice/3.8.2 (GBR-LON-IBX)",
-      "sip_display_name": "Niamh \u00d3 Briain",
+      "sip_display_name": "Niamh Ó Briain",
       "civicaddress": {
         "locality": "London",
         "region": "England",
         "country": "GB"
-      },
-      "timezone": "Europe/London"
+      }
     },
     {
       "name": "Aiko Tanaka",
@@ -29,8 +28,7 @@
         "locality": "Tokyo",
         "region": "Tokyo",
         "country": "JP"
-      },
-      "timezone": "Asia/Tokyo"
+      }
     }
   ],
   "dialog": [
@@ -42,7 +40,6 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "audio/x-wav",
       "disposition": "answered",
       "metadata_only": true,
@@ -103,7 +100,6 @@
       "body": "{\n  \"verifier\": \"Alianza STI-VS / shaken-verify-01.alianza.example\",\n  \"timestamp\": \"2026-05-07T11:04:12.120000+00:00\",\n  \"result\": \"no-signature\",\n  \"orig_tn\": \"+442079460123\",\n  \"dest_tn\": [\n    \"+81355551234\"\n  ],\n  \"reason\": \"INVITE received without Identity header (international origination)\"\n}"
     },
     {
-      "type": "sip_pcap",
       "mediatype": "application/vnd.tcpdump.pcap",
       "filename": "24-quality-london-tokyo-latency-trace.pcap",
       "dialog": [
@@ -111,10 +107,23 @@
       ],
       "url": "https://media.vcon.example.net/24-quality-london-tokyo-latency-trace.pcap",
       "content_hash": "sha512-c7bfab48675b401db166bdc8511fa648054dddb1993548d8c86a0aae6fe0526bd0f2ed8e10f17630db9b4bcd9e0d0c0bbd992f3a2650c36d802cf3904abb9b64",
-      "alg": "SHA-512"
+      "alg": "SHA-512",
+      "purpose": "sip_pcap"
     }
   ],
   "extensions": [
     "sip-signaling"
+  ],
+  "sessions": [
+    {
+      "start": "2026-05-07T11:04:12+00:00",
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0
+      ]
+    }
   ]
 }

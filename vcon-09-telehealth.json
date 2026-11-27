@@ -1,20 +1,18 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "c8b2a0cf-ff79-57db-ad41-650334119dcf",
   "created_at": "2026-05-02T19:45:00+00:00",
-  "subject": "Telehealth follow-up \u2014 Liam Chen",
+  "subject": "Telehealth follow-up — Liam Chen",
   "parties": [
     {
       "name": "Dr. Helena Park",
       "mailto": "hpark@summitclinic.example",
-      "validation": "HPID-verified",
-      "timezone": "America/New_York"
+      "validation": "HPID-verified"
     },
     {
-      "name": "Liam Chen \u2014 Patient",
+      "name": "Liam Chen — Patient",
       "mailto": "liam.chen@example.com",
-      "validation": "MyChart-verified",
-      "timezone": "America/Chicago"
+      "validation": "MyChart-verified"
     }
   ],
   "dialog": [
@@ -26,7 +24,6 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "video/mp4",
       "filename": "09-telehealth-chen-followup.mp4",
       "url": "https://media.vcon.example.net/09-telehealth-chen-followup.mp4",
@@ -61,7 +58,6 @@
   ],
   "attachments": [
     {
-      "type": "lab_report",
       "mediatype": "application/pdf",
       "filename": "09-telehealth-chen-followup-labs-2026-04.pdf",
       "party": 1,
@@ -70,7 +66,20 @@
       ],
       "url": "https://media.vcon.example.net/09-telehealth-chen-followup-labs-2026-04.pdf",
       "content_hash": "sha512-648162334bf85115660ee3800fa6dd2d048df368575ac18c0a2b9529e253af55b6ecfa6d48de89951399834da5c4307e8050974a0b3b31c596d8e1f2cff6e76b",
-      "alg": "SHA-512"
+      "alg": "SHA-512",
+      "purpose": "lab_report"
+    }
+  ],
+  "sessions": [
+    {
+      "start": "2026-05-02T19:30:00+00:00",
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0
+      ]
     }
   ]
 }

@@ -1,21 +1,19 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "de8adbcd-5c41-5f14-a683-106173be2dfd",
   "created_at": "2026-05-07T14:28:18+00:00",
-  "subject": "Inbound \u2014 duplicate seat charge",
+  "subject": "Inbound — duplicate seat charge",
   "parties": [
     {
-      "name": "Agent \u2014 Naomi Sayid",
+      "name": "Agent — Naomi Sayid",
       "tel": "+1-737-555-0101",
       "mailto": "naomi.sayid@helix.example",
-      "timezone": "America/New_York",
       "role": "agent"
     },
     {
-      "name": "Customer \u2014 Petros Andriotis",
+      "name": "Customer — Petros Andriotis",
       "tel": "+1-617-555-0173",
       "mailto": "petros@example.com",
-      "timezone": "America/New_York",
       "role": "customer"
     }
   ],
@@ -28,7 +26,6 @@
         0,
         1
       ],
-      "originator": 1,
       "mediatype": "audio/x-wav",
       "filename": "11-cc-inbound-support-billing.wav",
       "url": "https://media.vcon.example.net/11-cc-inbound-support-billing.wav",
@@ -63,22 +60,31 @@
       "product": "Claude Sonnet 4.6",
       "body": "Customer reported duplicate seat charge on April invoice. Agent verified prorate bug from mid-cycle plan change, issued credit memo CM-44219 ($284.00), confirmed customer would see credit on next invoice.",
       "encoding": "none"
+    },
+    {
+      "type": "scitt_receipts",
+      "mediatype": "application/json",
+      "vendor": "SCITT",
+      "product": "Transparency Service",
+      "encoding": "json",
+      "body": "{\"transparency_service\": \"https://scitt.example.org/v1\", \"receipts\": [\"urn:scitt:receipt:01HZP1A2\", \"urn:scitt:receipt:01HZP1B7\", \"urn:scitt:receipt:01HZP1C9\", \"urn:scitt:receipt:01HZP1F2\", \"urn:scitt:receipt:01HZP1G8\"], \"note\": \"Lifecycle events are recorded on the SCITT ledger, not in the vCon (draft-howe-vcon-lifecycle-02). Only receipt references are kept here.\"}"
     }
   ],
   "extensions": [
     "CC",
     "Lifecycle"
   ],
-  "attachments": [
+  "attachments": [],
+  "sessions": [
     {
-      "type": "lifecycle",
-      "mediatype": "application/vcon-lifecycle+json",
-      "filename": "11-cc-inbound-support-billing-lifecycle.json",
-      "dialog": [
+      "start": "2026-05-07T14:22:18+00:00",
+      "parties": [
+        1,
         0
       ],
-      "body": "{\n  \"lifecycle_version\": \"vCon-Lifecycle-SCITT/0.1\",\n  \"transparency_service\": \"https://scitt.example.org/v1\",\n  \"events\": [\n    {\n      \"event\": \"vcon_created\",\n      \"at\": \"2026-05-07T14:22:16+00:00\",\n      \"actor\": \"helix-recorder-edge1\",\n      \"receipt\": \"urn:scitt:receipt:01HZP1A2\"\n    },\n    {\n      \"event\": \"consent_captured\",\n      \"at\": \"2026-05-07T14:22:26+00:00\",\n      \"actor\": \"helix-consent-svc\",\n      \"receipt\": \"urn:scitt:receipt:01HZP1B7\"\n    },\n    {\n      \"event\": \"recording_completed\",\n      \"at\": \"2026-05-07T14:27:16+00:00\",\n      \"actor\": \"helix-recorder-edge1\",\n      \"receipt\": \"urn:scitt:receipt:01HZP1C9\"\n    },\n    {\n      \"event\": \"transcribed\",\n      \"at\": \"2026-05-07T14:33:16+00:00\",\n      \"actor\": \"deepgram-nova3\",\n      \"receipt\": \"urn:scitt:receipt:01HZP1F2\"\n    },\n    {\n      \"event\": \"summarised\",\n      \"at\": \"2026-05-07T14:35:56+00:00\",\n      \"actor\": \"anthropic-claude-sonnet-4.6\",\n      \"receipt\": \"urn:scitt:receipt:01HZP1G8\"\n    }\n  ]\n}",
-      "encoding": "json"
+      "dialog": [
+        0
+      ]
     }
   ]
 }

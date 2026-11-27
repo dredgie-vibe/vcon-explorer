@@ -1,20 +1,18 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "1bce2811-c033-549e-9c31-55dbf4fc7c6b",
   "created_at": "2026-05-06T22:15:30+00:00",
-  "subject": "Voicemail \u2014 closing package signature",
+  "subject": "Voicemail — closing package signature",
   "parties": [
     {
       "name": "Carla Mendez (Lakeshore Title)",
       "tel": "+1-312-555-0119",
       "mailto": "carla@lakeshore-title.example",
-      "validation": "STIR-A",
-      "timezone": "America/New_York"
+      "validation": "STIR-A"
     },
     {
-      "name": "Recipient \u2014 Sam Greaves",
-      "tel": "+1-312-555-0188",
-      "timezone": "America/New_York"
+      "name": "Recipient — Sam Greaves",
+      "tel": "+1-312-555-0188"
     }
   ],
   "dialog": [
@@ -26,7 +24,6 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "audio/x-wav",
       "filename": "07-voicemail-lakeshore-title.wav",
       "url": "https://media.vcon.example.net/07-voicemail-lakeshore-title.wav",
@@ -44,7 +41,7 @@
       "mediatype": "text/plain",
       "vendor": "Google",
       "product": "Speech-to-Text v2",
-      "body": "Hi, this is Carla from Lakeshore Title \u2014 calling about the closing\npackage on 412 Maple Avenue. We need a wet signature on page seven by Wednesday.\nPlease call me back at extension 2210.",
+      "body": "Hi, this is Carla from Lakeshore Title — calling about the closing\npackage on 412 Maple Avenue. We need a wet signature on page seven by Wednesday.\nPlease call me back at extension 2210.",
       "encoding": "none"
     },
     {
@@ -57,6 +54,19 @@
       "product": "GPT-4o-mini",
       "body": "Title agent left a voicemail requesting a wet signature on page 7 of the closing package by Wednesday.",
       "encoding": "none"
+    }
+  ],
+  "attachments": [],
+  "sessions": [
+    {
+      "start": "2026-05-06T22:14:30+00:00",
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0
+      ]
     }
   ]
 }

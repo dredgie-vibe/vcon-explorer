@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """
-Generate 20 vCon JSON files conforming to draft-ietf-vcon-vcon-core-02
-plus selected extension drafts:
+Generate 20 vCon JSON files conforming to draft-ietf-vcon-vcon-core-05
+(vcon "0.5.0") plus selected extension drafts:
 
-  - draft-ietf-vcon-cc-extension-01    (Contact Center)
-  - draft-howe-vcon-wtf-extension-02   (World Transcription Format)
-  - draft-howe-vcon-consent-00         (Consent Attachment)
-  - draft-howe-vcon-sip-signaling-00   (SIP signaling)
-  - draft-howe-vcon-lifecycle-01       (SCITT lifecycle)
+  - draft-ietf-vcon-cc-extension-02    (Contact Center)
+  - draft-howe-vcon-wtf-extension-03   (World Transcription Format; token wtf_transcription)
+  - draft-howe-vcon-consent-00         (Consent Attachment; not in current listing)
+  - draft-howe-vcon-sip-signaling-00   (SIP signaling; not in current listing)
+  - draft-howe-vcon-lifecycle-02       (SCITT lifecycle; receipts only, events live on SCITT)
+
+Generators still emit the older shapes; _index.py runs _migrate_core05.normalize_dir()
+which brings every file up to core-05 before indexing.
 
 10 vCons are "standard" (no extensions array).
 10 vCons exercise one or more extensions.
@@ -1006,12 +1009,12 @@ with open(os.path.join(OUT_DIR, "index.json"), "w") as f:
         "schema": "vcon-corpus-index/0.1",
         "generated_at": iso(datetime.now(timezone.utc)),
         "spec_references": [
-            "draft-ietf-vcon-vcon-core-02",
-            "draft-ietf-vcon-cc-extension-01",
-            "draft-howe-vcon-wtf-extension-02",
-            "draft-howe-vcon-consent-00",
-            "draft-howe-vcon-sip-signaling-00",
-            "draft-howe-vcon-lifecycle-01",
+            "draft-ietf-vcon-vcon-core-05",
+            "draft-ietf-vcon-cc-extension-02",
+            "draft-howe-vcon-wtf-extension-03",
+            "draft-howe-vcon-consent-00 (not in current listing)",
+            "draft-howe-vcon-sip-signaling-00 (not in current listing)",
+            "draft-howe-vcon-lifecycle-02",
         ],
         "count": len(index),
         "vcons": index,

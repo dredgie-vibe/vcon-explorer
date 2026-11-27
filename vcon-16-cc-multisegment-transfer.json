@@ -1,31 +1,27 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "6a990b9a-43ff-5c9a-97c3-c360c7bfc1f4",
   "created_at": "2026-04-29T18:20:00+00:00",
   "subject": "Multi-segment hardware support call",
   "parties": [
     {
       "name": "IVR / Bot",
-      "timezone": "America/New_York",
       "uuid": "3580df05-6809-58d3-a302-227683fab2e9",
       "role": "agent"
     },
     {
-      "name": "Agent A \u2014 Beatriz Romero",
+      "name": "Agent A — Beatriz Romero",
       "tel": "+1-737-555-0701",
-      "timezone": "America/New_York",
       "role": "agent"
     },
     {
-      "name": "Agent B \u2014 Wendell Okafor",
+      "name": "Agent B — Wendell Okafor",
       "tel": "+1-737-555-0702",
-      "timezone": "America/New_York",
       "role": "agent"
     },
     {
-      "name": "Customer \u2014 Magnus Eriksen",
+      "name": "Customer — Magnus Eriksen",
       "tel": "+1-415-555-0822",
-      "timezone": "America/New_York",
       "role": "customer"
     }
   ],
@@ -38,7 +34,6 @@
         0,
         3
       ],
-      "originator": 3,
       "mediatype": "audio/x-wav",
       "filename": "16-cc-multisegment-transfer-seg1-ivr.wav",
       "url": "https://media.vcon.example.net/16-cc-multisegment-transfer-seg1-ivr.wav",
@@ -58,7 +53,6 @@
         1,
         3
       ],
-      "originator": 3,
       "mediatype": "audio/x-wav",
       "filename": "16-cc-multisegment-transfer-seg2-agentA.wav",
       "url": "https://media.vcon.example.net/16-cc-multisegment-transfer-seg2-agentA.wav",
@@ -68,19 +62,7 @@
       "campaign": "general-inbound",
       "interaction_type": "voice",
       "interaction_id": "INT-MS-90012",
-      "skill": "general-tier1",
-      "party_history": [
-        {
-          "party": 1,
-          "event": "join",
-          "time": "2026-04-29T18:06:12+00:00"
-        },
-        {
-          "party": 3,
-          "event": "transferred",
-          "time": "2026-04-29T18:06:12+00:00"
-        }
-      ]
+      "skill": "general-tier1"
     },
     {
       "type": "recording",
@@ -90,7 +72,6 @@
         2,
         3
       ],
-      "originator": 3,
       "mediatype": "audio/x-wav",
       "filename": "16-cc-multisegment-transfer-seg3-agentB.wav",
       "url": "https://media.vcon.example.net/16-cc-multisegment-transfer-seg3-agentB.wav",
@@ -100,19 +81,7 @@
       "campaign": "general-inbound",
       "interaction_type": "voice",
       "interaction_id": "INT-MS-90012",
-      "skill": "hardware-tier2",
-      "party_history": [
-        {
-          "party": 2,
-          "event": "join",
-          "time": "2026-04-29T18:09:00+00:00"
-        },
-        {
-          "party": 1,
-          "event": "drop",
-          "time": "2026-04-29T18:09:00+00:00"
-        }
-      ]
+      "skill": "hardware-tier2"
     }
   ],
   "analysis": [
@@ -132,5 +101,64 @@
   ],
   "extensions": [
     "CC"
+  ],
+  "attachments": [],
+  "sessions": [
+    {
+      "start": "2026-04-29T18:05:00+00:00",
+      "parties": [
+        3,
+        0
+      ],
+      "dialog": [
+        0
+      ]
+    },
+    {
+      "start": "2026-04-29T18:06:12+00:00",
+      "parties": [
+        3,
+        1
+      ],
+      "dialog": [
+        1
+      ]
+    },
+    {
+      "start": "2026-04-29T18:09:00+00:00",
+      "parties": [
+        3,
+        2
+      ],
+      "dialog": [
+        2
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "join",
+      "time": "2026-04-29T18:06:12+00:00",
+      "party": 1,
+      "sessions": [
+        1
+      ]
+    },
+    {
+      "type": "join",
+      "time": "2026-04-29T18:09:00+00:00",
+      "party": 2,
+      "sessions": [
+        2
+      ]
+    },
+    {
+      "type": "drop",
+      "time": "2026-04-29T18:09:00+00:00",
+      "party": 1,
+      "sessions": [
+        2
+      ]
+    }
   ]
 }

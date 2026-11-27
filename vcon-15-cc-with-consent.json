@@ -1,21 +1,19 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "f6486ffb-ba18-5de2-83a3-aea89b932dda",
   "created_at": "2026-05-05T15:40:00+00:00",
-  "subject": "KYC refresh \u2014 recorded with explicit consent",
+  "subject": "KYC refresh — recorded with explicit consent",
   "parties": [
     {
-      "name": "Agent \u2014 Esther Lindqvist",
+      "name": "Agent — Esther Lindqvist",
       "tel": "+1-617-555-0501",
       "mailto": "esther@kestrelpay.example",
-      "timezone": "America/New_York",
       "role": "agent"
     },
     {
-      "name": "Customer \u2014 Adaeze Nnamani",
+      "name": "Customer — Adaeze Nnamani",
       "tel": "+1-202-555-0411",
       "mailto": "adaeze.n@example.com",
-      "timezone": "America/New_York",
       "role": "customer"
     }
   ],
@@ -28,7 +26,6 @@
         0,
         1
       ],
-      "originator": 1,
       "mediatype": "audio/x-wav",
       "filename": "15-cc-consent-recording-attached.wav",
       "url": "https://media.vcon.example.net/15-cc-consent-recording-attached.wav",
@@ -56,7 +53,6 @@
   ],
   "attachments": [
     {
-      "type": "consent",
       "mediatype": "application/vcon-consent+json",
       "filename": "15-cc-consent-recording-attached-consent.json",
       "party": 1,
@@ -65,11 +61,24 @@
       ],
       "start": "2026-05-05T15:30:10+00:00",
       "body": "{\n  \"consent_version\": \"vCon-Consent/0.1\",\n  \"expires_at\": \"2027-05-05T15:30:00+00:00\",\n  \"parties\": [\n    1\n  ],\n  \"dialog\": [\n    0\n  ],\n  \"consents\": [\n    {\n      \"purpose\": \"recording\",\n      \"granted\": true,\n      \"granted_at\": \"2026-05-05T15:30:10+00:00\"\n    },\n    {\n      \"purpose\": \"transcription\",\n      \"granted\": true,\n      \"granted_at\": \"2026-05-05T15:30:10+00:00\"\n    },\n    {\n      \"purpose\": \"qa_review\",\n      \"granted\": true,\n      \"granted_at\": \"2026-05-05T15:30:10+00:00\"\n    },\n    {\n      \"purpose\": \"ai_training\",\n      \"granted\": false\n    },\n    {\n      \"purpose\": \"third_party_share\",\n      \"granted\": false\n    }\n  ],\n  \"ai_preferences\": {\n    \"allow_inference\": true,\n    \"allow_training\": false\n  },\n  \"scitt_receipt\": {\n    \"transparency_service\": \"https://scitt.example.org/v1\",\n    \"receipt_id\": \"urn:scitt:receipt:01HZX9KQ4D\"\n  }\n}",
-      "encoding": "json"
+      "encoding": "json",
+      "purpose": "consent"
     }
   ],
   "extensions": [
     "CC",
     "Consent"
+  ],
+  "sessions": [
+    {
+      "start": "2026-05-05T15:30:00+00:00",
+      "parties": [
+        1,
+        0
+      ],
+      "dialog": [
+        0
+      ]
+    }
   ]
 }

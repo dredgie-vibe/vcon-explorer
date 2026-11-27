@@ -1,21 +1,19 @@
 {
-  "vcon": "0.0.2",
+  "vcon": "0.5.0",
   "uuid": "ca087699-4fca-58f8-a38f-0fbbafd8d33c",
   "created_at": "2026-05-03T14:20:00+00:00",
-  "subject": "Omni-channel \u2014 IBAN update (Roland K\u00fchn)",
+  "subject": "Omni-channel — IBAN update (Roland Kühn)",
   "parties": [
     {
-      "name": "Agent \u2014 Ines Macharia",
+      "name": "Agent — Ines Macharia",
       "tel": "+1-737-555-0211",
       "mailto": "ines@helix.example",
-      "timezone": "America/New_York",
       "role": "agent"
     },
     {
-      "name": "Customer \u2014 Roland K\u00fchn",
+      "name": "Customer — Roland Kühn",
       "tel": "+49-30-555-0044",
       "mailto": "roland.kuehn@example.de",
-      "timezone": "Europe/Berlin",
       "role": "customer"
     }
   ],
@@ -28,7 +26,6 @@
         0,
         1
       ],
-      "originator": 1,
       "mediatype": "audio/mp4",
       "filename": "13-cc-omnichannel-voice-sms-voice.m4a",
       "url": "https://media.vcon.example.net/13-cc-omnichannel-voice-sms-voice.m4a",
@@ -47,9 +44,8 @@
         0,
         1
       ],
-      "originator": 0,
       "mediatype": "text/plain",
-      "body": "Hi Roland \u2014 here's the link to verify the new IBAN: https://helix.example/verify/zg83",
+      "body": "Hi Roland — here's the link to verify the new IBAN: https://helix.example/verify/zg83",
       "encoding": "none",
       "interaction_id": "INT-OMNI-32118",
       "interaction_type": "sms",
@@ -63,7 +59,6 @@
         0,
         1
       ],
-      "originator": 1,
       "mediatype": "text/plain",
       "body": "Verified. Danke.",
       "encoding": "none",
@@ -82,7 +77,7 @@
       "mediatype": "text/plain",
       "vendor": "OpenAI",
       "product": "Whisper Large v3",
-      "body": "[00:00:02] Roland: I need to update the IBAN on my account. [00:00:08] Ines: I can help \u2014 verifying your identity first...",
+      "body": "[00:00:02] Roland: I need to update the IBAN on my account. [00:00:08] Ines: I can help — verifying your identity first...",
       "encoding": "none"
     },
     {
@@ -100,5 +95,20 @@
   ],
   "extensions": [
     "CC"
+  ],
+  "attachments": [],
+  "sessions": [
+    {
+      "start": "2026-05-03T14:00:00+00:00",
+      "parties": [
+        1,
+        0
+      ],
+      "dialog": [
+        0,
+        1,
+        2
+      ]
+    }
   ]
 }
