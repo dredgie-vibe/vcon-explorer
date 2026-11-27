@@ -1,6 +1,6 @@
 {
   "schema": "vcon-corpus-index/0.1",
-  "generated_at": "2026-11-27T21:05:04+00:00",
+  "generated_at": "2026-11-27T21:18:12+00:00",
   "spec_references": [
     "draft-ietf-vcon-vcon-core-05",
     "draft-ietf-vcon-cc-extension-02",
@@ -18,7 +18,7 @@
     "sip-signaling": "SIP signaling + STIR/SHAKEN (draft-howe-vcon-sip-signaling; not in current listing)",
     "Lifecycle": "SCITT lifecycle receipts (draft-howe-vcon-lifecycle-02)"
   },
-  "count": 27,
+  "count": 31,
   "vcons": [
     {
       "file": "vcon-01-sales-call.json",
@@ -26,7 +26,7 @@
       "subject": "Northwind Enterprise license \u2014 pricing walkthrough",
       "created_at": "2026-04-12T14:09:22+00:00",
       "extensions": [],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 3,
@@ -40,7 +40,7 @@
       "subject": "Account lockout \u2014 Blanca Ortega",
       "created_at": "2026-05-01T13:30:04+00:00",
       "extensions": [],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 3,
@@ -54,7 +54,7 @@
       "subject": "Platform standup \u2014 vCon dashboard initiative",
       "created_at": "2026-05-04T13:20:00+00:00",
       "extensions": [],
-      "must_support": [],
+      "critical": [],
       "party_count": 4,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -68,7 +68,7 @@
       "subject": "SMS \u2014 3pm walkthrough confirmation",
       "created_at": "2026-04-22T19:12:00+00:00",
       "extensions": [],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 4,
       "analysis_count": 0,
@@ -82,7 +82,7 @@
       "subject": "Q3 partner integration roadmap",
       "created_at": "2026-04-28T21:04:00+00:00",
       "extensions": [],
-      "must_support": [],
+      "critical": [],
       "party_count": 3,
       "dialog_count": 2,
       "analysis_count": 0,
@@ -96,7 +96,7 @@
       "subject": "Web chat \u2014 metrics page 500 errors",
       "created_at": "2026-05-05T17:46:12+00:00",
       "extensions": [],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 6,
       "analysis_count": 1,
@@ -110,7 +110,7 @@
       "subject": "Voicemail \u2014 closing package signature",
       "created_at": "2026-05-06T22:15:30+00:00",
       "extensions": [],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -124,7 +124,7 @@
       "subject": "Billing platform migration \u2014 architecture review",
       "created_at": "2026-04-30T16:10:00+00:00",
       "extensions": [],
-      "must_support": [],
+      "critical": [],
       "party_count": 5,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -138,7 +138,7 @@
       "subject": "Telehealth follow-up \u2014 Liam Chen",
       "created_at": "2026-05-02T19:45:00+00:00",
       "extensions": [],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -152,7 +152,7 @@
       "subject": "Interview \u2014 Staff Platform Engineer (River Kobayashi)",
       "created_at": "2026-04-26T17:00:00+00:00",
       "extensions": [],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -169,7 +169,7 @@
         "CC",
         "Lifecycle"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 3,
@@ -186,7 +186,7 @@
         "CC",
         "wtf_transcription"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 3,
@@ -202,7 +202,7 @@
       "extensions": [
         "CC"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 3,
       "analysis_count": 2,
@@ -219,7 +219,7 @@
         "CC",
         "wtf_transcription"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 4,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -236,7 +236,7 @@
         "CC",
         "Consent"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 1,
@@ -252,7 +252,7 @@
       "extensions": [
         "CC"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 4,
       "dialog_count": 3,
       "analysis_count": 1,
@@ -268,7 +268,7 @@
       "extensions": [
         "CC"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 3,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -285,7 +285,7 @@
         "CC",
         "sip-signaling"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 1,
@@ -303,7 +303,7 @@
         "Lifecycle",
         "wtf_transcription"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 4,
@@ -320,7 +320,7 @@
         "CC",
         "wtf_transcription"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -336,7 +336,7 @@
       "extensions": [
         "sip-signaling"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -352,7 +352,7 @@
       "extensions": [
         "sip-signaling"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -368,7 +368,7 @@
       "extensions": [
         "sip-signaling"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -384,7 +384,7 @@
       "extensions": [
         "sip-signaling"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -400,7 +400,7 @@
       "extensions": [
         "sip-signaling"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 1,
       "analysis_count": 2,
@@ -419,7 +419,7 @@
         "Consent",
         "Lifecycle"
       ],
-      "must_support": [],
+      "critical": [],
       "party_count": 2,
       "dialog_count": 9,
       "analysis_count": 4,
@@ -433,13 +433,79 @@
       "subject": null,
       "created_at": "2026-05-09T10:00:00+00:00",
       "extensions": [],
-      "must_support": [],
+      "critical": [],
       "party_count": 0,
       "dialog_count": 0,
       "analysis_count": 0,
       "attachment_count": 0,
       "category": "encrypted",
       "form": "encrypted"
+    },
+    {
+      "file": "vcon-28-ai-receptionist.json",
+      "uuid": "626009ee-242a-54fc-8e61-15380f850bba",
+      "subject": "AI receptionist \u2014 cleaning booked (Dana Whitfield)",
+      "created_at": "2026-11-20T15:05:50+00:00",
+      "extensions": [
+        "ai_agent"
+      ],
+      "critical": [],
+      "party_count": 2,
+      "dialog_count": 6,
+      "analysis_count": 0,
+      "attachment_count": 0,
+      "category": "extended",
+      "form": "unsigned"
+    },
+    {
+      "file": "vcon-29-ai-assisted-call.json",
+      "uuid": "5c705767-2bb2-5749-8c7c-e22f64feed09",
+      "subject": "Billing call with real-time AI assist (ACME-4471)",
+      "created_at": "2026-11-21T10:24:20+00:00",
+      "extensions": [
+        "ai_agent",
+        "CC"
+      ],
+      "critical": [],
+      "party_count": 3,
+      "dialog_count": 3,
+      "analysis_count": 0,
+      "attachment_count": 0,
+      "category": "extended",
+      "form": "unsigned"
+    },
+    {
+      "file": "vcon-30-ai-multiagent.json",
+      "uuid": "ee85322b-9f14-58d9-94e2-b333fe164bbe",
+      "subject": "Multi-agent call: triage \u2192 billing (A-7731 roaming credit)",
+      "created_at": "2026-11-22T09:35:10+00:00",
+      "extensions": [
+        "ai_agent"
+      ],
+      "critical": [],
+      "party_count": 3,
+      "dialog_count": 5,
+      "analysis_count": 0,
+      "attachment_count": 0,
+      "category": "extended",
+      "form": "unsigned"
+    },
+    {
+      "file": "vcon-31-ai-governance.json",
+      "uuid": "3e2889b0-e778-5d5c-9a6c-458fc2ce3e85",
+      "subject": "AI action audit \u2014 failed CRM update, retried, PCI redacted",
+      "created_at": "2026-11-23T16:51:50+00:00",
+      "extensions": [
+        "ai_agent",
+        "CC"
+      ],
+      "critical": [],
+      "party_count": 3,
+      "dialog_count": 3,
+      "analysis_count": 2,
+      "attachment_count": 0,
+      "category": "extended",
+      "form": "unsigned"
     }
   ]
 }

@@ -36,6 +36,10 @@ PARTY_EVENT_MAP = {
     "unmute": "unmute",
 }
 
+# core-05 transfer event types (Section "Transfer Event Types").
+TRANSFER_TYPES = {"consultation-start", "blind-transfer",
+                  "consultative-transfer", "transfer-abandoned"}
+
 
 def _flatten_parties(value):
     if value is None:
@@ -238,6 +242,19 @@ def migrate(v):
 
         for i, d in enumerate(dialogs):
             for h in d.pop("party_history", None) or []:
+                if h.get("event") in TRANSFER_TYPES:
+                    ev = {
+                        "type": h["event"],
+                        "time": h["time"],
+                        "party": h["party"],             # the Transferor
+                        "sessions": [session_of_dialog[i]],  # original call
+                        "transferee": h["transferee"],
+                        "transfer_target": h["transfer_target"],
+                    }
+                    if h.get("target_dialog") is not None:
+                        ev["target_session"] = session_of_dialog[h["target_dialog"]]
+                    events.append(ev)
+                    continue
                 mapped = PARTY_EVENT_MAP.get(h.get("event"))
                 if mapped is None:
                     continue
@@ -248,6 +265,25 @@ def migrate(v):
                     "sessions": [session_of_dialog[i]],
                 })
             d.pop("originator", None)
+
+        # A multi-segment call (sessions per dialog) gets a parent session that
+        # references the segments as children: the complete customer interaction.
+        if per_dialog and len(sessions) > 1:
+            parent_parties = []
+            for s in sessions:
+                parent_parties += s["parties"]
+            parent_parties = list(dict.fromkeys(parent_parties))
+            first_orig = sessions[0]["parties"][0]
+            parent_parties = [first_orig] + [p for p in parent_parties if p != first_orig]
+            sessions.append({
+                "start": sessions[0]["start"],
+                "parties": parent_parties,
+                "sessions": [
+                    {"session": idx, "type": "child",
+                     "description": f"segment {idx + 1}"}
+                    for idx in range(len(sessions))
+                ],
+            })
 
     if sessions:
         v["sessions"] = sessions

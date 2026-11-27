@@ -133,31 +133,71 @@
       "dialog": [
         2
       ]
+    },
+    {
+      "start": "2026-04-29T18:05:00+00:00",
+      "parties": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "sessions": [
+        {
+          "session": 0,
+          "type": "child",
+          "description": "segment 1"
+        },
+        {
+          "session": 1,
+          "type": "child",
+          "description": "segment 2"
+        },
+        {
+          "session": 2,
+          "type": "child",
+          "description": "segment 3"
+        }
+      ]
     }
   ],
   "events": [
     {
-      "type": "join",
+      "type": "blind-transfer",
       "time": "2026-04-29T18:06:12+00:00",
-      "party": 1,
+      "party": 0,
       "sessions": [
-        1
+        0
+      ],
+      "transferee": 3,
+      "transfer_target": 1,
+      "target_session": 1
+    },
+    {
+      "type": "drop",
+      "time": "2026-04-29T18:06:12+00:00",
+      "party": 0,
+      "sessions": [
+        0
       ]
     },
     {
-      "type": "join",
+      "type": "blind-transfer",
       "time": "2026-04-29T18:09:00+00:00",
-      "party": 2,
+      "party": 1,
       "sessions": [
-        2
-      ]
+        1
+      ],
+      "transferee": 3,
+      "transfer_target": 2,
+      "target_session": 2
     },
     {
       "type": "drop",
       "time": "2026-04-29T18:09:00+00:00",
       "party": 1,
       "sessions": [
-        2
+        1
       ]
     }
   ]

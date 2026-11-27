@@ -761,12 +761,17 @@ def v16():
                          skill="hardware-tier2"),
     ]
     # Simple party_history showing the stitch
-    dialogs[1]["party_history"] = [
-        {"party":1,"event":"join","time":iso(seg2_start)},
-        {"party":3,"event":"transferred","time":iso(seg2_start)},
+    # core-05 transfer events. The transferor is `party`; `target_dialog` names
+    # the segment (session) of the target call. Each transfer is recorded on the
+    # session of the original call it happened in.
+    dialogs[0]["party_history"] = [
+        {"party":0,"event":"blind-transfer","time":iso(seg2_start),
+         "transferee":3,"transfer_target":1,"target_dialog":1},
+        {"party":0,"event":"drop","time":iso(seg2_start)},
     ]
-    dialogs[2]["party_history"] = [
-        {"party":2,"event":"join","time":iso(seg3_start)},
+    dialogs[1]["party_history"] = [
+        {"party":1,"event":"blind-transfer","time":iso(seg3_start),
+         "transferee":3,"transfer_target":2,"target_dialog":2},
         {"party":1,"event":"drop","time":iso(seg3_start)},
     ]
     an = [
@@ -996,7 +1001,7 @@ for fname, fn, is_ext in GENERATORS:
         "subject":     v["subject"],
         "created_at":  v["created_at"],
         "extensions":  v.get("extensions", []),
-        "must_support":v.get("must_support", []),
+        "critical":v.get("critical", []),
         "party_count": len(v.get("parties",[])),
         "dialog_count":len(v.get("dialog",[])),
         "analysis_count":len(v.get("analysis",[])),

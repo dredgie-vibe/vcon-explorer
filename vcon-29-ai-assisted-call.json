@@ -1,0 +1,168 @@
+{
+  "vcon": "0.5.0",
+  "uuid": "5c705767-2bb2-5749-8c7c-e22f64feed09",
+  "created_at": "2026-11-21T10:24:20+00:00",
+  "subject": "Billing call with real-time AI assist (ACME-4471)",
+  "extensions": [
+    "ai_agent",
+    "CC"
+  ],
+  "parties": [
+    {
+      "name": "Ruth Okafor",
+      "tel": "+1-415-555-0188",
+      "type": "human",
+      "role": "customer"
+    },
+    {
+      "name": "Maria Ortiz",
+      "tel": "+1-737-555-0909",
+      "type": "human",
+      "role": "agent",
+      "mailto": "maria.ortiz@helix.example"
+    },
+    {
+      "name": "Real-time Assist",
+      "type": "bot",
+      "agent_meta": {
+        "model_id": "claude-haiku-4-5",
+        "model_provider": "anthropic",
+        "cli_name": "agent-assist-runtime",
+        "cli_version": "1.4.0"
+      },
+      "role": "ai-assistant"
+    }
+  ],
+  "dialog": [
+    {
+      "type": "recording",
+      "start": "2026-11-21T10:14:00+00:00",
+      "duration": 615.0,
+      "parties": [
+        0,
+        1
+      ],
+      "mediatype": "audio/x-wav",
+      "filename": "29-ai-assisted-call.wav",
+      "url": "https://media.vcon.example.net/29-ai-assisted-call.wav",
+      "content_hash": "sha512-04477aaa50f03df9be4d91c03dc036a8dac1b94b602ebbf588543d1f36a4d7996a3e4d6166776958de0de3f51ee3c38c7e7723c9a3e583f0019264d8fcf2f9a7",
+      "alg": "SHA-512",
+      "disposition": "answered",
+      "interaction_type": "voice",
+      "interaction_id": "INT-AI-29",
+      "skill": "billing-tier2",
+      "campaign": "inbound-billing"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-21T10:14:40+00:00",
+      "parties": [
+        2
+      ],
+      "mediatype": "text/plain",
+      "body": "Suggestion: account is gold tier with two open tickets. Confirm the duplicate charge first.",
+      "encoding": "none",
+      "entry_id": "a1",
+      "model_id": "claude-haiku-4-5",
+      "token_usage": {
+        "input": 2400,
+        "output": 58,
+        "cached": 1900,
+        "total": 2458,
+        "cost": 0.0009
+      }
+    },
+    {
+      "type": "text",
+      "start": "2026-11-21T10:19:30+00:00",
+      "parties": [
+        2
+      ],
+      "mediatype": "text/plain",
+      "body": "Ticket HX-2291 is linked to the same charge. Offer the credit and close both.",
+      "encoding": "none",
+      "entry_id": "a2",
+      "parent_id": "a1",
+      "model_id": "claude-haiku-4-5",
+      "token_usage": {
+        "input": 2980,
+        "output": 40,
+        "cached": 2400,
+        "total": 3020,
+        "cost": 0.0011
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "start": "2026-11-21T10:14:00+00:00",
+      "duration": 615.0,
+      "parties": [
+        0,
+        1,
+        2
+      ],
+      "dialog": [
+        0,
+        1,
+        2
+      ],
+      "agent_session_id": "assist-44c9e1",
+      "format": "interactive",
+      "environment": {
+        "working_dir": "/srv/agent-assist",
+        "sandboxes": []
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "tool-call",
+      "time": "2026-11-21T10:14:42+00:00",
+      "sessions": [
+        0
+      ],
+      "party": 2,
+      "tool_name": "crm_lookup",
+      "input": {
+        "phone": "+1-415-555-0188"
+      },
+      "call_id": "k1",
+      "entry_id": "a0"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-21T10:14:43+00:00",
+      "sessions": [
+        0
+      ],
+      "party": 2,
+      "output": {
+        "account": "ACME-4471",
+        "tier": "gold",
+        "open_tickets": 2
+      },
+      "call_id": "k1",
+      "status": "completed",
+      "is_error": false,
+      "entry_id": "a0r",
+      "parent_id": "a0"
+    },
+    {
+      "type": "reasoning",
+      "time": "2026-11-21T10:14:44+00:00",
+      "sessions": [
+        0
+      ],
+      "party": 2,
+      "content": "Caller has two open tickets; the disputed charge matches HX-2291.",
+      "subject": "account-context",
+      "entry_id": "a0x",
+      "parent_id": "a0r"
+    }
+  ],
+  "recording_agent": {
+    "name": "contact-center-recorder",
+    "version": "7.2.0"
+  }
+}

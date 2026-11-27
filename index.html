@@ -143,6 +143,18 @@
     .badge.cons { background: #fdebc6; color: #7a4f00; border: 1px solid #fcd58e; }
     .badge.sip  { background: #e6e2f6; color: #2d2261; border: 1px solid #c8c0e4; }
     .badge.life { background: #fde2ec; color: #722241; border: 1px solid #f4bbcd; }
+    .badge.ai   { background: #e3f1f7; color: #0b4f6c; border: 1px solid #b5dcea; }
+    .ai-line { font-size: .78rem; margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+    .ai-list { margin-left: 18px; font-size: .88rem; line-height: 1.6; }
+    .ai-list li { margin-bottom: 8px; }
+    .ai-ok  { color: #4d6627; font-weight: 600; }
+    .ai-err { color: #a4262c; font-weight: 600; }
+    .ev-list { font-size: .84rem; }
+    .ev-row { display: grid; grid-template-columns: 150px 120px 150px 70px 1fr; gap: 6px;
+              padding: 6px 0; border-bottom: 1px solid var(--blue-pale); align-items: start; }
+    .ev-type { font-family: 'Roboto Mono', monospace; font-size: .78rem; color: var(--navy); }
+    .ev-time { font-family: 'Roboto Mono', monospace; font-size: .74rem; color: var(--gray); }
+    @media (max-width: 700px) { .ev-row { grid-template-columns: 1fr; gap: 2px; } }
     .badge.channel { background: #fff; color: var(--blue); border: 1px solid var(--blue-pale); }
     .badge.enc  { background: #354c59; color: #fff; }
     .vcon-card.encrypted { border-color: var(--navy-deep); border-style: dashed; background: #f8f9fb; }
@@ -775,7 +787,7 @@ function vconChannels(v) {
 }
 function badgeForExt(e) {
   const map = {CC:'cc', WTF:'wtf', wtf_transcription:'wtf', Consent:'cons', SIP:'sip',
-               'sip-signaling':'sip', Lifecycle:'life'};
+               'sip-signaling':'sip', Lifecycle:'life', ai_agent:'ai'};
   return `<span class="badge ${map[e] || 'std'}">${escapeHtml(e)}</span>`;
 }
 // The "SIP" filter pill matches the legacy "SIP" extension token AND the
@@ -976,7 +988,7 @@ function renderList() {
         <label>Extensions</label>
         <div class="pill-group" id="pg-ext">
           ${pillHtml('extension','__all__','Any')}
-          ${['Standard','CC','WTF','Consent','SIP','Lifecycle'].map(e => pillHtml('extension',e,e)).join('')}
+          ${['Standard','CC','WTF','Consent','SIP','Lifecycle','ai_agent'].map(e => pillHtml('extension',e,e)).join('')}
         </div>
       </div>
       <div class="field" style="grid-column: span 2; min-width:0;">
@@ -1112,7 +1124,7 @@ function refreshCards() {
 function destroyCharts() { for (const k in STATE.charts) STATE.charts[k]?.destroy?.(); STATE.charts = {}; }
 
 const PALETTE = ['#1072ba','#65a7db','#17477e','#fdb73e','#8bad44','#5e91cc','#a4d0ef','#354c59'];
-const EXT_LIST_FOR_FILTER = ['CC','WTF','Consent','SIP','Lifecycle'];
+const EXT_LIST_FOR_FILTER = ['CC','WTF','Consent','SIP','Lifecycle','ai_agent'];
 
 // ---- click-to-filter helpers (driven by chart clicks) ----
 function reflectFilterChanges() {
@@ -1422,6 +1434,136 @@ function drawVendorsChart(id, vcons) {
 }
 
 //---------------- Detail view -----------------------------------------
+// ---- ai_agent extension (draft-birkholz-vcon-ai-agent-extension) ----
+function partyName(v, idx) {
+  return idx == null ? '—' : (v.parties[idx]?.name || `party#${idx}`);
+}
+function fmtJson(x, max = 160) {
+  const s = typeof x === 'string' ? x : JSON.stringify(x);
+  return escapeHtml(s.length > max ? s.slice(0, max) + '…' : s);
+}
+function dialogAiLine(d) {
+  const bits = [];
+  if (d.model_id) bits.push(`<span class="badge ai">model: ${escapeHtml(d.model_id)}</span>`);
+  if (d.token_usage) {
+    const t = d.token_usage;
+    const total = t.total ?? ((t.input || 0) + (t.output || 0));
+    const cost = t.cost != null ? ` · $${Number(t.cost).toFixed(4)}` : '';
+    bits.push(`<span class="badge ai">tokens: ${total}${cost}</span>`);
+  }
+  if (d.entry_id) {
+    bits.push(`<span class="badge ai">entry ${escapeHtml(d.entry_id)}${d.parent_id ? ' ← ' + escapeHtml(d.parent_id) : ''}</span>`);
+  }
+  return bits.length ? `<div class="ai-line">${bits.join(' ')}</div>` : '';
+}
+function renderEvent(e, v) {
+  const who = partyName(v, e.party);
+  const sess = (e.sessions || []).map(s => `s${s}`).join(', ');
+  let detail;
+  switch (e.type) {
+    case 'tool-call':
+      detail = `<strong>${escapeHtml(e.tool_name || '')}</strong> ${fmtJson(e.input ?? {})}` +
+               (e.call_id ? ` <span class="muted">call ${escapeHtml(e.call_id)}</span>` : '');
+      break;
+    case 'tool-result': {
+      const cls = e.is_error ? 'ai-err' : 'ai-ok';
+      detail = `<span class="${cls}">${escapeHtml(e.status || (e.is_error ? 'error' : 'ok'))}</span> ${fmtJson(e.output ?? {})}` +
+               (e.call_id ? ` <span class="muted">call ${escapeHtml(e.call_id)}</span>` : '');
+      break;
+    }
+    case 'reasoning': {
+      const txt = typeof e.content === 'string' ? e.content : JSON.stringify(e.content ?? '');
+      detail = (e.subject ? `<strong>${escapeHtml(e.subject)}</strong> — ` : '') + escapeHtml(txt) +
+               (e.encrypted ? ' <span class="muted">(encrypted part withheld)</span>' : '');
+      break;
+    }
+    case 'system-event':
+      detail = `<strong>${escapeHtml(e.event_type || '')}</strong>` + (e.data ? ' ' + fmtJson(e.data) : '');
+      break;
+    case 'blind-transfer':
+    case 'consultative-transfer':
+    case 'consultation-start':
+    case 'transfer-abandoned':
+      detail = `transferor ${escapeHtml(who)}` +
+               (e.transferee != null ? ` → transferee ${escapeHtml(partyName(v, e.transferee))}` : '') +
+               (e.transfer_target != null ? ` → target ${escapeHtml(partyName(v, e.transfer_target))}` : '') +
+               (e.consultation != null ? ` · consultation s${e.consultation}` : '') +
+               (e.target_session != null ? ` · target s${e.target_session}` : '');
+      break;
+    default:
+      detail = escapeHtml(e.type || 'event');
+  }
+  const entry = e.entry_id ? ` <span class="muted">entry ${escapeHtml(e.entry_id)}${e.parent_id ? ' ← ' + escapeHtml(e.parent_id) : ''}</span>` : '';
+  return `<div class="ev-row">
+      <span class="ev-time">${fmtDate(e.time)}</span>
+      <span class="ev-type">${escapeHtml(e.type || '')}</span>
+      <span class="ev-who">${escapeHtml(who)}</span>
+      <span class="ev-sess muted">${escapeHtml(sess)}</span>
+      <div class="ev-detail">${detail}${entry}</div>
+    </div>`;
+}
+function renderAgentTrace(v) {
+  const sessions = v.sessions || [];
+  const events = v.events || [];
+  const dialogs = v.dialog || [];
+  const isAi = (v.extensions || []).includes('ai_agent') || events.length ||
+               sessions.some(s => s.agent_session_id || s.environment) ||
+               (v.parties || []).some(p => p.agent_meta) || dialogs.some(d => d.token_usage || d.model_id);
+  if (!isAi) return '';
+
+  const tok = dialogs.reduce((acc, d) => {
+    const t = d.token_usage || {};
+    acc.total += t.total ?? ((t.input || 0) + (t.output || 0));
+    acc.cost += t.cost || 0;
+    acc.reasoning += t.reasoning || 0;
+    return acc;
+  }, { total: 0, cost: 0, reasoning: 0 });
+
+  const sessHtml = sessions.map((s, i) => {
+    const parts = (s.parties || []).map(p => escapeHtml(partyName(v, p))).join(', ');
+    const env = s.environment ? `<div class="muted">working dir ${escapeHtml(s.environment.working_dir || '—')}` +
+      (s.environment.vcs ? ` · ${escapeHtml(s.environment.vcs.type || '')} ${escapeHtml((s.environment.vcs.revision || '').slice(0, 7))} on ${escapeHtml(s.environment.vcs.branch || '—')}` : '') +
+      `</div>` : '';
+    const kids = (s.sessions || []).map(r => `${escapeHtml(r.type)} → s${r.session}` +
+      (r.description ? ` (${escapeHtml(r.description)})` : '')).join(', ');
+    return `<li><strong>s${i}</strong>
+        ${s.format ? `<span class="badge ai">${escapeHtml(s.format)}</span>` : ''}
+        <span class="muted">${fmtDate(s.start)}${s.duration != null ? ' · ' + fmtDuration(s.duration) : ''}</span>
+        <div>parties: ${parts || '—'}</div>
+        ${s.agent_session_id ? `<div class="muted">agent session ${escapeHtml(s.agent_session_id)}</div>` : ''}
+        ${env}
+        ${kids ? `<div class="muted">${kids}</div>` : ''}
+      </li>`;
+  }).join('');
+
+  const fa = v.file_attribution && v.file_attribution.files
+    ? v.file_attribution.files.map(f => {
+        const ranges = (f.conversations || []).map(c => (c.ranges || []).map(r =>
+          `lines ${r.start_line}–${r.end_line} by ${escapeHtml(c.contributor?.type || '?')}` +
+          (c.contributor?.model_id ? ` ${escapeHtml(c.contributor.model_id)}` : '')).join('; ')).join('; ');
+        return `<li><code>${escapeHtml(f.path)}</code> — ${ranges || 'no ranges'}</li>`;
+      }).join('')
+    : '';
+
+  const recAgent = v.recording_agent
+    ? `<div><span class="key">Recording agent</span><span class="val">${escapeHtml(v.recording_agent.name || '')}${v.recording_agent.version ? ' ' + escapeHtml(v.recording_agent.version) : ''}</span></div>` : '';
+  const vcsLine = v.vcs
+    ? `<div><span class="key">VCS</span><span class="val">${escapeHtml(v.vcs.type || '')} ${escapeHtml((v.vcs.revision || '').slice(0, 7))} · ${escapeHtml(v.vcs.branch || '—')}</span></div>` : '';
+  const tokLine = tok.total
+    ? `<div class="ai-line"><span class="badge ai">tokens: ${tok.total} (reasoning ${tok.reasoning})</span><span class="badge ai">cost $${tok.cost.toFixed(4)}</span></div>` : '';
+
+  return `
+    <div class="section"><h2>Agent trace</h2>
+      <div class="meta-grid">${recAgent}${vcsLine}</div>
+      ${tokLine}
+      <h3>Sessions (${sessions.length})</h3>
+      <ul class="ai-list">${sessHtml || '<li class="muted">No sessions.</li>'}</ul>
+      <h3>Events (${events.length})</h3>
+      <div class="ev-list">${events.map(e => renderEvent(e, v)).join('') || '<div class="muted">No event objects.</div>'}</div>
+      ${fa ? `<h3>File attribution</h3><ul class="ai-list">${fa}</ul>` : ''}
+    </div>`;
+}
+
 function renderDetail(v) {
   destroyCharts();
 
@@ -1436,6 +1578,7 @@ function renderDetail(v) {
   const attHtml = (v.attachments || []).map((a,i) => renderAttachment(a,i,v)).join('') ||
                        '<div class="muted">No attachments.</div>';
   const partiesHtml = (v.parties || []).map(renderParty).join('');
+  const agentHtml = renderAgentTrace(v);
 
   const groupHtml = (v.group || []).length ?
     `<div class="section">
@@ -1466,7 +1609,7 @@ function renderDetail(v) {
         ${v.updated_at ? `<div><span class="key">Updated</span><span class="val">${fmtDate(v.updated_at)}</span></div>` : ''}
         <div><span class="key">vCon ver.</span><span class="val">${escapeHtml(v.vcon || '—')}</span></div>
         <div><span class="key">File</span><span class="val">${escapeHtml(v.__file)}</span></div>
-        ${v.must_support && v.must_support.length ? `<div><span class="key">Must support</span><span class="val">${v.must_support.map(escapeHtml).join(', ')}</span></div>` : ''}
+        ${v.critical && v.critical.length ? `<div><span class="key">Critical extensions</span><span class="val">${v.critical.map(escapeHtml).join(', ')}</span></div>` : ''}
       </div>
     </div>
 
@@ -1475,6 +1618,8 @@ function renderDetail(v) {
 
     <div class="section"><h2>Dialogs (${(v.dialog||[]).length})</h2>
       ${dialogsHtml}</div>
+
+    ${agentHtml}
 
     <div class="section"><h2>Analysis (${(v.analysis||[]).length})</h2>
       ${analysisHtml}</div>
@@ -1589,6 +1734,11 @@ function renderParty(p, i) {
   if (p.tel)          rows.push(`<div>📞 <a href="tel:${escapeHtml(p.tel)}">${escapeHtml(p.tel)}</a></div>`);
   if (p.mailto)       rows.push(`<div>✉️ <a href="mailto:${escapeHtml(p.mailto)}">${escapeHtml(p.mailto)}</a></div>`);
   if (p.timezone)     rows.push(`<div>🕐 ${escapeHtml(p.timezone)}</div>`);
+  if (p.agent_meta) {
+    const am = p.agent_meta;
+    rows.push(`<div>🤖 ${escapeHtml(am.model_id || '—')}${am.model_provider ? ' · ' + escapeHtml(am.model_provider) : ''}</div>`);
+    if (am.cli_name) rows.push(`<div>⌁ ${escapeHtml(am.cli_name)}${am.cli_version ? ' ' + escapeHtml(am.cli_version) : ''}</div>`);
+  }
   if (p.validation)   rows.push(`<div>✓ ${escapeHtml(p.validation)}</div>`);
   if (p.contact_list) rows.push(`<div>📋 ${escapeHtml(p.contact_list)}</div>`);
   if (p.civicaddress) rows.push(`<div>📍 ${escapeHtml([p.civicaddress.locality, p.civicaddress.region, p.civicaddress.country].filter(Boolean).join(', '))}</div>`);
@@ -1638,6 +1788,8 @@ function renderDialog(d, i, v) {
   } else if (d.url) {
     body = `<div class="url-line">📎 <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener">${escapeHtml(d.filename || d.url)}</a></div>`;
   }
+
+  body = dialogAiLine(d) + body;
 
   // CC extension fields
   const cc = [];
