@@ -740,6 +740,20 @@
     }
     .chart-overlay-close:hover { background: var(--blue-pale); }
     .chart-overlay-body { position: relative; flex: 1; min-height: 0; }
+
+    /* Compact dashboard charts: four across on wide screens */
+    main { max-width: 1600px; }
+    .chart-card { min-height: 0 !important; padding: 10px 12px 12px !important; }
+    .chart-card .chart-wrap,
+    .chart-card .chart-wrap[style] { height: 130px !important; min-height: 0 !important; }
+    .chart-card .chart-title { font-size: .8rem; }
+    .chart-row.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)) !important; }
+    @media (min-width: 1200px) {
+      .chart-row.four { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 640px) {
+      .chart-card .chart-wrap, .chart-card .chart-wrap[style] { height: 150px !important; }
+    }
   </style>
 </head>
 <body>
@@ -1164,7 +1178,7 @@ function renderList() {
         <div class="delta">transcripts, summaries, scores…</div></div>
     </div>
 
-    <div class="chart-row">
+    <div class="chart-row four">
       <div class="chart-card"><div class="chart-title">Standard vs Extended <span class="hint">click to filter</span></div>
         <div class="chart-wrap"><canvas id="c-cat"></canvas></div></div>
       <div class="chart-card"><div class="chart-title">Extension usage <span class="hint">click to filter</span></div>
@@ -1175,7 +1189,7 @@ function renderList() {
         <div class="chart-wrap"><canvas id="c-time"></canvas></div></div>
     </div>
 
-    <div class="chart-row" style="margin-top:16px;">
+    <div class="chart-row four" style="margin-top:16px;">
       <div class="chart-card"><div class="chart-title">Conversation duration</div>
         <div class="chart-wrap"><canvas id="c-dur"></canvas></div></div>
       <div class="chart-card"><div class="chart-title">Hour of day</div>
@@ -1213,7 +1227,7 @@ function renderList() {
         <div class="kpi ai"><div class="label">AI agent vCons</div><div class="value">${aiAll.length}</div>
           <div class="delta">${aiTokens.toLocaleString()} tokens · $${aiCost.toFixed(4)} · ${aiToolCalls} tool calls${aiFailed ? ' · ' + aiFailed + ' failed' : ''}</div></div>
       </div>
-    <div class="chart-row" style="grid-template-columns: repeat(auto-fit, minmax(min(100%,420px), 1fr));">
+    <div class="chart-row four ai-charts">
       <div class="chart-card">
         <div class="chart-title">AI tokens &amp; cost per AI vCon</div>
         <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ai-tokens"></canvas></div>
