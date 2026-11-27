@@ -741,6 +741,93 @@
     .chart-overlay-close:hover { background: var(--blue-pale); }
     .chart-overlay-body { position: relative; flex: 1; min-height: 0; }
 
+    /* ---- Analytics sections: structure, AI, network, trust, cross-conversation ---- */
+    .an-treemap { display: flex; gap: 6px; flex-wrap: wrap; min-height: 84px; }
+    .an-tile { min-width: 110px; padding: 10px 12px; border-radius: 8px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+    .an-tile span { font-size: .75rem; opacity: .92; }
+    .an-tile strong { font-size: 1.4rem; font-weight: 500; font-family: 'Roboto Mono', monospace; }
+    .an-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    .an-table th, .an-table td { padding: 6px 8px; border-bottom: 1px solid #eef3f7; text-align: left; color: var(--gray); }
+    .an-table thead th { color: var(--navy); font-weight: 500; white-space: nowrap; }
+    .an-table tbody th { color: var(--navy); font-weight: 400; white-space: nowrap; }
+    .an-table a { color: var(--blue); }
+    .an-matrix td { text-align: center; color: #1072BA; min-width: 26px; }
+    .an-matrix td.on { background: #eaf4fb; }
+    .an-th { background: none; border: 0; padding: 0; font: inherit; color: var(--navy); cursor: pointer; font-size: .72rem; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+    .an-th:hover { color: var(--blue); }
+    .an-heatmap td, .an-heatmap th { text-align: center; }
+    .an-heatmap th[scope="row"] { text-align: left; }
+    .an-heat { min-width: 40px; padding: 6px 4px; border: 0; border-radius: 6px; cursor: pointer; font: inherit; color: #0E2841; background: rgba(16,114,186, var(--a, .3)); }
+    .an-heat:hover { outline: 2px solid var(--blue); }
+    .an-heat-empty { color: #cbd5e1; }
+    .an-list { margin: 0; padding-left: 18px; font-size: .9rem; line-height: 1.7; }
+    .an-graphs { display: flex; flex-wrap: wrap; gap: 16px; }
+    .an-graph { margin: 0; flex: 1 1 320px; max-width: 420px; }
+    .an-graph svg { width: 100%; height: auto; display: block; }
+    .an-graph figcaption { font-size: .8rem; color: var(--gray); text-align: center; margin-top: 4px; }
+    .an-edge { stroke: #65A7DB; stroke-width: 2; }
+    .an-node { fill: #fff; stroke: #7C5CC4; stroke-width: 2; }
+    .an-node-t { font-size: 10px; fill: #0E2841; font-family: Roboto, sans-serif; }
+    .an-node-m { font-size: 8px; fill: #5a646a; font-family: 'Roboto Mono', monospace; }
+    .an-smalls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+    .an-small-t { font-size: .8rem; color: var(--navy); font-weight: 500; margin-bottom: 4px; }
+    .an-small-w { position: relative; height: 170px; }
+    .an-unit { font-size: .72rem; color: var(--gray); margin-top: 2px; }
+    .an-mode { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+    .an-mode-label { font-size: .8rem; color: var(--gray); margin-right: 4px; }
+    .an-seg { border: 1px solid var(--blue-pale); background: #fff; color: var(--navy); border-radius: 6px; padding: 4px 10px; font: inherit; font-size: .8rem; cursor: pointer; }
+    .an-seg.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .an-chip-ex { background: #fdecea; border-color: #f5c6c2; }
+    .ai-section .an-kpis .kpi .value { font-size: 1.4rem; }
+    .an-grid .chart-card .chart-wrap { height: 230px !important; }
+    .an-grid .an-wide .chart-wrap { height: auto !important; }
+    /* ---- Analytics tab ---- */
+    .an-kpis .kpi .value { font-size: 1.7rem; }
+    .an-section { margin-top: 28px; }
+    .an-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; margin-top: 12px; }
+    .an-grid .an-wide { grid-column: 1 / -1; }
+    .an-grid .chart-card .chart-wrap { height: 230px !important; }
+    .an-sub { font-size: .85rem; color: var(--gray); margin: 2px 0 6px; }
+    .an-def { font-size: .78rem; color: var(--gray); margin-bottom: 10px; line-height: 1.4; }
+    .an-def strong { color: var(--navy); font-weight: 500; }
+    .an-actions { margin-top: 10px; }
+    .an-csv { font-size: .75rem; padding: 4px 10px; border: 1px solid var(--blue-pale); background: #fff; color: var(--blue); border-radius: 6px; cursor: pointer; }
+    .an-csv:hover { background: var(--blue-pale); }
+    .an-filterbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; margin: 14px 0 0; background: #fff; border: 1px solid var(--blue-pale); border-radius: 8px; }
+    .an-count { font-size: .9rem; color: var(--gray); margin-right: 6px; }
+    .an-count strong { color: var(--navy); }
+    .an-none { font-size: .85rem; color: var(--gray); }
+    .an-chip { display: inline-flex; gap: 4px; align-items: center; border: 1px solid var(--blue-pale); background: #eaf4fb; border-radius: 999px; padding: 4px 10px; font-size: .8rem; color: var(--navy); cursor: pointer; text-decoration: none; }
+    .an-chip:hover { background: var(--blue-pale); text-decoration: none; }
+    .an-clear { background: #fff; color: var(--gray); }
+    .an-scroll { overflow-x: auto; }
+    .an-combo-list { display: flex; flex-direction: column; gap: 4px; min-width: 480px; }
+    .an-combo-row { display: grid; grid-template-columns: auto minmax(120px, 1fr) minmax(90px, 1.2fr) 36px; align-items: center; gap: 12px; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--gray); font: inherit; text-align: left; cursor: pointer; }
+    .an-combo-row:hover { background: #f5f9fc; }
+    .an-combo-row.on { background: #eaf4fb; color: var(--navy); }
+    .an-combo-label { font-size: .85rem; }
+    .an-combo-count { font-size: .85rem; text-align: right; color: var(--navy); }
+    .an-dots { display: inline-flex; gap: 6px; width: calc(var(--n) * 12px + (var(--n) - 1) * 6px); }
+    .an-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #cbd5e1; background: #fff; flex: none; }
+    .an-dot.on { background: #1072BA; border-color: #1072BA; }
+    .an-combo-bar { height: 10px; background: #eef3f7; border-radius: 5px; overflow: hidden; }
+    .an-combo-bar > span { display: block; height: 100%; background: #1072BA; }
+    .an-match { margin-top: 24px; background: #fff; border: 1px solid var(--blue-pale); border-radius: 12px; padding: 14px 18px; }
+    .an-match summary { cursor: pointer; font-weight: 500; color: var(--navy); font-size: 1rem; }
+    .an-count-pill { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: var(--blue-pale); color: var(--navy); font-size: .8rem; }
+    .an-match-head { margin: 10px 0 4px; }
+    .an-match-item { display: block; padding: 10px 0; border-top: 1px solid #eef3f7; color: var(--gray); text-decoration: none; }
+    .an-match-item:hover { background: #f5f9fc; text-decoration: none; }
+    .an-match-item .an-title { display: block; color: var(--navy); font-weight: 500; }
+    .an-match-item .an-sub { display: block; }
+    .an-match-item .an-meta, .an-match-item .an-why { display: block; font-size: .8rem; margin-top: 2px; }
+    .an-match-item .an-why { color: var(--blue); }
+    @media (max-width: 640px) {
+      .an-kpis { grid-template-columns: 1fr 1fr; }
+      .an-grid .chart-card .chart-wrap { height: 200px !important; }
+      .an-filterbar { gap: 6px; }
+    }
+
     /* ---- Phase 1: navigation, home, library ---- */
     .app-nav { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-left: 24px; }
     .app-nav a { color: var(--navy); padding: 8px 12px; border-radius: 6px; font-size: .9rem; text-decoration: none; border-bottom: 3px solid transparent; }
@@ -836,8 +923,8 @@
     </div>
     <nav class="app-nav" aria-label="Primary">
       <a href="#/" data-nav="discover">Discover</a>
-      <a href="#/library" data-nav="library">Conversation Library</a>
-      <a href="#/analytics" data-nav="analytics">Corpus Analytics</a>
+      <a href="#/library" data-nav="library">Explore</a>
+      <a href="#/analytics" data-nav="analytics">Analytics</a>
     </nav>
     <div class="header-right">
       <button class="help-btn" id="help-btn">Help</button>
@@ -1004,6 +1091,7 @@ function route() {
     setNav('library');
     renderList('library');
   } else if (path === 'analytics') {
+    if (params.has('v')) anApplyQuery(params);
     setNav('analytics');
     renderList('analytics');
   } else {
@@ -1124,6 +1212,7 @@ function badgeForChannel(c) {
 //---------------- Filtering --------------------------------------------
 function vconMatchesFilters(v) {
   const f = STATE.filters;
+  if (!anPredicate(v)) return false;
   if (STATE.category && CATEGORY_TESTS[STATE.category] && !CATEGORY_TESTS[STATE.category](v)) return false;
 
   // Form filter (unsigned / signed / encrypted)
@@ -1265,79 +1354,26 @@ function renderList(mode = 'library') {
   const aiFailed = aiAll.reduce((sum, v) => sum + (v.events || []).filter(e => e.type === 'tool-result' && e.is_error).length, 0);
 
   const isAnalytics = mode === 'analytics';
+  const anMatches = isAnalytics ? all.filter(v => vconMatchesFilters(v) && anPredicate(v)) : [];
+  if (isAnalytics) AN_LAST_MATCHES = anMatches;
+  const anCommsHtml = isAnalytics ? analyticsCommsHtml(all, anMatches) : '';
   APP.innerHTML = `
     <div class="page-head">
-      <div class="crumbs"><a href="#/">Discover</a> / ${isAnalytics ? 'Corpus Analytics' : 'Conversation Library'}</div>
-      <h1>${isAnalytics ? 'Corpus Analytics' : 'Conversation Library'}</h1>
+      <div class="crumbs"><a href="#/">Discover</a> / ${isAnalytics ? 'Analytics' : 'Explore'}</div>
+      <h1>${isAnalytics ? 'Analytics' : 'Explore'}</h1>
       <p>${isAnalytics
         ? 'These charts describe the synthetic sample corpus to show technical coverage. They are not production statistics or market adoption data.'
         : 'Browse the editorial summary of every sample. Filter by capability, or open a card to inspect the vCon.'}</p>
     </div>
-    ${isAnalytics ? `
-    <h2>VCON SUMMARY</h2>
-    <div class="kpi-row">
-      <div class="kpi"><div class="label">Total vCons</div><div class="value">${totals.total}</div>
-        <div class="delta">${totals.standard} standard · ${totals.extended} extended${totals.encrypted ? ' · ' + totals.encrypted + ' encrypted' : ''}</div></div>
-      <div class="kpi"><div class="label">Unique parties</div><div class="value">${allParties.size}</div>
-        <div class="delta">${allTels.size} unique phone numbers</div></div>
-      <div class="kpi"><div class="label">Dialogs</div><div class="value">${totalDialogs}</div>
-        <div class="delta">across all conversations</div></div>
-      <div class="kpi"><div class="label">Analysis records</div><div class="value">${totalAnalysis}</div>
-        <div class="delta">transcripts, summaries, scores…</div></div>
-    </div>
+    ${isAnalytics ? `<div id="an-root">
+    ${analyticsKpiHtml(all)}
+    ${anCommsHtml}
 
-    <div class="chart-row four">
-      <div class="chart-card"><div class="chart-title">Extension usage <span class="hint">click to filter</span></div>
-        <div class="chart-wrap"><canvas id="c-ext"></canvas></div></div>
-      <div class="chart-card"><div class="chart-title">Channels <span class="hint">click to filter</span></div>
-        <div class="chart-wrap"><canvas id="c-chan"></canvas></div></div>
-    </div>
+    ${anSectionsHtml(all)}
 
-    <div class="chart-row" style="margin-top:16px; grid-template-columns: 1fr;">
-      <div class="chart-card">
-        <div class="chart-title">Call quality (MOS / R-Factor) over time <span class="hint">click a point to open the vCon</span></div>
-        <div class="chart-wrap" style="min-height:260px;"><canvas id="c-mos"></canvas></div>
-      </div>
-    </div>
-
-    <div class="chart-row" style="margin-top:16px;">
-      <div class="chart-card">
-        <div class="chart-title">Transfers: blind vs consultative</div>
-        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-transfers"></canvas></div>
-      </div>
-    </div>
-
-    <section class="ai-panel">
-      <div class="ai-panel-head">
-        <div class="ai-panel-title">AI agents</div>
-        <div class="ai-panel-sub">Everything from ai_agent vCons · use ⤢ on any chart to expand it</div>
-      </div>
-      <div class="kpi-row ai-kpis">
-        <div class="kpi ai"><div class="label">AI agent vCons</div><div class="value">${aiAll.length}</div>
-          <div class="delta">${aiTokens.toLocaleString()} tokens · $${aiCost.toFixed(4)} · ${aiToolCalls} tool calls${aiFailed ? ' · ' + aiFailed + ' failed' : ''}</div></div>
-      </div>
-    <div class="chart-row four ai-charts">
-      <div class="chart-card">
-        <div class="chart-title">AI tokens &amp; cost per AI vCon</div>
-        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ai-tokens"></canvas></div>
-      </div>
-      <div class="chart-card">
-        <div class="chart-title">Tool-call outcomes by tool</div>
-        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ai-tools"></canvas></div>
-      </div>
-      <div class="chart-card">
-        <div class="chart-title">Tokens by model</div>
-        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ai-models"></canvas></div>
-      </div>
-      <div class="chart-card">
-        <div class="chart-title">Agent session format mix</div>
-        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ai-format"></canvas></div>
-      </div>
-    </div>
-    </section>
-
-    ` : `
+    </div>` : `
     ${STATE.category ? `<div class="cat-active">Showing <strong>${escapeHtml(categoryMeta(STATE.category).label)}</strong> · <a href="#/library">clear</a></div>` : ''}
+    ${anFilterBarHtml(filtered.length, all.length, true)}
     <h2>Filter &amp; search</h2>
     <div class="filter-bar">
       <div class="field">
@@ -1408,14 +1444,8 @@ function renderList(mode = 'library') {
   }
 
   // Charts based on the FULL corpus (the picture of the sample set, not production data).
-  drawExtensionChart('c-ext',    all);
-  drawChannelChart('c-chan',     all);
-  drawMosChart('c-mos',          all);
-  drawAiTokensChart('c-ai-tokens', all);
-  drawAiToolsChart('c-ai-tools',   all);
-  drawAiModelsChart('c-ai-models', all);
-  drawAiFormatChart('c-ai-format', all);
-  drawTransfersChart('c-transfers', all);
+  drawCommsCharts(all);
+  drawAnalyticsSections(all);
   addExpandButtons();
 }
 
@@ -1499,16 +1529,15 @@ const HERO_SVG = `
   <!-- flow into the vCon container -->
   <path class="flow" d="M236 160 H322"/>
   <!-- vCon container: asymmetric corners (0 16 0 16) -->
-  <path d="M330 50 H500 Q516 50 516 66 V254 H346 Q330 254 330 238 Z" fill="#F5F9FC" stroke="#65A7DB" stroke-width="1.5"/>
-  <g font-family="Roboto Mono, monospace" font-size="11" fill="#0E2841">
-    <text class="jl" x="346" y="80" style="animation-delay:.1s">{ "vcon": "0.5.0",</text>
-    <text class="jl" x="354" y="100" style="animation-delay:.3s">"uuid": "3f9c…",</text>
-    <text class="jl" x="354" y="120" style="animation-delay:.5s">"parties": [ 2 ],</text>
-    <text class="jl" x="354" y="140" style="animation-delay:.7s">"dialog": [ 1 ],</text>
-    <text class="jl" x="354" y="160" style="animation-delay:.9s">"analysis": [ 3 ],</text>
-    <text class="jl" x="354" y="180" style="animation-delay:1.1s" fill="#7C5CC4">"extensions": ["ai_agent"],</text>
-    <text class="jl" x="354" y="200" style="animation-delay:1.3s" fill="#8BAD44">"analysis": [ "scitt_receipts" ]</text>
-    <text class="jl" x="346" y="220" style="animation-delay:1.5s">}</text>
+  <path d="M330 50 H520 Q538 50 538 68 V254 H346 Q330 254 330 238 Z" fill="#F5F9FC" stroke="#65A7DB" stroke-width="1.5"/>
+  <g font-family="Roboto Mono, monospace" font-size="10.5" fill="#0E2841">
+    <text class="jl" x="346" y="82" style="animation-delay:.1s">{ "vcon": "0.5.0",</text>
+    <text class="jl" x="354" y="106" style="animation-delay:.3s">"uuid": "3f9c…",</text>
+    <text class="jl" x="354" y="130" style="animation-delay:.5s">"parties": [ 2 ],</text>
+    <text class="jl" x="354" y="154" style="animation-delay:.7s">"dialog": [ 1 ],</text>
+    <text class="jl" x="354" y="178" style="animation-delay:.9s" fill="#7C5CC4">"extensions": ["ai_agent"],</text>
+    <text class="jl" x="354" y="202" style="animation-delay:1.1s">"analysis": [ 3 ]</text>
+    <text class="jl" x="346" y="226" style="animation-delay:1.3s">}</text>
   </g>
   <text x="280" y="300" text-anchor="middle" font-size="11" fill="#5a646a" font-family="Roboto, sans-serif">Synthetic sample data, illustrative only</text>
 </svg>`;
@@ -1583,6 +1612,899 @@ function renderHome() {
     <p class="fine-print">Every conversation here is synthetic. The samples illustrate technical capabilities; they are not production activity, market adoption or real customer data.</p>
   `;
 }
+
+//---------------- Analytics: KPIs, channels, sections and shared filtering ------
+// Selection state. Within one dimension a click set combines with OR; across dimensions it combines with AND.
+// Exclusions remove any vCon that has a listed value. The channel include set lives in STATE.filters.channel.
+const AN_DIMS = ['combo', 'omni', 'interaction', 'media', 'feature', 'parties', 'model', 'analysis'];
+const AN_SEL = {combo: null, omni: new Set(), interaction: new Set(), media: new Set(), feature: new Set(),
+                parties: new Set(), model: new Set(), analysis: new Set()};
+const AN_EX  = {channel: new Set(), combo: new Set(), omni: new Set(), interaction: new Set(), media: new Set(),
+                feature: new Set(), parties: new Set(), model: new Set(), analysis: new Set()};
+let AN_MODE = 'include';          // what a click does: 'include' or 'exclude'
+let AN_LAST_MATCHES = [];
+const AN_EXPORTS = {};
+
+const CHANNEL_LABEL = {audio: 'Voice', video: 'Video', sms: 'SMS', webchat: 'Web chat', email: 'Email', voicemail: 'Voicemail', text: 'Text', other: 'Other'};
+const CHANNEL_COLOR = {audio: '#1072BA', video: '#0E2841', sms: '#65A7DB', webchat: '#16836D', email: '#FDB73E', voicemail: '#64748B', text: '#65A7DB', other: '#64748B'};
+const OMNI_LABEL = {single: 'Single channel', multi: 'Multiple channels', none: 'No channel data', enc: 'Encrypted (not inspectable)'};
+const OMNI_COLOR = {single: '#1072BA', multi: '#16836D', none: '#64748B', enc: '#0E2841'};
+const MEDIA_LABEL = {audio: 'Audio recording', video: 'Video recording', text: 'Text messages', transcript: 'Transcript', attachments: 'Attachments', metadata: 'Metadata only'};
+const INTERACTION_COLOR = {'Customer-to-AI': '#7C5CC4', 'AI-assisted human': '#7C5CC4', 'Multi-agent AI': '#7C5CC4'};
+const DIM_LABEL = {combo: 'Channels', omni: 'Channel count', interaction: 'Interaction', media: 'Media', feature: 'Capability',
+                   parties: 'Participants', model: 'Model', analysis: 'Analysis', channel: 'Channel'};
+
+// Capabilities a vCon may show. Each test reads only what the record contains.
+const FEATURES = [
+  {key: 'ai',           label: 'AI agent',          test: v => (v.extensions || []).includes('ai_agent')},
+  {key: 'tools',        label: 'Tool invocation',   test: v => (v.events || []).some(e => e.type === 'tool-call')},
+  {key: 'failed',       label: 'Failed operation',  test: v => (v.events || []).some(e => e.type === 'tool-result' && e.is_error)},
+  {key: 'multisession', label: 'Multiple sessions', test: v => (v.sessions || []).length > 1},
+  {key: 'transfer',     label: 'Transfer',          test: v => (v.events || []).some(e => /transfer/.test(e.type || ''))},
+  {key: 'transcript',   label: 'Transcription',     test: v => (v.analysis || []).some(a => a.type === 'transcript' || a.type === 'wtf_transcription')},
+  {key: 'recording',    label: 'Media recording',   test: v => (v.dialog || []).some(d => d.type === 'recording' && !d.metadata_only)},
+  {key: 'quality',      label: 'Network quality',   test: v => hasCallQuality(v)},
+  {key: 'sip',          label: 'SIP signalling',    test: v => (v.extensions || []).some(e => /sip/i.test(e))},
+  {key: 'stir',         label: 'STIR/SHAKEN',       test: v => (v.attachments || []).some(a => /stir/i.test(a.purpose || '')) || (v.parties || []).some(p => p.stir)},
+  {key: 'consent',      label: 'Consent',           test: v => (v.extensions || []).includes('Consent') || (v.attachments || []).some(a => a.purpose === 'consent')},
+  {key: 'redaction',    label: 'Redaction',         test: v => (v.analysis || []).some(a => a.type === 'redaction_log')},
+  {key: 'encryption',   label: 'Encryption',        test: v => !!v.__encrypted},
+  {key: 'scitt',        label: 'SCITT receipt',     test: v => (v.analysis || []).some(a => a.type === 'scitt_receipts')},
+  {key: 'lifecycle',    label: 'Lifecycle',         test: v => (v.extensions || []).includes('Lifecycle')},
+];
+const FEATURE_LABEL = Object.fromEntries(FEATURES.map(f => [f.key, f.label]));
+const TRUST_FEATURES = ['consent', 'redaction', 'encryption', 'scitt', 'stir', 'lifecycle'];
+
+function chLabel(c) { return CHANNEL_LABEL[c] || c; }
+function toggleIn(set, val) { if (set.has(val)) set.delete(val); else set.add(val); }
+function saveBlob(file, blob) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = file;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function downloadCsv(file, rows) {
+  const esc = c => { const s = String(c ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  saveBlob(file, new Blob([rows.map(r => r.map(esc).join(',')).join('\n')], {type: 'text/csv;charset=utf-8'}));
+}
+
+// ---- Per-vCon values for every dimension (shared by charts, filters and the library) ----
+// Channels for a vCon. null for encrypted records, whose contents cannot be inspected.
+function vconChannelKeys(v) { return v.__encrypted ? null : [...vconChannels(v)].sort(); }
+function comboKey(v) {
+  const k = vconChannelKeys(v);
+  return k && k.length ? k.map(chLabel).join(' + ') : null;
+}
+function omniOf(v) {
+  if (v.__encrypted) return 'enc';
+  const n = vconChannelKeys(v).length;
+  return n === 0 ? 'none' : n === 1 ? 'single' : 'multi';
+}
+// Derived educational classification (not a standard vCon parameter).
+function interactionOf(v) {
+  if (v.__encrypted) return 'Not inspectable';
+  const ext = v.extensions || [];
+  const ai = ext.includes('ai_agent');
+  const agents = (v.parties || []).filter(p => p.agent_meta).length;
+  if (ai && agents >= 2) return 'Multi-agent AI';
+  if (ai && ext.includes('CC')) return 'AI-assisted human';
+  if (ai) return 'Customer-to-AI';
+  if (ext.includes('CC')) return 'Contact center';
+  if ((v.parties || []).length > 2) return 'Conference / multi-party';
+  return 'Person-to-person';
+}
+function mediaSetOf(v) {
+  const s = new Set();
+  const dlg = v.dialog || [];
+  for (const d of dlg) {
+    const ch = classifyChannel(d);
+    if (d.type === 'recording' && d.metadata_only) { s.add('metadata'); continue; }
+    if (d.type === 'recording') s.add(ch === 'video' ? 'video' : 'audio');
+    else if (['text', 'sms', 'webchat', 'email'].includes(ch)) s.add('text');
+  }
+  if ((v.analysis || []).some(a => a.type === 'transcript' || a.type === 'wtf_transcription')) s.add('transcript');
+  if ((v.attachments || []).length) s.add('attachments');
+  if (!dlg.length) s.add('metadata');
+  return s;
+}
+function featuresOf(v) { return FEATURES.filter(f => f.test(v)).map(f => f.key); }
+function modelsOf(v) {
+  if (v.__encrypted) return [];
+  const s = new Set();
+  for (const d of v.dialog || []) if (d.model_id) s.add(d.model_id);
+  for (const p of v.parties || []) if (p.agent_meta && p.agent_meta.model_id) s.add(p.agent_meta.model_id);
+  return [...s];
+}
+function analysisTypesOf(v) {
+  if (v.__encrypted) return [];
+  return [...new Set((v.analysis || []).map(a => a.type).filter(Boolean))];
+}
+function partyBucket(v) {
+  const n = (v.parties || []).length;
+  return n >= 4 ? '4+ parties' : n === 1 ? '1 party' : n + ' parties';
+}
+function anValues(dim, v) {
+  if (dim === 'channel') return vconChannelKeys(v) || [];
+  if (v.__encrypted && dim !== 'feature' && dim !== 'omni') return [];
+  switch (dim) {
+    case 'combo':       { const c = comboKey(v); return c ? [c] : []; }
+    case 'omni':        return [omniOf(v)];
+    case 'interaction': return [interactionOf(v)];
+    case 'media':       return [...mediaSetOf(v)];
+    case 'feature':     return featuresOf(v);
+    case 'parties':     return [partyBucket(v)];
+    case 'model':       return modelsOf(v);
+    case 'analysis':    return analysisTypesOf(v);
+  }
+  return [];
+}
+function dimValueLabel(dim, x) {
+  if (dim === 'omni') return OMNI_LABEL[x] || x;
+  if (dim === 'media') return MEDIA_LABEL[x] || x;
+  if (dim === 'feature') return FEATURE_LABEL[x] || x;
+  if (dim === 'channel') return chLabel(x);
+  return x;
+}
+function includeValues(dim) { return dim === 'combo' ? (AN_SEL.combo ? [AN_SEL.combo] : []) : [...AN_SEL[dim]]; }
+
+// The shared predicate: used by Analytics, the library and exports.
+function anPredicate(v) {
+  for (const dim of AN_DIMS) {
+    const inc = includeValues(dim);
+    if (inc.length && !inc.some(x => anValues(dim, v).includes(x))) return false;
+  }
+  for (const dim of Object.keys(AN_EX)) {
+    if (AN_EX[dim].size && anValues(dim, v).some(x => AN_EX[dim].has(x))) return false;
+  }
+  return true;
+}
+function reasonsFor(v) {
+  const r = [];
+  const chs = vconChannelKeys(v) || [];
+  for (const c of STATE.filters.channel) if (c !== '__all__' && chs.includes(c)) r.push('Channel: ' + chLabel(c));
+  for (const dim of AN_DIMS) {
+    const vals = anValues(dim, v);
+    for (const x of includeValues(dim)) if (vals.includes(x)) r.push(`${DIM_LABEL[dim]}: ${dimValueLabel(dim, x)}`);
+  }
+  return r;
+}
+
+// Group vCons by one or more keys. Each item keeps the UUIDs of its contributing vCons.
+function groupBy(all, keyFn, labelFn) {
+  const m = new Map();
+  for (const v of all) {
+    const ks = keyFn(v);
+    if (ks == null) continue;
+    for (const k of (Array.isArray(ks) ? ks : [ks])) {
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push(v.uuid);
+    }
+  }
+  return [...m.entries()]
+    .map(([key, uuids]) => { const u = [...new Set(uuids)]; return {key, label: labelFn(key), count: u.length, uuids: u}; })
+    .sort((a, b) => b.count - a.count || String(a.label).localeCompare(String(b.label)));
+}
+function anSetExport(key, file, rows) { AN_EXPORTS[key] = {file, rows}; }
+function anItemsRows(items) {
+  return [['label', 'vcon_count', 'vcon_uuids'], ...items.map(i => [i.label, i.count, i.uuids.join(';')])];
+}
+function shortTitle(v, n = 34) {
+  const t = displayTitle(v);
+  return t.length > n ? t.slice(0, n - 1) + '…' : t;
+}
+
+// ---- Shared chart helpers ----
+function hbar(id, labels, datasets, opts = {}) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  if (!labels.length) return emptyChart(ctx, 'No data for this corpus.');
+  const {stacked = false, xTitle = '', onIndex = null, xMin = undefined, xMax = undefined, legend = false} = opts;
+  mkChart(ctx, {
+    type: 'bar',
+    data: {labels, datasets},
+    options: {
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+      plugins: {legend: {display: legend, position: 'bottom', labels: {color: '#5a646a'}}},
+      scales: {
+        x: {stacked, beginAtZero: true, min: xMin, max: xMax, title: {display: !!xTitle, text: xTitle}, ticks: {color: '#64748B'}},
+        y: {stacked, ticks: {color: '#0E2841', autoSkip: false}},
+      },
+      onHover: (e, els) => { e.native.target.style.cursor = (els.length && onIndex) ? 'pointer' : 'default'; },
+      onClick: (_e, els) => { if (els.length && onIndex) onIndex(els[0].index); },
+    },
+  });
+}
+function donut(id, labels, values, colors) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  if (!values.some(x => x > 0)) return emptyChart(ctx, 'No data for this corpus.');
+  mkChart(ctx, {
+    type: 'doughnut',
+    data: {labels: labels.map((l, i) => `${l} (${values[i]})`), datasets: [{data: values, backgroundColor: colors, borderWidth: 0}]},
+    options: {responsive: true, maintainAspectRatio: false, cutout: '55%',
+      plugins: {legend: {position: 'right', labels: {color: '#5a646a', boxWidth: 12}}}},
+  });
+}
+// Bar of groups. Clicking a bar toggles that group on the dimension (include or exclude, per the mode).
+function anBar(id, items, dim, colorOf, isSel) {
+  const active = items.some(isSel);
+  const colors = items.map(i => (active && !isSel(i)) ? 'rgba(101,167,219,.25)' : colorOf(i));
+  hbar(id, items.map(i => `${i.label} (${i.count})`),
+       [{data: items.map(i => i.count), backgroundColor: colors, borderRadius: 4}],
+       {onIndex: dim ? (idx => anClick(dim, items[idx].key)) : null, xTitle: 'vCons'});
+}
+function anDoughnut(id, items, dim, colorOf, isSel) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  if (!items.length) return emptyChart(ctx, 'Nothing to show for this corpus.');
+  const active = items.some(isSel);
+  const colors = items.map(i => (active && !isSel(i)) ? 'rgba(101,167,219,.25)' : colorOf(i));
+  mkChart(ctx, {
+    type: 'doughnut',
+    data: {labels: items.map(i => `${i.label} (${i.count})`), datasets: [{data: items.map(i => i.count), backgroundColor: colors, borderWidth: 0}]},
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '55%',
+      plugins: {legend: {position: 'right', labels: {color: '#5a646a', boxWidth: 12}}},
+      onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+      onClick: (_e, els) => { if (els.length) anClick(dim, items[els[0].index].key); },
+    },
+  });
+}
+function openVconOnClick(items) {
+  return idx => { if (items[idx]) location.hash = '#/' + items[idx].uuids[0]; };
+}
+
+// ---- KPI cards ----
+function analyticsKpiHtml(all) {
+  const parties = new Set();
+  let sessions = 0, dialogs = 0, analysis = 0, events = 0;
+  for (const v of all) {
+    for (const p of v.parties || []) {
+      const k = p.tel ? 'tel:' + normalizePhone(p.tel)
+              : p.mailto ? 'mail:' + p.mailto.trim().toLowerCase()
+              : p.name ? 'name:' + p.name.trim().toLowerCase() : null;
+      if (k) parties.add(k);
+    }
+    sessions += (v.sessions || []).length;
+    dialogs  += (v.dialog || []).length;
+    analysis += (v.analysis || []).length;
+    events   += (v.events || []).length;
+  }
+  const enc = all.filter(v => v.__encrypted).length;
+  const cards = [
+    ['Total vCons', all.length, `${enc} encrypted, contents not inspectable`],
+    ['Identifiable participants', parties.size, 'unique phone, email or name'],
+    ['Sessions', sessions, 'session objects across all vCons'],
+    ['Dialogs', dialogs, 'media, text and call segments'],
+    ['Analysis records', analysis, 'transcripts, summaries, scores'],
+    ['Events', events, 'joins, holds, transfers, tool calls'],
+  ];
+  return `<div class="kpi-row an-kpis">${cards.map(([l, v, d]) =>
+    `<div class="kpi"><div class="label">${l}</div><div class="value">${Number(v).toLocaleString()}</div><div class="delta">${escapeHtml(d)}</div></div>`
+  ).join('')}</div>`;
+}
+function anCardHtml({id, title, subtitle, definition, count, exportKey, wide, body}) {
+  const inner = body || `<div class="chart-wrap"><canvas id="${id}"></canvas></div>`;
+  return `<div class="chart-card an-card${wide ? ' an-wide' : ''}">
+    <div class="chart-title">${escapeHtml(title)}</div>
+    <div class="an-sub">${escapeHtml(subtitle)}</div>
+    <div class="an-def">${escapeHtml(definition)} <strong>${count} vCon${count === 1 ? '' : 's'}</strong></div>
+    ${inner}
+    <div class="an-actions"><button type="button" class="an-csv" data-export="${exportKey}">Export CSV</button></div>
+  </div>`;
+}
+function comboGridHtml(items, universe) {
+  if (!items.length) return '<div class="muted">No channel combinations to show.</div>';
+  const max = items[0].count;
+  const n = universe.length;
+  return `<div class="an-scroll"><div class="an-combo-list" role="list">${items.map(i => {
+    const parts = i.label.split(' + ');
+    const on = AN_SEL.combo === i.key;
+    const dots = universe.map(c => `<span class="an-dot${parts.includes(chLabel(c)) ? ' on' : ''}" aria-hidden="true"></span>`).join('');
+    return `<button type="button" class="an-combo-row${on ? ' on' : ''}" role="listitem" aria-pressed="${on}" data-an-dim="combo" data-an-key="${escapeHtml(i.key)}">
+      <span class="an-dots" style="--n:${n}">${dots}</span>
+      <span class="an-combo-label">${escapeHtml(i.label)}</span>
+      <span class="an-combo-bar"><span style="width:${Math.round(100 * i.count / max)}%"></span></span>
+      <span class="an-combo-count">${i.count}</span>
+    </button>`;
+  }).join('')}</div></div>`;
+}
+
+// ---- Filter bar, matching panel, selection actions ----
+function anFilterBarHtml(matchCount, total, inLibrary) {
+  const chips = [];
+  const chip = (dim, key, label, ex) => chips.push(
+    `<button type="button" class="an-chip${ex ? ' an-chip-ex' : ''}" data-an-remove="1" data-an-dim="${dim}" data-an-key="${escapeHtml(key)}" data-an-ex="${ex ? 1 : 0}" aria-label="Remove ${ex ? 'exclusion' : 'filter'}: ${escapeHtml(label)}">${ex ? 'Excluding ' : ''}${escapeHtml(label)} <span aria-hidden="true">×</span></button>`);
+  for (const c of STATE.filters.channel) if (c !== '__all__') chip('channel', c, 'Channel: ' + chLabel(c), false);
+  for (const e of STATE.filters.extension) if (e !== '__all__') chip('extension', e, 'Extension: ' + e, false);
+  if (STATE.category) chip('category', STATE.category, 'Topic: ' + categoryMeta(STATE.category).label, false);
+  for (const d of AN_DIMS) for (const x of includeValues(d)) chip(d, x, `${DIM_LABEL[d]}: ${dimValueLabel(d, x)}`, false);
+  for (const d of Object.keys(AN_EX)) for (const x of AN_EX[d]) chip(d, x, `${DIM_LABEL[d]}: ${dimValueLabel(d, x)}`, true);
+  const active = chips.length > 0;
+  const mode = `<div class="an-mode" role="radiogroup" aria-label="What a click does">
+    <span class="an-mode-label">Click to</span>
+    <button type="button" role="radio" aria-checked="${AN_MODE === 'include'}" class="an-seg${AN_MODE === 'include' ? ' on' : ''}" data-an-mode="include">Include</button>
+    <button type="button" role="radio" aria-checked="${AN_MODE === 'exclude'}" class="an-seg${AN_MODE === 'exclude' ? ' on' : ''}" data-an-mode="exclude">Exclude</button>
+  </div>`;
+  const tools = inLibrary ? '' : `
+    <button type="button" class="an-chip" data-an-action="zip">Download matching ZIP</button>
+    <button type="button" class="an-chip" data-an-action="manifest">Manifest (JSON)</button>
+    <button type="button" class="an-chip" data-an-action="copy">Copy link</button>`;
+  return `<div class="an-filterbar" role="region" aria-label="Active filters">
+    <div class="an-count"><strong>${matchCount}</strong> of ${total} vCons</div>
+    ${chips.join('') || '<span class="an-none">No filters: showing the whole corpus.</span>'}
+    ${active ? '<button type="button" class="an-chip an-clear" data-an-clear="1">Clear all</button>' : ''}
+    ${mode}
+    ${tools}
+  </div>`;
+}
+function anMatchingHtml(matches) {
+  const items = matches.map(v => {
+    const chs = (vconChannelKeys(v) || []).map(chLabel).join(' · ') || 'Encrypted';
+    const ext = (v.extensions || []).join(', ') || 'standard';
+    const why = reasonsFor(v);
+    const sum = displaySummary(v);
+    return `<a class="an-match-item" href="#/${escapeHtml(v.uuid)}">
+      <span class="an-title">${escapeHtml(displayTitle(v))}</span>
+      ${sum ? `<span class="an-sub">${escapeHtml(sum)}</span>` : ''}
+      <span class="an-meta">${escapeHtml(chs)} · ${escapeHtml(ext)} · ${escapeHtml(interactionOf(v))}</span>
+      ${why.length ? `<span class="an-why">Matches: ${escapeHtml(why.join('; '))}</span>` : ''}
+    </a>`;
+  }).join('');
+  return `<details class="an-match" open>
+    <summary>Matching conversations <span class="an-count-pill">${matches.length}</span></summary>
+    <div class="an-match-head"><button type="button" class="an-csv" data-export="matches">Export CSV</button></div>
+    <div class="an-match-list">${items || '<div class="muted">No vCons match the current selection.</div>'}</div>
+  </details>`;
+}
+
+// ---- URL state: a filtered view can be shared, and back and forward work ----
+function anQuery() {
+  const p = new URLSearchParams();
+  p.set('v', '1');
+  const list = s => [...s].filter(x => x !== '__all__');
+  if (list(STATE.filters.channel).length) p.set('ch', list(STATE.filters.channel).join('|'));
+  if (list(STATE.filters.extension).length) p.set('ext', list(STATE.filters.extension).join('|'));
+  if (STATE.category) p.set('cat', STATE.category);
+  if (AN_SEL.combo) p.set('i.combo', AN_SEL.combo);
+  for (const d of AN_DIMS) if (d !== 'combo' && AN_SEL[d].size) p.set('i.' + d, [...AN_SEL[d]].join('|'));
+  for (const d of Object.keys(AN_EX)) if (AN_EX[d].size) p.set('x.' + d, [...AN_EX[d]].join('|'));
+  return p.toString();
+}
+function anApplyQuery(p) {
+  const list = k => (p.get(k) || '').split('|').filter(Boolean);
+  const ch = list('ch');
+  STATE.filters.channel = ch.length ? new Set(ch) : new Set(['__all__']);
+  const ext = list('ext');
+  STATE.filters.extension = ext.length ? new Set(ext) : new Set(['__all__']);
+  STATE.category = (p.get('cat') && CATEGORY_TESTS[p.get('cat')]) ? p.get('cat') : null;
+  AN_SEL.combo = p.get('i.combo') || null;
+  for (const d of AN_DIMS) if (d !== 'combo') AN_SEL[d] = new Set(list('i.' + d));
+  for (const d of Object.keys(AN_EX)) AN_EX[d] = new Set(list('x.' + d));
+}
+// Every selection change goes through here, so the URL always describes the view.
+function anCommit() {
+  if (document.getElementById('card-grid')) return renderList('library');   // library filters stay on the library
+  const h = '#/analytics?' + anQuery();
+  if (location.hash === h) renderList('analytics'); else location.hash = h;
+}
+function anClick(dim, key) {
+  if (dim === 'category') { STATE.category = null; return anCommit(); }
+  if (dim === 'extension') { toggleInSet(STATE.filters.extension, key); return anCommit(); }
+  if (AN_MODE === 'exclude') { toggleIn(AN_EX[dim], key); return anCommit(); }
+  if (dim === 'channel') { toggleInSet(STATE.filters.channel, key); return anCommit(); }
+  if (dim === 'combo') { AN_SEL.combo = AN_SEL.combo === key ? null : key; return anCommit(); }
+  if (AN_SEL[dim]) toggleIn(AN_SEL[dim], key);
+  anCommit();
+}
+function anRemove(dim, key, ex) {
+  if (ex) toggleIn(AN_EX[dim], key);
+  else if (dim === 'channel') toggleInSet(STATE.filters.channel, key);
+  else if (dim === 'extension') toggleInSet(STATE.filters.extension, key);
+  else if (dim === 'category') STATE.category = null;
+  else if (dim === 'combo') AN_SEL.combo = null;
+  else toggleIn(AN_SEL[dim], key);
+  anCommit();
+}
+function anResetAll() {
+  AN_SEL.combo = null;
+  for (const d of AN_DIMS) if (d !== 'combo') AN_SEL[d] = new Set();
+  for (const d of Object.keys(AN_EX)) AN_EX[d] = new Set();
+  STATE.category = null;
+  STATE.filters = {text: '', phone: '', dateFrom: '', dateTo: '',
+                   extension: new Set(['__all__']), channel: new Set(['__all__']),
+                   quality: new Set(['__all__']), form: new Set(['__all__'])};
+  anCommit();
+}
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => window.prompt('Copy this link:', text));
+  } else {
+    window.prompt('Copy this link:', text);
+  }
+}
+function anManifest() {
+  return {
+    generated_at: new Date().toISOString(),
+    note: 'Synthetic sample data. Each entry names an unmodified vCon file in this corpus.',
+    selection: anQuery(),
+    count: AN_LAST_MATCHES.length,
+    vcons: AN_LAST_MATCHES.map(v => ({
+      uuid: v.uuid, file: v.__file, title: displayTitle(v), encrypted: !!v.__encrypted,
+      channels: vconChannelKeys(v) || [], extensions: v.extensions || [],
+      interaction: interactionOf(v), matched_by: reasonsFor(v),
+    })),
+  };
+}
+let JSZIP_PROMISE = null;
+function loadJsZip() {
+  if (window.JSZip) return Promise.resolve(window.JSZip);
+  if (!JSZIP_PROMISE) JSZIP_PROMISE = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+    s.onload = () => resolve(window.JSZip);
+    s.onerror = () => { JSZIP_PROMISE = null; reject(new Error('could not load JSZip')); };
+    document.head.appendChild(s);
+  });
+  return JSZIP_PROMISE;
+}
+async function downloadMatchingZip() {
+  const JSZip = await loadJsZip();
+  const zip = new JSZip();
+  for (const v of AN_LAST_MATCHES) {
+    if (!v.__file) continue;
+    const text = await fetch('./' + v.__file, {cache: 'no-cache'}).then(r => r.text());
+    zip.file(v.__file, text);   // the original file, unmodified
+  }
+  saveBlob('matching-vcons.zip', await zip.generateAsync({type: 'blob'}));
+}
+function anAction(name) {
+  if (name === 'zip') return downloadMatchingZip().catch(e => alert('ZIP export failed: ' + e.message));
+  if (name === 'manifest') return saveBlob('analytics-manifest.json',
+      new Blob([JSON.stringify(anManifest(), null, 2)], {type: 'application/json'}));
+  if (name === 'copy') return copyText(location.href);
+}
+
+// One delegated handler (charts re-render the page, so per-element listeners would be lost).
+function onAnalyticsClick(e) {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const exp = t.closest('[data-export]');
+  if (exp) { const d = AN_EXPORTS[exp.dataset.export]; if (d) downloadCsv(d.file, d.rows); return; }
+  const act = t.closest('[data-an-action]');
+  if (act) return anAction(act.dataset.anAction);
+  const mode = t.closest('[data-an-mode]');
+  if (mode) { AN_MODE = mode.dataset.anMode; return renderList(document.getElementById('an-root') ? 'analytics' : 'library'); }
+  if (t.closest('[data-an-clear]')) return anResetAll();
+  const rm = t.closest('[data-an-remove]');
+  if (rm) return anRemove(rm.dataset.anDim, rm.dataset.anKey, rm.dataset.anEx === '1');
+  const pair = t.closest('[data-an-pair]');
+  if (pair) {
+    const [ch, an] = pair.dataset.anPair.split('||');
+    STATE.filters.channel = new Set([ch]);
+    AN_SEL.analysis = new Set([an]);
+    return anCommit();
+  }
+  const el = t.closest('[data-an-dim]');
+  if (el && (document.getElementById('an-root') || document.getElementById('card-grid'))) anClick(el.dataset.anDim, el.dataset.anKey);
+}
+document.addEventListener('click', onAnalyticsClick);
+
+//---------------- Analytics: communications channels ----------------------------
+function analyticsCommsHtml(all, matches) {
+  const chItems = groupBy(all, vconChannelKeys, chLabel);
+  const omItems = groupBy(all, omniOf, k => OMNI_LABEL[k]);
+  const ixItems = groupBy(all, interactionOf, k => k);
+  const mdItems = groupBy(all, v => v.__encrypted ? null : [...mediaSetOf(v)], k => MEDIA_LABEL[k]);
+  const cbItems = groupBy(all, comboKey, k => k);
+  const universe = [...new Set(all.flatMap(v => vconChannelKeys(v) || []))].sort((a, b) => chLabel(a).localeCompare(chLabel(b)));
+  const inspectable = all.filter(v => !v.__encrypted).length;
+  anSetExport('channels', 'analytics-channels.csv', anItemsRows(chItems));
+  anSetExport('omni', 'analytics-channel-count.csv', anItemsRows(omItems));
+  anSetExport('combos', 'analytics-channel-combinations.csv', anItemsRows(cbItems));
+  anSetExport('interaction', 'analytics-interaction-types.csv', anItemsRows(ixItems));
+  anSetExport('media', 'analytics-media.csv', anItemsRows(mdItems));
+  AN_EXPORTS.matches = {file: 'analytics-matching-vcons.csv', rows: [
+    ['uuid', 'title', 'channels', 'extensions', 'interaction', 'matched_by'],
+    ...matches.map(v => [v.uuid, displayTitle(v), (vconChannelKeys(v) || []).map(chLabel).join(' | '),
+                         (v.extensions || []).join(' | '), interactionOf(v), reasonsFor(v).join(' | ')]),
+  ]};
+  return `
+    <section class="an-section" aria-labelledby="an-comms-h">
+      <h2 id="an-comms-h">Communications channels</h2>
+      <p class="section-note">How conversations reach the platform. A vCon counts once for each channel it uses, so channel counts can total more than the number of vCons. Click a bar, segment or row to filter; matching conversations appear below.</p>
+      <div class="an-grid">
+        ${anCardHtml({id: 'an-ch-dist', title: 'Communication channel distribution', subtitle: 'Unique vCons using each channel',
+          definition: 'Metric: vCons with at least one dialog on the channel. Encrypted vCons are excluded.', count: inspectable, exportKey: 'channels'})}
+        ${anCardHtml({id: 'an-ch-omni', title: 'Single-channel vs omnichannel', subtitle: 'How many channels each vCon uses',
+          definition: 'Metric: channels per vCon. Encrypted vCons cannot be inspected.', count: all.length, exportKey: 'omni'})}
+        ${anCardHtml({title: 'Channel combinations', subtitle: 'Exact sets of channels used together (UpSet-style)',
+          definition: 'Metric: vCons whose channel set is exactly this combination. Filled dots are included channels.',
+          count: inspectable, exportKey: 'combos', wide: true, body: comboGridHtml(cbItems, universe)})}
+        ${anCardHtml({id: 'an-ch-interaction', title: 'Interaction types', subtitle: 'Derived classification, not a vCon parameter',
+          definition: 'Metric: vCons per interaction type, derived from parties, extensions and AI metadata.', count: all.length, exportKey: 'interaction'})}
+        ${anCardHtml({id: 'an-ch-media', title: 'Media availability', subtitle: 'What each vCon contains',
+          definition: 'Metric: vCons containing each media type. One vCon can appear in several rows.', count: all.length, exportKey: 'media'})}
+      </div>
+    </section>
+    ${anMatchingHtml(matches)}`;
+}
+function drawCommsCharts(all) {
+  anBar('an-ch-dist', groupBy(all, vconChannelKeys, chLabel), 'channel',
+        i => CHANNEL_COLOR[i.key] || '#64748B', i => STATE.filters.channel.has(i.key));
+  anDoughnut('an-ch-omni', groupBy(all, omniOf, k => OMNI_LABEL[k]), 'omni',
+        i => OMNI_COLOR[i.key], i => AN_SEL.omni.has(i.key));
+  anBar('an-ch-interaction', groupBy(all, interactionOf, k => k), 'interaction',
+        i => INTERACTION_COLOR[i.key] || '#1072BA', i => AN_SEL.interaction.has(i.key));
+  anBar('an-ch-media', groupBy(all, v => v.__encrypted ? null : [...mediaSetOf(v)], k => MEDIA_LABEL[k]), 'media',
+        () => '#1072BA', i => AN_SEL.media.has(i.key));
+}
+
+//---------------- Analytics: structure and AI ----------------------------------
+function anStructureHtml(all) {
+  const count = fn => all.reduce((n, v) => n + fn(v), 0);
+  const parts = [
+    ['Participants', count(v => (v.parties || []).length), '#1072BA'],
+    ['Sessions', count(v => (v.sessions || []).length), '#65A7DB'],
+    ['Dialogs', count(v => (v.dialog || []).length), '#0E2841'],
+    ['Analysis', count(v => (v.analysis || []).length), '#16836D'],
+    ['Events', count(v => (v.events || []).length), '#D97706'],
+    ['Attachments', count(v => (v.attachments || []).length), '#64748B'],
+  ].filter(p => p[1] > 0);
+  const tiles = parts.map(([l, n, c]) =>
+    `<div class="an-tile" style="flex:${n} 1 0; background:${c};" title="${l}: ${n}"><span>${l}</span><strong>${n}</strong></div>`).join('');
+  const inspectable = all.filter(v => !v.__encrypted);
+  const isTransfer = v => (v.sessions || []).length > 1 || (v.events || []).some(e => /transfer|consultation/.test(e.type || ''));
+  const transfers = all.filter(isTransfer);
+  const transferRows = transfers.map(v => {
+    const ev = v.events || [];
+    return `<tr><td><a href="#/${escapeHtml(v.uuid)}">${escapeHtml(shortTitle(v, 48))}</a></td>
+      <td>${(v.sessions || []).length}</td>
+      <td>${ev.filter(e => e.type === 'blind-transfer').length}</td>
+      <td>${ev.filter(e => e.type === 'consultative-transfer').length}</td>
+      <td>${ev.filter(e => e.type === 'consultation-start').length}</td></tr>`;
+  }).join('');
+  const universe = FEATURES.map(f => f.key);
+  const matrixRows = all.map(v => {
+    const have = new Set(featuresOf(v));
+    return `<tr><th scope="row">${escapeHtml(shortTitle(v, 36))}</th>${universe.map(k =>
+      `<td class="${have.has(k) ? 'on' : ''}" aria-label="${have.has(k) ? 'has' : 'no'} ${escapeHtml(FEATURE_LABEL[k])}">${have.has(k) ? '●' : ''}</td>`).join('')}</tr>`;
+  }).join('');
+  anSetExport('structure-features', 'analytics-capabilities.csv', [['uuid', 'title', ...universe],
+    ...all.map(v => [v.uuid, displayTitle(v), ...universe.map(k => featuresOf(v).includes(k) ? '1' : '0')])]);
+  anSetExport('structure-transfers', 'analytics-sessions-transfers.csv', [['uuid', 'title', 'sessions', 'blind', 'consultative', 'consultation_start'],
+    ...transfers.map(v => {
+      const ev = v.events || [];
+      return [v.uuid, displayTitle(v), (v.sessions || []).length, ev.filter(e => e.type === 'blind-transfer').length,
+              ev.filter(e => e.type === 'consultative-transfer').length, ev.filter(e => e.type === 'consultation-start').length];
+    })]);
+  return `
+    <section class="an-section" aria-labelledby="an-struct-h">
+      <h2 id="an-struct-h">Conversation structure</h2>
+      <p class="section-note">How much of each object type the corpus holds. Tile sizes are proportional to the counts.</p>
+      <div class="an-treemap" role="img" aria-label="Object counts across the corpus: ${parts.map(p => p[0] + ' ' + p[1]).join(', ')}">${tiles}</div>
+      <div class="an-grid" style="margin-top:16px;">
+        ${anCardHtml({id: 'an-ch-bubble', title: 'Conversation complexity', subtitle: 'Each bubble is one vCon. Click it to open the conversation.',
+          definition: 'Metric: parties (x), sessions (y), bubble size = dialogs. Purple = AI participation.', count: inspectable.length, exportKey: 'structure-features'})}
+        ${anCardHtml({id: 'an-ch-parties', title: 'Participant distribution', subtitle: 'Parties recorded per vCon',
+          definition: 'Metric: vCons by number of recorded parties. Click a bar to filter.', count: all.length, exportKey: 'structure-features'})}
+        ${anCardHtml({title: 'Capability matrix', subtitle: 'What each vCon contains. Click a column heading to filter by that capability.',
+          definition: 'Metric: a dot means the record contains that capability. Encrypted records show only what the envelope reveals.',
+          count: all.length, exportKey: 'structure-features', wide: true,
+          body: `<div class="an-scroll"><table class="an-table an-matrix"><thead><tr><th scope="col">vCon</th>${universe.map(k =>
+            `<th scope="col"><button type="button" class="an-th" data-an-dim="feature" data-an-key="${k}">${escapeHtml(FEATURE_LABEL[k])}</button></th>`).join('')}</tr></thead>
+            <tbody>${matrixRows}</tbody></table></div>`})}
+        ${anCardHtml({title: 'Session and transfer relationships', subtitle: 'Counts recorded in each vCon. A flow diagram is planned.',
+          definition: 'Metric: sessions and transfer events per vCon, as recorded.', count: transfers.length,
+          exportKey: 'structure-transfers', wide: true,
+          body: `<div class="an-scroll"><table class="an-table"><thead><tr><th>vCon</th><th>Sessions</th><th>Blind</th><th>Consultative</th><th>Consultation start</th></tr></thead><tbody>${transferRows}</tbody></table></div>`})}
+      </div>
+    </section>`;
+}
+function drawStructureCharts(all) {
+  const inspect = all.filter(v => !v.__encrypted);
+  const ctx = document.getElementById('an-ch-bubble');
+  if (ctx) {
+    const pts = inspect.map(v => ({x: (v.parties || []).length, y: (v.sessions || []).length || 1,
+                                   r: 4 + 2.2 * (v.dialog || []).length, uuid: v.uuid, ai: isAiVcon(v), t: shortTitle(v, 40)}));
+    mkChart(ctx, {
+      type: 'bubble',
+      data: {datasets: [{data: pts, backgroundColor: pts.map(p => p.ai ? 'rgba(124,92,196,.6)' : 'rgba(16,114,186,.5)'),
+                         borderColor: pts.map(p => p.ai ? '#7C5CC4' : '#1072BA')}]},
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => `${c.raw.t}: ${c.raw.x} parties, ${c.raw.y} sessions`}}},
+        scales: {x: {title: {display: true, text: 'parties'}, beginAtZero: true, ticks: {stepSize: 1, color: '#64748B'}},
+                 y: {title: {display: true, text: 'sessions'}, beginAtZero: true, ticks: {stepSize: 1, color: '#64748B'}}},
+        onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+        onClick: (_e, els) => { if (els.length) location.hash = '#/' + pts[els[0].index].uuid; },
+      },
+    });
+  }
+  anBar('an-ch-parties', groupBy(all, partyBucket, k => k), 'parties', () => '#1072BA', i => AN_SEL.parties.has(i.key));
+}
+
+// AI agent section. Experimental draft: the labels say so, and missing values are not shown as zero.
+function anAiHtml(all) {
+  const aiV = all.filter(isAiVcon);
+  const agents = aiV.reduce((n, v) => n + (v.parties || []).filter(p => p.agent_meta).length, 0);
+  const sessions = all.reduce((n, v) => n + (v.sessions || []).filter(s => s.agent_session_id).length, 0);
+  const calls = aiV.reduce((n, v) => n + (v.events || []).filter(e => e.type === 'tool-call').length, 0);
+  const results = aiV.flatMap(v => (v.events || []).filter(e => e.type === 'tool-result'));
+  const failed = results.filter(e => e.is_error).length;
+  const dialogs = aiV.flatMap(v => v.dialog || []);
+  const withTokens = dialogs.filter(d => d.token_usage);
+  const tokens = withTokens.reduce((n, d) => n + (d.token_usage.total ?? ((d.token_usage.input || 0) + (d.token_usage.output || 0))), 0);
+  const noTokens = dialogs.length - withTokens.length;
+  const withCost = withTokens.filter(d => d.token_usage.cost != null);
+  const cost = withCost.reduce((n, d) => n + d.token_usage.cost, 0);
+  const noCost = withTokens.length - withCost.length;
+  const kpis = [
+    ['AI-enabled vCons', aiV.length, 'ai_agent extension present'],
+    ['AI agent participants', agents, 'parties with agent metadata'],
+    ['Agent sessions', sessions, 'sessions with an agent session id'],
+    ['Tool invocations', calls, 'tool-call events'],
+    ['Successful operations', results.length - failed, 'tool results without an error'],
+    ['Failed operations', failed, 'tool results flagged as errors'],
+    ['Recorded tokens', withTokens.length ? tokens.toLocaleString() : 'not recorded',
+      noTokens ? `${noTokens} dialog${noTokens === 1 ? '' : 's'} with no token data` : 'all AI dialogs carry token data'],
+    ['Recorded cost', withCost.length ? cost.toFixed(4) : 'not recorded',
+      (noCost ? `${noCost} dialog${noCost === 1 ? '' : 's'} with no cost. ` : '') + 'Currency not stated in the samples'],
+  ];
+  const kpiHtml = `<div class="kpi-row an-kpis an-ai-kpis">${kpis.map(([l, v, d]) =>
+    `<div class="kpi ai"><div class="label">${l}</div><div class="value">${typeof v === 'number' ? v.toLocaleString() : v}</div><div class="delta">${escapeHtml(d)}</div></div>`).join('')}</div>`;
+  const multi = aiV.filter(v => (v.parties || []).filter(p => p.agent_meta).length >= 2);
+  const graphs = multi.map(v => agentGraphSvg(v)).join('');
+  anSetExport('ai-models', 'analytics-ai-models.csv', anItemsRows(groupBy(aiV, modelsOf, k => k)));
+  anSetExport('ai-participation', 'analytics-ai-participation.csv', anItemsRows(groupBy(aiV, interactionOf, k => k)));
+  anSetExport('ai-cost', 'analytics-ai-recorded-cost.csv', [['uuid', 'title', 'recorded_cost'],
+    ...aiV.filter(v => (v.dialog || []).some(d => d.token_usage && d.token_usage.cost != null))
+          .map(v => [v.uuid, displayTitle(v), (v.dialog || []).reduce((n, d) => n + (d.token_usage && d.token_usage.cost != null ? d.token_usage.cost : 0), 0)])]);
+  const costed = aiV.filter(v => (v.dialog || []).some(d => d.token_usage && d.token_usage.cost != null));
+  return `
+    <section class="an-section ai-section" aria-labelledby="an-ai-h">
+      <h2 id="an-ai-h">AI agent intelligence</h2>
+      <p class="section-note">Based on the experimental AI Agent Extension (draft-birkholz-vcon-ai-agent-extension-00), an Internet-Draft that may change. Missing token or cost values are shown as not recorded, never as zero.</p>
+      ${kpiHtml}
+      <div class="an-grid">
+        ${anCardHtml({id: 'an-ai-part', title: 'AI participation models', subtitle: 'How AI takes part in each AI-enabled conversation',
+          definition: 'Metric: AI-enabled vCons by derived participation model. Click to filter.', count: aiV.length, exportKey: 'ai-participation'})}
+        ${anCardHtml({id: 'an-ai-tokens', title: 'Token consumption by conversation', subtitle: 'Recorded input, output and reasoning tokens',
+          definition: 'Metric: recorded token counts per vCon. A missing value leaves a gap.', count: aiV.length, exportKey: 'ai-models'})}
+        ${anCardHtml({id: 'an-ai-tools', title: 'Tool invocation outcomes', subtitle: 'Completed and failed tool results, by tool',
+          definition: 'Metric: tool results per tool name, matched to their call. Counts are events, not conversations.', count: aiV.length, exportKey: 'ai-models'})}
+        ${anCardHtml({id: 'an-ai-models', title: 'AI model usage', subtitle: 'Model identity, kept separate from agent identity',
+          definition: 'Metric: vCons recording each model id, from dialogs and agent metadata. Click to filter.', count: aiV.length, exportKey: 'ai-models'})}
+        ${anCardHtml({id: 'an-ai-cost', title: 'Recorded execution cost', subtitle: 'Only conversations with a recorded cost are plotted',
+          definition: 'Metric: sum of recorded cost per vCon. Units as recorded; currency not stated.', count: costed.length, exportKey: 'ai-cost'})}
+        ${anCardHtml({id: 'an-ai-format', title: 'Agent session format', subtitle: 'Recorded session formats (secondary detail)',
+          definition: 'Metric: agent sessions by recorded format.', count: aiV.length, exportKey: 'ai-models'})}
+        ${anCardHtml({title: 'Agent collaboration', subtitle: 'Agents that share a session. Each circle is an agent; each line is a shared session.',
+          definition: 'Metric: pairs of agents recorded in the same session.', count: multi.length,
+          exportKey: 'ai-participation', wide: true, body: `<div class="an-graphs">${graphs || '<div class="muted">No multi-agent conversations recorded.</div>'}</div>`})}
+      </div>
+    </section>`;
+}
+function agentGraphSvg(v) {
+  const agents = (v.parties || []).map((p, i) => ({p, i})).filter(x => x.p.agent_meta);
+  if (agents.length < 2) return '';
+  const W = 360, H = 220, cx = W / 2, cy = H / 2, R = 78;
+  const pos = {};
+  agents.forEach((a, k) => {
+    const th = -Math.PI / 2 + 2 * Math.PI * k / agents.length;
+    pos[a.i] = {x: cx + R * Math.cos(th), y: cy + R * Math.sin(th), name: a.p.name || 'agent ' + a.i, model: a.p.agent_meta.model_id || ''};
+  });
+  const lines = [];
+  for (const s of v.sessions || []) {
+    const ps = (s.parties || []).filter(i => pos[i]);
+    for (let x = 0; x < ps.length; x++) for (let y = x + 1; y < ps.length; y++) {
+      const a = pos[ps[x]], b = pos[ps[y]];
+      lines.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="an-edge"><title>${escapeHtml(s.agent_session_id || 'shared session')}</title></line>`);
+    }
+  }
+  const nodes = Object.values(pos).map(n => `<g><circle cx="${n.x}" cy="${n.y}" r="18" class="an-node"/>
+    <text x="${n.x}" y="${n.y + 3}" text-anchor="middle" class="an-node-t">${escapeHtml(n.name.slice(0, 10))}</text>
+    <text x="${n.x}" y="${n.y + 32}" text-anchor="middle" class="an-node-m">${escapeHtml(n.model.slice(0, 18))}</text></g>`).join('');
+  return `<figure class="an-graph"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Agent collaboration in ${escapeHtml(displayTitle(v))}">${lines.join('')}${nodes}</svg>
+    <figcaption>${escapeHtml(displayTitle(v))}</figcaption></figure>`;
+}
+function drawAiCharts(all) {
+  const aiV = all.filter(isAiVcon);
+  anBar('an-ai-part', groupBy(aiV, interactionOf, k => k), 'interaction',
+        i => INTERACTION_COLOR[i.key] || '#1072BA', i => AN_SEL.interaction.has(i.key));
+  drawAiTokensChart('an-ai-tokens', aiV);
+  drawAiToolsChart('an-ai-tools', aiV);
+  anBar('an-ai-models', groupBy(aiV, modelsOf, k => k), 'model', () => '#7C5CC4', i => AN_SEL.model.has(i.key));
+  const costed = aiV
+    .map(v => ({v, c: (v.dialog || []).reduce((n, d) => n + (d.token_usage && d.token_usage.cost != null ? d.token_usage.cost : 0), 0),
+                has: (v.dialog || []).some(d => d.token_usage && d.token_usage.cost != null)}))
+    .filter(x => x.has);
+  hbar('an-ai-cost', costed.map(x => shortTitle(x.v, 30)),
+       [{data: costed.map(x => +x.c.toFixed(4)), backgroundColor: '#7C5CC4', borderRadius: 4}],
+       {onIndex: openVconOnClick(costed.map(x => ({uuids: [x.v.uuid]})))});
+  drawAiFormatChart('an-ai-format', aiV);
+}
+
+//---------------- Analytics: network, trust and cross-conversation --------------
+function anNetworkHtml(all) {
+  const cq = all.map(v => ({v, q: callQualityFor(v)})).filter(x => x.q)
+               .sort((a, b) => (a.v.__file || '').localeCompare(b.v.__file || ''));
+  if (!cq.length) return '';
+  const rows = cq.map(x => ({uuid: x.v.uuid, t: shortTitle(x.v, 30), mos: x.q.mos, r: x.q.r_factor,
+    loss: x.q.avg_loss_pct, jitter: x.q.jitter_ms, latency: x.q.latency_ms_round_trip, burst: x.q.burst_loss_avg_packets,
+    codec: x.q.codec}));
+  anSetExport('net-measures', 'analytics-network-measures.csv', [
+    ['uuid', 'title', 'mos', 'r_factor', 'avg_loss_pct', 'jitter_ms', 'latency_ms_round_trip', 'burst_loss_avg_packets', 'codec'],
+    ...rows.map(r => [r.uuid, r.t, r.mos, r.r, r.loss, r.jitter, r.latency, r.burst, r.codec])]);
+  const small = (id, title, unit) => `<div class="an-small"><div class="an-small-t">${title}</div><div class="an-small-w"><canvas id="${id}"></canvas></div><div class="an-unit">${unit}</div></div>`;
+  return `
+    <section class="an-section" aria-labelledby="an-net-h">
+      <h2 id="an-net-h">Network intelligence</h2>
+      <p class="section-note">Five synthetic calls with measured quality. Each panel has its own scale. These are separate samples, not a time series, so no trend is implied. Click a point or bar to open that call.</p>
+      <div class="an-grid">
+        ${anCardHtml({id: 'an-net-mos', title: 'MOS comparison', subtitle: 'Mean opinion score, 1 (poor) to 5 (excellent)',
+          definition: 'Metric: MOS from the call_quality analysis.', count: rows.length, exportKey: 'net-measures'})}
+        ${anCardHtml({id: 'an-net-r', title: 'R-Factor comparison', subtitle: 'E-model rating, 0 to 100 (higher is better)',
+          definition: 'Metric: R-Factor from the call_quality analysis.', count: rows.length, exportKey: 'net-measures'})}
+        ${anCardHtml({title: 'Impairment comparison', subtitle: 'Small multiples, each on its own scale, in the same call order',
+          definition: 'Metric: average packet loss, jitter, round-trip latency and burst loss, as recorded.', count: rows.length, exportKey: 'net-measures', wide: true,
+          body: `<div class="an-smalls">${small('an-net-loss', 'Packet loss (%)', 'average packet loss, percent')}
+                 ${small('an-net-jitter', 'Jitter (ms)', 'jitter as recorded')}
+                 ${small('an-net-latency', 'Latency (ms)', 'round-trip latency')}
+                 ${small('an-net-burst', 'Burst loss (packets)', 'average burst length')}</div>`})}
+        ${anCardHtml({id: 'an-net-scatter', title: 'Quality relationships', subtitle: 'MOS against average packet loss',
+          definition: 'Metric: each point is one call.', count: rows.length, exportKey: 'net-measures'})}
+        ${anCardHtml({id: 'an-net-codec', title: 'Codec usage', subtitle: 'Codec recorded for each measured call',
+          definition: 'Metric: calls by recorded codec.', count: rows.length, exportKey: 'net-measures'})}
+      </div>
+    </section>`;
+}
+function drawNetworkCharts(all) {
+  const cq = all.map(v => ({v, q: callQualityFor(v)})).filter(x => x.q)
+               .sort((a, b) => (a.v.__file || '').localeCompare(b.v.__file || ''));
+  if (!cq.length) return;
+  const labels = cq.map(x => shortTitle(x.v, 30));
+  const open = openVconOnClick(cq.map(x => ({uuids: [x.v.uuid]})));
+  const ctx1 = document.getElementById('an-net-mos');
+  if (ctx1) mkChart(ctx1, {
+    type: 'scatter',
+    data: {datasets: [{data: cq.map((x, i) => ({x: x.q.mos, y: i})), pointRadius: 7, pointHoverRadius: 9,
+                       backgroundColor: cq.map(x => mosColor(x.q.mos))}]},
+    options: {responsive: true, maintainAspectRatio: false, plugins: {legend: {display: false}},
+      scales: {x: {min: 1, max: 5, title: {display: true, text: 'MOS'}, ticks: {color: '#64748B'}},
+               y: {min: -0.5, max: cq.length - 0.5, ticks: {stepSize: 1, color: '#0E2841', callback: v => labels[v] || ''}}},
+      onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+      onClick: (_e, els) => { if (els.length) open(els[0].index); }},
+  });
+  hbar('an-net-r', labels, [{data: cq.map(x => x.q.r_factor), backgroundColor: '#65A7DB', borderRadius: 4}],
+       {xTitle: 'R-Factor', xMin: 0, xMax: 100, onIndex: open});
+  const multi = [['an-net-loss', 'avg_loss_pct', '#D97706'], ['an-net-jitter', 'jitter_ms', '#1072BA'],
+                 ['an-net-latency', 'latency_ms_round_trip', '#0E2841'], ['an-net-burst', 'burst_loss_avg_packets', '#C74A41']];
+  for (const [id, key, color] of multi) {
+    hbar(id, labels, [{data: cq.map(x => x.q[key] ?? null), backgroundColor: color, borderRadius: 3}], {onIndex: open});
+  }
+  const ctx2 = document.getElementById('an-net-scatter');
+  if (ctx2) mkChart(ctx2, {
+    type: 'scatter',
+    data: {datasets: [{data: cq.map(x => ({x: x.q.avg_loss_pct, y: x.q.mos})), pointRadius: 7,
+                       backgroundColor: cq.map(x => mosColor(x.q.mos))}]},
+    options: {responsive: true, maintainAspectRatio: false,
+      plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => `${labels[c.dataIndex]}: loss ${c.raw.x}%, MOS ${c.raw.y}`}}},
+      scales: {x: {title: {display: true, text: 'average packet loss (%)'}, beginAtZero: true},
+               y: {title: {display: true, text: 'MOS'}, min: 1, max: 5}},
+      onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+      onClick: (_e, els) => { if (els.length) open(els[0].index); }},
+  });
+  const codecs = groupBy(cq.map(x => x.v), v => [callQualityFor(v).codec || 'not recorded'], k => k);
+  anBar('an-net-codec', codecs, null, () => '#1072BA', () => false);
+}
+
+// Trust, privacy and provenance. Presence of a record is not verification, and none of this is a compliance score.
+function anTrustHtml(all) {
+  const inspect = all.filter(v => !v.__encrypted);
+  const lifecycle = all.filter(v => featuresOf(v).includes('lifecycle'));
+  anSetExport('trust-capabilities', 'analytics-trust-capabilities.csv',
+    anItemsRows(groupBy(all, v => featuresOf(v).filter(k => TRUST_FEATURES.includes(k)), k => FEATURE_LABEL[k])));
+  return `
+    <section class="an-section" aria-labelledby="an-trust-h">
+      <h2 id="an-trust-h">Trust, privacy and provenance</h2>
+      <p class="section-note">These charts show what records contain. A reference to a receipt or a consent record is not proof that it was verified, and none of these figures is a compliance score. This viewer does not verify cryptographic evidence.</p>
+      <div class="an-grid">
+        ${anCardHtml({id: 'an-tr-cap', title: 'Privacy and trust capabilities', subtitle: 'Records that carry each capability. Click to filter.',
+          definition: 'Metric: vCons containing each trust-related record.', count: all.length, exportKey: 'trust-capabilities'})}
+        ${anCardHtml({id: 'an-tr-enc', title: 'Encryption coverage', subtitle: 'Encrypted (JWE) records compared with plain records',
+          definition: 'Metric: vCons by encryption. Contents of encrypted records are not inspected.', count: all.length, exportKey: 'trust-capabilities'})}
+        ${anCardHtml({id: 'an-tr-scitt', title: 'SCITT receipt references', subtitle: 'A reference is present. Cryptographic verification is not performed here.',
+          definition: 'Metric: inspectable vCons with a scitt_receipts record.', count: inspect.length, exportKey: 'trust-capabilities'})}
+        ${anCardHtml({id: 'an-tr-redact', title: 'Redaction records', subtitle: 'vCons carrying a redaction log',
+          definition: 'Metric: inspectable vCons with a redaction_log analysis. Redacted categories are not summarised here.', count: inspect.length, exportKey: 'trust-capabilities'})}
+        ${anCardHtml({id: 'an-tr-stir', title: 'STIR/SHAKEN information', subtitle: 'Attestation records present in the sample calls',
+          definition: 'Metric: vCons with each STIR/SHAKEN record type.', count: all.length, exportKey: 'trust-capabilities'})}
+        ${anCardHtml({title: 'Lifecycle records', subtitle: 'vCons that reference lifecycle activity',
+          definition: 'Metric: vCons with the Lifecycle extension. Lifecycle events are recorded on SCITT, not in the vCon.',
+          count: lifecycle.length, exportKey: 'trust-capabilities',
+          body: `<ul class="an-list">${lifecycle.map(v => `<li><a href="#/${escapeHtml(v.uuid)}">${escapeHtml(displayTitle(v))}</a></li>`).join('') || '<li class="muted">None.</li>'}</ul>`})}
+      </div>
+    </section>`;
+}
+function drawTrustCharts(all) {
+  const inspect = all.filter(v => !v.__encrypted);
+  anBar('an-tr-cap', groupBy(all, v => featuresOf(v).filter(k => TRUST_FEATURES.includes(k)), k => FEATURE_LABEL[k]), 'feature',
+        () => '#16836D', i => AN_SEL.feature.has(i.key));
+  const enc = all.filter(v => v.__encrypted).length;
+  donut('an-tr-enc', ['Encrypted (JWE)', 'Plain records'], [enc, all.length - enc], ['#0E2841', '#65A7DB']);
+  const pres = inspect.filter(v => featuresOf(v).includes('scitt')).length;
+  hbar('an-tr-scitt', ['Reference present', 'No reference'],
+       [{data: [pres, inspect.length - pres], backgroundColor: ['#16836D', '#64748B'], borderRadius: 4}], {xTitle: 'vCons'});
+  const red = inspect.filter(v => featuresOf(v).includes('redaction')).length;
+  hbar('an-tr-redact', ['Redaction log present', 'No redaction log'],
+       [{data: [red, inspect.length - red], backgroundColor: ['#16836D', '#64748B'], borderRadius: 4}], {xTitle: 'vCons'});
+  const stirKeys = v => v.__encrypted ? [] : [
+    ...(v.attachments || []).map(a => a.purpose).filter(p => /stir/i.test(p || ''))
+      .map(p => p === 'stir-verification-report' ? 'Verification report' : p === 'stir-certificate' ? 'Certificate' : p),
+    ...((v.parties || []).some(p => p.stir) ? ['Party STIR parameters'] : []),
+  ];
+  const stir = groupBy(all, stirKeys, k => k);
+  hbar('an-tr-stir', stir.map(i => i.label), [{data: stir.map(i => i.count), backgroundColor: '#1072BA', borderRadius: 4}], {xTitle: 'vCons'});
+}
+
+// Cross-conversation: which analysis records appear on which channels. Cells count vCons, not transitions.
+function anCrossHtml(all) {
+  const an = groupBy(all, analysisTypesOf, k => k);
+  const chans = [...new Set(all.flatMap(v => vconChannelKeys(v) || []))].sort((a, b) => chLabel(a).localeCompare(chLabel(b)));
+  const inspect = all.filter(v => !v.__encrypted);
+  const topTypes = an.slice(0, 9).map(i => i.key);
+  const cell = (ch, t) => inspect.filter(v => (vconChannelKeys(v) || []).includes(ch) && analysisTypesOf(v).includes(t)).length;
+  const head = topTypes.map(t => `<th scope="col">${escapeHtml(t)}</th>`).join('');
+  const body = chans.map(ch => `<tr><th scope="row">${escapeHtml(chLabel(ch))}</th>${topTypes.map(t => {
+    const n = cell(ch, t);
+    return n ? `<td><button type="button" class="an-heat" data-an-pair="${escapeHtml(ch)}||${escapeHtml(t)}" style="--a:${Math.min(1, 0.25 + n / 6)}" aria-label="${n} vCons: ${escapeHtml(chLabel(ch))} with ${escapeHtml(t)}">${n}</button></td>`
+             : '<td class="an-heat-empty">0</td>';
+  }).join('')}</tr>`).join('');
+  anSetExport('cross-analysis', 'analytics-analysis-types.csv', anItemsRows(an));
+  return `
+    <section class="an-section" aria-labelledby="an-cross-h">
+      <h2 id="an-cross-h">Cross-conversation intelligence</h2>
+      <p class="section-note">Which analysis records appear on which channels. Each cell counts vCons that have both, not transitions between them. The enrichment flow diagram is planned.</p>
+      <div class="an-grid">
+        ${anCardHtml({id: 'an-x-analysis', title: 'Analysis types', subtitle: 'vCons carrying each analysis record type. Click to filter.',
+          definition: 'Metric: vCons with at least one analysis record of each type.', count: all.length, exportKey: 'cross-analysis'})}
+        ${anCardHtml({title: 'Channel by analysis type', subtitle: 'Click a cell to filter to that channel and analysis type',
+          definition: 'Metric: inspectable vCons with both the channel and the analysis type. Top nine analysis types shown.',
+          count: inspect.length, exportKey: 'cross-analysis', wide: true,
+          body: `<div class="an-scroll"><table class="an-table an-heatmap"><thead><tr><th scope="col">Channel</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`})}
+      </div>
+    </section>`;
+}
+function drawCrossCharts(all) {
+  anBar('an-x-analysis', groupBy(all, analysisTypesOf, k => k), 'analysis', () => '#1072BA', i => AN_SEL.analysis.has(i.key));
+}
+
+// Everything below the communications block, in the order the spec gives.
+function anSectionsHtml(all) {
+  const ext = `
+    <section class="an-section">
+      <h2>Extension coverage</h2>
+      <p class="section-note">Which extensions the samples use. A vCon can use several.</p>
+      <div class="chart-row">
+        <div class="chart-card"><div class="chart-title">Extension usage <span class="hint">click to filter</span></div>
+          <div class="chart-wrap"><canvas id="c-ext"></canvas></div></div>
+      </div>
+    </section>`;
+  return ext + anStructureHtml(all) + anAiHtml(all) + anNetworkHtml(all) + anTrustHtml(all) + anCrossHtml(all);
+}
+function drawAnalyticsSections(all) {
+  drawExtensionChart('c-ext', all);
+  drawStructureCharts(all);
+  drawAiCharts(all);
+  drawNetworkCharts(all);
+  drawTrustCharts(all);
+  drawCrossCharts(all);
+}
+
 
 function renderCard(v) {
   // Encrypted vCons get a distinct card with no content preview
@@ -1737,7 +2659,10 @@ const EXT_LIST_FOR_FILTER = ['CC','WTF','Consent','SIP','Lifecycle','ai_agent'];
 // ---- click-to-filter helpers (driven by chart clicks) ----
 function reflectFilterChanges() {
   // Filters only apply on the library page. From Corpus Analytics, go there with the new filter.
-  if (!document.getElementById('card-grid')) { location.hash = '#/library'; return; }
+  if (!document.getElementById('card-grid')) {
+    if (document.getElementById('an-root')) { anCommit(); return; }
+    location.hash = '#/library'; return;
+  }
   // Re-paint pills + cards. Don't redraw charts (they show the full corpus).
   document.querySelectorAll('.pill').forEach(el => {
     const set = STATE.filters[el.dataset.group];
