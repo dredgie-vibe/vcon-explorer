@@ -741,6 +741,701 @@
     .chart-overlay-close:hover { background: var(--blue-pale); }
     .chart-overlay-body { position: relative; flex: 1; min-height: 0; }
 
+    /* ---- Learn (Phase 3) ---- */
+    .learn-tabs { flex-wrap: wrap; }
+    .learn-grid { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 1.6fr); gap: 14px; align-items: start; }
+    .learn-grid.two { grid-template-columns: 1fr 1fr; margin-bottom: 14px; }
+    .learn-keys { display: flex; flex-direction: column; gap: 6px; }
+    .learn-key { display: flex; justify-content: space-between; gap: 8px; text-align: left; padding: 9px 12px; border: 1px solid var(--blue-pale); background: #fff; border-radius: 8px; cursor: pointer; font: inherit; color: var(--navy); }
+    .learn-key code { font-family: 'Roboto Mono', monospace; font-size: .85rem; }
+    .learn-key.on { border-color: var(--blue); box-shadow: inset 3px 0 0 var(--gold); background: #f5f9fc; }
+    .learn-key:focus-visible, .learn-toggle:focus-visible, .learn-search input:focus-visible, .sound-controls input:focus-visible, .sound-controls select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .learn-n { font-size: .75rem; color: var(--gray); white-space: nowrap; }
+    .learn-detail h2, .lcard h2 { font-size: 1.05rem; color: var(--navy); margin: 0 0 8px; }
+    .lcard { background: #fff; border: 1px solid var(--blue-pale); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; min-width: 0; }
+    .learn-search { display: flex; flex-direction: column; gap: 4px; max-width: 360px; margin-bottom: 14px; font-size: .85rem; color: var(--gray); }
+    .learn-search input { font: inherit; padding: 8px 10px; border: 1px solid var(--blue-pale); border-radius: 8px; }
+    .gloss { margin: 0; display: grid; gap: 8px; }
+    .gloss-item { background: #fff; border: 1px solid var(--blue-pale); border-radius: 8px; padding: 10px 12px; }
+    .gloss-item dt { font-weight: 500; color: var(--navy); }
+    .gloss-item dd { margin: 4px 0 0; font-size: .9rem; line-height: 1.5; color: #1f2933; }
+    .learn-toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .learn-toggle { border: 1px solid var(--blue); background: #fff; color: var(--navy); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .85rem; cursor: pointer; }
+    .learn-toggle[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .red-doc { font-size: .95rem; line-height: 1.7; background: #f5f9fc; border: 1px solid var(--blue-pale); border-radius: 8px; padding: 12px 14px; }
+    .red-line { margin: 0 0 6px; }
+    .red-mask { background: #0E2841; color: #fff; border-radius: 4px; padding: 1px 6px; font-family: 'Roboto Mono', monospace; font-size: .8rem; }
+    .red-show { background: #FDB73E55; color: inherit; border-radius: 4px; padding: 1px 3px; }
+    .learn-table th, .learn-table td { vertical-align: middle; }
+    .learn-outcome { margin: 12px 0 6px; font-size: .95rem; line-height: 1.5; }
+    .enc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .enc-col h2 { font-size: .95rem; }
+    .enc-col pre { white-space: pre-wrap; word-break: break-word; }
+    .sim-note { font-size: .8rem; color: var(--gray); margin: 10px 0 0; line-height: 1.5; }
+    .sip-wrap { overflow-x: auto; }
+    .sip-table-wrap { overflow-x: auto; margin-top: 12px; }
+    .sip-time { font-size: 10px; fill: #5a646a; font-family: 'Roboto Mono', monospace; }
+    .sip { width: 100%; min-width: 460px; height: auto; display: block; }
+    .sip-life { stroke: #c9d6e2; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .sip-box { fill: #eaf4fb; stroke: #65A7DB; }
+    .sip-name { font-size: 12px; fill: #0E2841; font-weight: 500; font-family: Roboto, sans-serif; }
+    .sip-msg { stroke: #1072BA; stroke-width: 2; }
+    .sip-msg.dash { stroke-dasharray: 6 4; stroke: #64748B; }
+    .sip-lab { font-size: 11px; fill: #0E2841; font-family: Roboto, sans-serif; }
+    .sip-media { stroke: #16836D; stroke-width: 3; stroke-dasharray: 2 5; stroke-linecap: round; }
+    .sound-controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-bottom: 12px; font-size: .9rem; color: var(--navy); }
+    .sound-controls select, .sound-controls input[type=range] { font: inherit; }
+    .sound-out { font-size: .95rem; line-height: 1.6; margin-bottom: 4px; }
+    @media (max-width: 760px) {
+      .learn-grid, .learn-grid.two, .enc-grid { grid-template-columns: 1fr; }
+    }
+    /* ---- Phase 4: accessibility, import, theme controls ---- */
+    .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: #fff; color: var(--navy); padding: 8px 12px; border-radius: 6px; border: 2px solid var(--blue); }
+    .skip-link:focus { left: 16px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+    .dropzone { border: 2px dashed var(--blue-light); border-radius: 12px; padding: 28px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .dropzone.over { border-color: var(--gold); background: #fffaf0; }
+    .import-privacy { font-size: .9rem; line-height: 1.55; margin-bottom: 14px; }
+    .import-result { margin-top: 16px; }
+    .import-report h3 { font-size: .95rem; color: var(--navy); margin: 14px 0 4px; }
+    .check-list { list-style: none; padding: 0; margin: 4px 0 8px; }
+    .check-list li { font-size: .9rem; line-height: 1.5; padding: 5px 0; border-bottom: 1px solid #eef3f7; }
+    .check-mark { display: inline-block; min-width: 110px; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 500; }
+    .check-list .pass .check-mark { color: #16836D; }
+    .check-list .attn .check-mark { color: #8a5a06; }
+    .import-note { background: #fff6e6; border: 1px solid #f5d9a6; border-radius: 8px; padding: 8px 10px; font-size: .9rem; margin-bottom: 10px; }
+    .import-banner { background: #fff6e6; border: 1px solid #f5d9a6; color: #5a3b05; border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-size: .9rem; line-height: 1.5; }
+    .import-banner a { color: #5a3b05; text-decoration: underline; }
+    button#theme-btn { white-space: nowrap; }
+    .error { color: #C74A41; padding: 16px 0; }
+
+    /* ---- Dark theme: generated from the light rules above ---- */
+    html[data-theme="dark"] { color-scheme: dark; --gray: #b9c6d3; --blue-pale: #2c4a68; --bg-soft: #1b2a3a; }
+    html[data-theme="dark"] body { background: #0f1722; color: #c9d6e3; }
+    html[data-theme="dark"] a { color: #7cc0f0; }
+    html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3, html[data-theme="dark"] h4 { color: #e6eef7; }
+    html[data-theme="dark"] button:hover, html[data-theme="dark"] .btn.ghost:hover { color: #e6eef7; }
+    html[data-theme="dark"] .btn.primary { color: #fff; }
+html[data-theme="dark"] body { background-color: #0f1722; color: #d6e2ee; }
+html[data-theme="dark"] a { color: #7cc0f0; }
+html[data-theme="dark"] header.app-header { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] header.app-header .title-block h1 { color: #dbe6f0; }
+html[data-theme="dark"] header.app-header .title-block span.sub { color: #dbe6f0; }
+html[data-theme="dark"] h2 { color: #7cc0f0; }
+html[data-theme="dark"] h3 { color: #dbe6f0; }
+html[data-theme="dark"] .muted { color: #dbe6f0; }
+html[data-theme="dark"] .navy { color: #dbe6f0; }
+html[data-theme="dark"] .kpi { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .kpi .label { color: #dbe6f0; }
+html[data-theme="dark"] .kpi .value { color: #dbe6f0; }
+html[data-theme="dark"] .kpi .delta { color: #7cc0f0; }
+html[data-theme="dark"] .chart-card { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .chart-card .chart-title { color: #dbe6f0; }
+html[data-theme="dark"] .chart-card .chart-title .hint { color: #7cc0f0; }
+html[data-theme="dark"] .filter-bar label { color: #dbe6f0; }
+html[data-theme="dark"] .filter-bar input, html[data-theme="dark"] .filter-bar select { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .pill { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .result-line { color: #dbe6f0; }
+html[data-theme="dark"] .vcon-card { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .vcon-card .subject { color: #dbe6f0; }
+html[data-theme="dark"] .vcon-card .meta { color: #dbe6f0; }
+html[data-theme="dark"] .badge.wtf { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .badge.cons { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .badge.sip { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .badge.life { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .badge.ai { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .sip-row .key { color: #dbe6f0; }
+html[data-theme="dark"] .ai-ok { color: #dbe6f0; }
+html[data-theme="dark"] .ai-err { color: #dbe6f0; }
+html[data-theme="dark"] .ev-type { color: #dbe6f0; }
+html[data-theme="dark"] .ev-time { color: #dbe6f0; }
+html[data-theme="dark"] .badge.channel { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .vcon-card.encrypted { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .back-link { color: #7cc0f0; }
+html[data-theme="dark"] .detail-header h1 { color: #dbe6f0; }
+html[data-theme="dark"] .detail-header .meta-grid .key { color: #dbe6f0; }
+html[data-theme="dark"] .detail-header .meta-grid .val { color: #dbe6f0; }
+html[data-theme="dark"] .section { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .party-card .pname { color: #dbe6f0; }
+html[data-theme="dark"] .dialog-head .channel-icon { color: #7cc0f0; }
+html[data-theme="dark"] .dialog-body .url-line { color: #dbe6f0; }
+html[data-theme="dark"] .media-unavailable { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .analysis-card .ahead .atype { color: #dbe6f0; }
+html[data-theme="dark"] .analysis-card .ahead .vendor { color: #dbe6f0; }
+html[data-theme="dark"] .wtf-seg { color: #dbe6f0; }
+html[data-theme="dark"] .wtf-seg .ts { color: #dbe6f0; }
+html[data-theme="dark"] .wtf-seg .speaker { color: #7cc0f0; }
+html[data-theme="dark"] .wtf-seg .speaker .role { color: #dbe6f0; }
+html[data-theme="dark"] .wtf-seg.redacted { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .wtf-seg.redacted .text { color: #dbe6f0; }
+html[data-theme="dark"] .kv .k { color: #dbe6f0; }
+html[data-theme="dark"] .kv .v { color: #dbe6f0; }
+html[data-theme="dark"] .cq-mos-lbl { color: #dbe6f0; }
+html[data-theme="dark"] .cq-rf-head { color: #dbe6f0; }
+html[data-theme="dark"] .cq-rf-bar { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .cq-rf-scale { color: #dbe6f0; }
+html[data-theme="dark"] .cdr-route .leg { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .cdr-route .leg .leg-label { color: #dbe6f0; }
+html[data-theme="dark"] .cdr-route .leg .leg-num { color: #dbe6f0; }
+html[data-theme="dark"] .cdr-route .leg .leg-meta { color: #dbe6f0; }
+html[data-theme="dark"] .cdr-route .arrow { color: #7cc0f0; }
+html[data-theme="dark"] .cdr-stat { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .cdr-stat .lbl { color: #dbe6f0; }
+html[data-theme="dark"] .cdr-stat .val { color: #dbe6f0; }
+html[data-theme="dark"] .cdr-stat.charge .val { color: #dbe6f0; }
+html[data-theme="dark"] .cdr-section-title { color: #dbe6f0; }
+html[data-theme="dark"] .sip-panel .sip-header { color: #dbe6f0; }
+html[data-theme="dark"] .sip-panel .sip-header strong { color: #dbe6f0; }
+html[data-theme="dark"] .sip-ladder .lh { color: #dbe6f0; }
+html[data-theme="dark"] .sip-ladder .row-ts { color: #dbe6f0; }
+html[data-theme="dark"] .sip-ladder .row-a, html[data-theme="dark"] .sip-ladder .row-b { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .sip-ladder .row-a .label, html[data-theme="dark"] .sip-ladder .row-b .label { color: #7cc0f0; }
+html[data-theme="dark"] .sip-ladder .row-a .label.req, html[data-theme="dark"] .sip-ladder .row-b .label.req { color: #dbe6f0; }
+html[data-theme="dark"] .sip-ladder .row-a .label.prov, html[data-theme="dark"] .sip-ladder .row-b .label.prov { color: #dbe6f0; }
+html[data-theme="dark"] .sip-ladder .row-a .label.ok, html[data-theme="dark"] .sip-ladder .row-b .label.ok { color: #dbe6f0; }
+html[data-theme="dark"] .sip-ladder .row-a .label.err, html[data-theme="dark"] .sip-ladder .row-b .label.err { color: #dbe6f0; }
+html[data-theme="dark"] .sip-ladder .row-a .ident, html[data-theme="dark"] .sip-ladder .row-b .ident { color: #dbe6f0; }
+html[data-theme="dark"] .sip-arrow { color: #dbe6f0; }
+html[data-theme="dark"] .stir-badge { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .stir-badge .b-lbl { color: #dbe6f0; }
+html[data-theme="dark"] .stir-badge.verified { color: #dbe6f0; }
+html[data-theme="dark"] .stir-badge.partial { color: #dbe6f0; }
+html[data-theme="dark"] .stir-badge.gateway { color: #dbe6f0; }
+html[data-theme="dark"] .stir-badge.failed { color: #dbe6f0; }
+html[data-theme="dark"] .stir-badge.nosig { color: #dbe6f0; }
+html[data-theme="dark"] .stir-result-block .stir-result { color: #dbe6f0; }
+html[data-theme="dark"] .stir-result-block .stir-friendly { color: #dbe6f0; }
+html[data-theme="dark"] .stir-result-block .stir-reason { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .stir-result-block .stir-tns { color: #dbe6f0; }
+html[data-theme="dark"] .stir-result-block .stir-tns .tn-label { color: #dbe6f0; }
+html[data-theme="dark"] details.collapsible summary { color: #dbe6f0; }
+html[data-theme="dark"] .modal { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .loading { color: #dbe6f0; }
+html[data-theme="dark"] .error-card { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .confidential { color: #dbe6f0; }
+html[data-theme="dark"] .confidential a { color: #dbe6f0; }
+html[data-theme="dark"] .consent-meta { color: #dbe6f0; }
+html[data-theme="dark"] .consent-meta strong { color: #dbe6f0; }
+html[data-theme="dark"] .consent-item { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .consent-purpose { color: #dbe6f0; }
+html[data-theme="dark"] .consent-when { color: #dbe6f0; }
+html[data-theme="dark"] .consent-extras { color: #dbe6f0; }
+html[data-theme="dark"] .consent-extras code { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] details.raw-json > summary { color: #dbe6f0; }
+html[data-theme="dark"] details.raw-json > summary:hover { color: #7cc0f0; }
+html[data-theme="dark"] .lc-meta { color: #dbe6f0; }
+html[data-theme="dark"] .lc-meta strong { color: #dbe6f0; }
+html[data-theme="dark"] .lc-event-name { color: #dbe6f0; }
+html[data-theme="dark"] .lc-event-time { color: #dbe6f0; }
+html[data-theme="dark"] .lc-event-actor { color: #dbe6f0; }
+html[data-theme="dark"] .lc-event-actor code { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .lc-event-details { color: #dbe6f0; }
+html[data-theme="dark"] .lc-event-details strong { color: #dbe6f0; }
+html[data-theme="dark"] .lc-event-receipt { color: #dbe6f0; }
+html[data-theme="dark"] .lc-event-receipt code { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .lc-event-receipt a code { color: #7cc0f0; }
+html[data-theme="dark"] .lc-scitt { color: #dbe6f0; }
+html[data-theme="dark"] .lc-scitt-title { color: #dbe6f0; }
+html[data-theme="dark"] .lc-scitt-title strong { color: #dbe6f0; }
+html[data-theme="dark"] .lc-scitt-title .draft { color: #dbe6f0; }
+html[data-theme="dark"] .lc-scitt-label { color: #dbe6f0; }
+html[data-theme="dark"] .lc-scitt code { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .lc-scitt a code { color: #7cc0f0; }
+html[data-theme="dark"] .chart-title { color: #dbe6f0; }
+html[data-theme="dark"] .ai-panel-title { color: #dbe6f0; }
+html[data-theme="dark"] .ai-panel-sub { color: #dbe6f0; }
+html[data-theme="dark"] .ai-panel .chart-card { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .expand-btn { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .chart-overlay-box { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .chart-overlay-title { color: #dbe6f0; }
+html[data-theme="dark"] .chart-overlay-close { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .learn-key { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .learn-key.on { background-color: #2a3d55; color: #d6e2ee; }
+html[data-theme="dark"] .learn-n { color: #dbe6f0; }
+html[data-theme="dark"] .learn-detail h2, html[data-theme="dark"] .lcard h2 { color: #dbe6f0; }
+html[data-theme="dark"] .lcard { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .learn-search { color: #dbe6f0; }
+html[data-theme="dark"] .gloss-item { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .gloss-item dt { color: #dbe6f0; }
+html[data-theme="dark"] .gloss-item dd { color: #dbe6f0; }
+html[data-theme="dark"] .learn-toggle { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .red-doc { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .sim-note { color: #dbe6f0; }
+html[data-theme="dark"] .sip-time { fill: #dbe6f0; }
+html[data-theme="dark"] .sip-box { fill: #1a2a3c; }
+html[data-theme="dark"] .sip-name { fill: #dbe6f0; }
+html[data-theme="dark"] .sip-lab { fill: #dbe6f0; }
+html[data-theme="dark"] .sound-controls { color: #dbe6f0; }
+html[data-theme="dark"] .detail-sum { color: #dbe6f0; }
+html[data-theme="dark"] .dv-tabs a { color: #dbe6f0; }
+html[data-theme="dark"] .dv-tabs a.on { color: #dbe6f0; }
+html[data-theme="dark"] .tl-legend { color: #dbe6f0; }
+html[data-theme="dark"] .tl-human-sw { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .tl-ai-sw { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .tl-controls { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .tl-controls button[data-tl="restart"] { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .tl-now { color: #dbe6f0; }
+html[data-theme="dark"] .tl-time { color: #dbe6f0; }
+html[data-theme="dark"] .tl-body { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .tl-item.tl-ai .tl-body { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .tl-title { color: #dbe6f0; }
+html[data-theme="dark"] .tl-sub { color: #dbe6f0; }
+html[data-theme="dark"] .tl-msg { color: #dbe6f0; }
+html[data-theme="dark"] .tl-tag-tr { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .tl-tag-an { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .tl-ok { color: #dbe6f0; }
+html[data-theme="dark"] .tl-err { color: #dbe6f0; }
+html[data-theme="dark"] .tl-warn { color: #dbe6f0; }
+html[data-theme="dark"] .tl-tool summary::before { color: #7cc0f0; }
+html[data-theme="dark"] .tl-label { color: #dbe6f0; }
+html[data-theme="dark"] .tl-pre { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .tl-more summary { color: #dbe6f0; }
+html[data-theme="dark"] .tl-divider { color: #dbe6f0; }
+html[data-theme="dark"] .tp-wrap { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .tp rect { fill: #1a2a3c; }
+html[data-theme="dark"] .tp-node:hover rect, html[data-theme="dark"] .tp-node:focus rect { fill: #1a2a3c; }
+html[data-theme="dark"] .tp-h { fill: #dbe6f0; }
+html[data-theme="dark"] .tp-t { fill: #dbe6f0; }
+html[data-theme="dark"] .ji-search { color: #dbe6f0; }
+html[data-theme="dark"] .ji-btn { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .ji-tree { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .ji-pane { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .ji-path code { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .ji-note { color: #dbe6f0; }
+html[data-theme="dark"] .ji-actions button { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .ji-code { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .jk { color: #dbe6f0; }
+html[data-theme="dark"] .js { color: #dbe6f0; }
+html[data-theme="dark"] .jn { color: #dbe6f0; }
+html[data-theme="dark"] .jb { color: #dbe6f0; }
+html[data-theme="dark"] .jt-pick:hover, html[data-theme="dark"] .jt-pick:focus-visible { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .jt-val { color: #dbe6f0; }
+html[data-theme="dark"] .ji-hits-head { color: #dbe6f0; }
+html[data-theme="dark"] .an-table th, html[data-theme="dark"] .an-table td { color: #dbe6f0; }
+html[data-theme="dark"] .an-table thead th { color: #dbe6f0; }
+html[data-theme="dark"] .an-table tbody th { color: #dbe6f0; }
+html[data-theme="dark"] .an-table a { color: #7cc0f0; }
+html[data-theme="dark"] .an-matrix td { color: #dbe6f0; }
+html[data-theme="dark"] .an-matrix td.on { background-color: #2a3d55; color: #d6e2ee; }
+html[data-theme="dark"] .an-th:hover { color: #7cc0f0; }
+html[data-theme="dark"] .an-graph figcaption { color: #dbe6f0; }
+html[data-theme="dark"] .an-small-t { color: #dbe6f0; }
+html[data-theme="dark"] .an-unit { color: #dbe6f0; }
+html[data-theme="dark"] .an-mode-label { color: #dbe6f0; }
+html[data-theme="dark"] .an-seg { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .an-chip-ex { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .an-sub { color: #dbe6f0; }
+html[data-theme="dark"] .an-def { color: #dbe6f0; }
+html[data-theme="dark"] .an-def strong { color: #dbe6f0; }
+html[data-theme="dark"] .an-csv { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .an-filterbar { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .an-count { color: #dbe6f0; }
+html[data-theme="dark"] .an-count strong { color: #dbe6f0; }
+html[data-theme="dark"] .an-none { color: #dbe6f0; }
+html[data-theme="dark"] .an-chip { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .an-clear { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .an-combo-row:hover { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .an-combo-row.on { background-color: #2a3d55; color: #d6e2ee; }
+html[data-theme="dark"] .an-combo-count { color: #dbe6f0; }
+html[data-theme="dark"] .an-dot { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .an-combo-bar { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .an-match { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .an-match summary { color: #dbe6f0; }
+html[data-theme="dark"] .an-match-item { color: #dbe6f0; }
+html[data-theme="dark"] .an-match-item:hover { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .an-match-item .an-title { color: #dbe6f0; }
+html[data-theme="dark"] .an-match-item .an-why { color: #7cc0f0; }
+html[data-theme="dark"] .app-nav a { color: #dbe6f0; }
+html[data-theme="dark"] .hero .eyebrow { color: #7cc0f0; }
+html[data-theme="dark"] .hero h1 { color: #dbe6f0; }
+html[data-theme="dark"] .hero .lede { color: #dbe6f0; }
+html[data-theme="dark"] .btn.ghost { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .summary-strip { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .summary-strip strong { color: #dbe6f0; }
+html[data-theme="dark"] .cat-card { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .cat-ai .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .cat-contact .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .cat-network .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .cat-trust .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .cat-provenance .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .cat-title { color: #dbe6f0; }
+html[data-theme="dark"] .cat-count { color: #7cc0f0; }
+html[data-theme="dark"] .feature-card { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .feature-num { color: #7cc0f0; }
+html[data-theme="dark"] .feature-card h3 { color: #dbe6f0; }
+html[data-theme="dark"] .section-note { color: #dbe6f0; }
+html[data-theme="dark"] .fine-print { color: #dbe6f0; }
+html[data-theme="dark"] .page-head .crumbs { color: #dbe6f0; }
+html[data-theme="dark"] .page-head .crumbs a { color: #7cc0f0; }
+html[data-theme="dark"] .page-head h1 { color: #dbe6f0; }
+html[data-theme="dark"] .page-head p { color: #dbe6f0; }
+html[data-theme="dark"] .cat-active { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] .card-summary { color: #dbe6f0; }
+html[data-theme="dark"] .advanced summary { color: #7cc0f0; }
+    @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) { color-scheme: dark; --gray: #b9c6d3; --blue-pale: #2c4a68; --bg-soft: #1b2a3a; }
+    html:not([data-theme="light"]) body { background: #0f1722; color: #c9d6e3; }
+    html:not([data-theme="light"]) a { color: #7cc0f0; }
+    html:not([data-theme="light"]) h1, html:not([data-theme="light"]) h2, html:not([data-theme="light"]) h3, html:not([data-theme="light"]) h4 { color: #e6eef7; }
+    html:not([data-theme="light"]) button:hover, html:not([data-theme="light"]) .btn.ghost:hover { color: #e6eef7; }
+    html:not([data-theme="light"]) .btn.primary { color: #fff; }
+html:not([data-theme="light"]) body { background-color: #0f1722; color: #d6e2ee; }
+html:not([data-theme="light"]) a { color: #7cc0f0; }
+html:not([data-theme="light"]) header.app-header { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) header.app-header .title-block h1 { color: #dbe6f0; }
+html:not([data-theme="light"]) header.app-header .title-block span.sub { color: #dbe6f0; }
+html:not([data-theme="light"]) h2 { color: #7cc0f0; }
+html:not([data-theme="light"]) h3 { color: #dbe6f0; }
+html:not([data-theme="light"]) .muted { color: #dbe6f0; }
+html:not([data-theme="light"]) .navy { color: #dbe6f0; }
+html:not([data-theme="light"]) .kpi { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .kpi .label { color: #dbe6f0; }
+html:not([data-theme="light"]) .kpi .value { color: #dbe6f0; }
+html:not([data-theme="light"]) .kpi .delta { color: #7cc0f0; }
+html:not([data-theme="light"]) .chart-card { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .chart-card .chart-title { color: #dbe6f0; }
+html:not([data-theme="light"]) .chart-card .chart-title .hint { color: #7cc0f0; }
+html:not([data-theme="light"]) .filter-bar label { color: #dbe6f0; }
+html:not([data-theme="light"]) .filter-bar input, html:not([data-theme="light"]) .filter-bar select { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .pill { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .result-line { color: #dbe6f0; }
+html:not([data-theme="light"]) .vcon-card { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .vcon-card .subject { color: #dbe6f0; }
+html:not([data-theme="light"]) .vcon-card .meta { color: #dbe6f0; }
+html:not([data-theme="light"]) .badge.wtf { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .badge.cons { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .badge.sip { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .badge.life { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .badge.ai { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .sip-row .key { color: #dbe6f0; }
+html:not([data-theme="light"]) .ai-ok { color: #dbe6f0; }
+html:not([data-theme="light"]) .ai-err { color: #dbe6f0; }
+html:not([data-theme="light"]) .ev-type { color: #dbe6f0; }
+html:not([data-theme="light"]) .ev-time { color: #dbe6f0; }
+html:not([data-theme="light"]) .badge.channel { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .vcon-card.encrypted { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .back-link { color: #7cc0f0; }
+html:not([data-theme="light"]) .detail-header h1 { color: #dbe6f0; }
+html:not([data-theme="light"]) .detail-header .meta-grid .key { color: #dbe6f0; }
+html:not([data-theme="light"]) .detail-header .meta-grid .val { color: #dbe6f0; }
+html:not([data-theme="light"]) .section { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .party-card .pname { color: #dbe6f0; }
+html:not([data-theme="light"]) .dialog-head .channel-icon { color: #7cc0f0; }
+html:not([data-theme="light"]) .dialog-body .url-line { color: #dbe6f0; }
+html:not([data-theme="light"]) .media-unavailable { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .analysis-card .ahead .atype { color: #dbe6f0; }
+html:not([data-theme="light"]) .analysis-card .ahead .vendor { color: #dbe6f0; }
+html:not([data-theme="light"]) .wtf-seg { color: #dbe6f0; }
+html:not([data-theme="light"]) .wtf-seg .ts { color: #dbe6f0; }
+html:not([data-theme="light"]) .wtf-seg .speaker { color: #7cc0f0; }
+html:not([data-theme="light"]) .wtf-seg .speaker .role { color: #dbe6f0; }
+html:not([data-theme="light"]) .wtf-seg.redacted { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .wtf-seg.redacted .text { color: #dbe6f0; }
+html:not([data-theme="light"]) .kv .k { color: #dbe6f0; }
+html:not([data-theme="light"]) .kv .v { color: #dbe6f0; }
+html:not([data-theme="light"]) .cq-mos-lbl { color: #dbe6f0; }
+html:not([data-theme="light"]) .cq-rf-head { color: #dbe6f0; }
+html:not([data-theme="light"]) .cq-rf-bar { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .cq-rf-scale { color: #dbe6f0; }
+html:not([data-theme="light"]) .cdr-route .leg { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .cdr-route .leg .leg-label { color: #dbe6f0; }
+html:not([data-theme="light"]) .cdr-route .leg .leg-num { color: #dbe6f0; }
+html:not([data-theme="light"]) .cdr-route .leg .leg-meta { color: #dbe6f0; }
+html:not([data-theme="light"]) .cdr-route .arrow { color: #7cc0f0; }
+html:not([data-theme="light"]) .cdr-stat { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .cdr-stat .lbl { color: #dbe6f0; }
+html:not([data-theme="light"]) .cdr-stat .val { color: #dbe6f0; }
+html:not([data-theme="light"]) .cdr-stat.charge .val { color: #dbe6f0; }
+html:not([data-theme="light"]) .cdr-section-title { color: #dbe6f0; }
+html:not([data-theme="light"]) .sip-panel .sip-header { color: #dbe6f0; }
+html:not([data-theme="light"]) .sip-panel .sip-header strong { color: #dbe6f0; }
+html:not([data-theme="light"]) .sip-ladder .lh { color: #dbe6f0; }
+html:not([data-theme="light"]) .sip-ladder .row-ts { color: #dbe6f0; }
+html:not([data-theme="light"]) .sip-ladder .row-a, html:not([data-theme="light"]) .sip-ladder .row-b { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .sip-ladder .row-a .label, html:not([data-theme="light"]) .sip-ladder .row-b .label { color: #7cc0f0; }
+html:not([data-theme="light"]) .sip-ladder .row-a .label.req, html:not([data-theme="light"]) .sip-ladder .row-b .label.req { color: #dbe6f0; }
+html:not([data-theme="light"]) .sip-ladder .row-a .label.prov, html:not([data-theme="light"]) .sip-ladder .row-b .label.prov { color: #dbe6f0; }
+html:not([data-theme="light"]) .sip-ladder .row-a .label.ok, html:not([data-theme="light"]) .sip-ladder .row-b .label.ok { color: #dbe6f0; }
+html:not([data-theme="light"]) .sip-ladder .row-a .label.err, html:not([data-theme="light"]) .sip-ladder .row-b .label.err { color: #dbe6f0; }
+html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="light"]) .sip-ladder .row-b .ident { color: #dbe6f0; }
+html:not([data-theme="light"]) .sip-arrow { color: #dbe6f0; }
+html:not([data-theme="light"]) .stir-badge { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .stir-badge .b-lbl { color: #dbe6f0; }
+html:not([data-theme="light"]) .stir-badge.verified { color: #dbe6f0; }
+html:not([data-theme="light"]) .stir-badge.partial { color: #dbe6f0; }
+html:not([data-theme="light"]) .stir-badge.gateway { color: #dbe6f0; }
+html:not([data-theme="light"]) .stir-badge.failed { color: #dbe6f0; }
+html:not([data-theme="light"]) .stir-badge.nosig { color: #dbe6f0; }
+html:not([data-theme="light"]) .stir-result-block .stir-result { color: #dbe6f0; }
+html:not([data-theme="light"]) .stir-result-block .stir-friendly { color: #dbe6f0; }
+html:not([data-theme="light"]) .stir-result-block .stir-reason { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .stir-result-block .stir-tns { color: #dbe6f0; }
+html:not([data-theme="light"]) .stir-result-block .stir-tns .tn-label { color: #dbe6f0; }
+html:not([data-theme="light"]) details.collapsible summary { color: #dbe6f0; }
+html:not([data-theme="light"]) .modal { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .loading { color: #dbe6f0; }
+html:not([data-theme="light"]) .error-card { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .confidential { color: #dbe6f0; }
+html:not([data-theme="light"]) .confidential a { color: #dbe6f0; }
+html:not([data-theme="light"]) .consent-meta { color: #dbe6f0; }
+html:not([data-theme="light"]) .consent-meta strong { color: #dbe6f0; }
+html:not([data-theme="light"]) .consent-item { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .consent-purpose { color: #dbe6f0; }
+html:not([data-theme="light"]) .consent-when { color: #dbe6f0; }
+html:not([data-theme="light"]) .consent-extras { color: #dbe6f0; }
+html:not([data-theme="light"]) .consent-extras code { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) details.raw-json > summary { color: #dbe6f0; }
+html:not([data-theme="light"]) details.raw-json > summary:hover { color: #7cc0f0; }
+html:not([data-theme="light"]) .lc-meta { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-meta strong { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-event-name { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-event-time { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-event-actor { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-event-actor code { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .lc-event-details { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-event-details strong { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-event-receipt { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-event-receipt code { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .lc-event-receipt a code { color: #7cc0f0; }
+html:not([data-theme="light"]) .lc-scitt { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-scitt-title { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-scitt-title strong { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-scitt-title .draft { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-scitt-label { color: #dbe6f0; }
+html:not([data-theme="light"]) .lc-scitt code { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .lc-scitt a code { color: #7cc0f0; }
+html:not([data-theme="light"]) .chart-title { color: #dbe6f0; }
+html:not([data-theme="light"]) .ai-panel-title { color: #dbe6f0; }
+html:not([data-theme="light"]) .ai-panel-sub { color: #dbe6f0; }
+html:not([data-theme="light"]) .ai-panel .chart-card { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .expand-btn { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .chart-overlay-box { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .chart-overlay-title { color: #dbe6f0; }
+html:not([data-theme="light"]) .chart-overlay-close { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .learn-key { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .learn-key.on { background-color: #2a3d55; color: #d6e2ee; }
+html:not([data-theme="light"]) .learn-n { color: #dbe6f0; }
+html:not([data-theme="light"]) .learn-detail h2, html:not([data-theme="light"]) .lcard h2 { color: #dbe6f0; }
+html:not([data-theme="light"]) .lcard { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .learn-search { color: #dbe6f0; }
+html:not([data-theme="light"]) .gloss-item { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .gloss-item dt { color: #dbe6f0; }
+html:not([data-theme="light"]) .gloss-item dd { color: #dbe6f0; }
+html:not([data-theme="light"]) .learn-toggle { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .red-doc { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .sim-note { color: #dbe6f0; }
+html:not([data-theme="light"]) .sip-time { fill: #dbe6f0; }
+html:not([data-theme="light"]) .sip-box { fill: #1a2a3c; }
+html:not([data-theme="light"]) .sip-name { fill: #dbe6f0; }
+html:not([data-theme="light"]) .sip-lab { fill: #dbe6f0; }
+html:not([data-theme="light"]) .sound-controls { color: #dbe6f0; }
+html:not([data-theme="light"]) .detail-sum { color: #dbe6f0; }
+html:not([data-theme="light"]) .dv-tabs a { color: #dbe6f0; }
+html:not([data-theme="light"]) .dv-tabs a.on { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-legend { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-human-sw { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .tl-ai-sw { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .tl-controls { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .tl-controls button[data-tl="restart"] { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .tl-now { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-time { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-body { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .tl-item.tl-ai .tl-body { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .tl-title { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-sub { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-msg { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-tag-tr { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .tl-tag-an { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .tl-ok { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-err { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-warn { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-tool summary::before { color: #7cc0f0; }
+html:not([data-theme="light"]) .tl-label { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-pre { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .tl-more summary { color: #dbe6f0; }
+html:not([data-theme="light"]) .tl-divider { color: #dbe6f0; }
+html:not([data-theme="light"]) .tp-wrap { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .tp rect { fill: #1a2a3c; }
+html:not([data-theme="light"]) .tp-node:hover rect, html:not([data-theme="light"]) .tp-node:focus rect { fill: #1a2a3c; }
+html:not([data-theme="light"]) .tp-h { fill: #dbe6f0; }
+html:not([data-theme="light"]) .tp-t { fill: #dbe6f0; }
+html:not([data-theme="light"]) .ji-search { color: #dbe6f0; }
+html:not([data-theme="light"]) .ji-btn { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .ji-tree { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .ji-pane { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .ji-path code { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .ji-note { color: #dbe6f0; }
+html:not([data-theme="light"]) .ji-actions button { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .ji-code { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .jk { color: #dbe6f0; }
+html:not([data-theme="light"]) .js { color: #dbe6f0; }
+html:not([data-theme="light"]) .jn { color: #dbe6f0; }
+html:not([data-theme="light"]) .jb { color: #dbe6f0; }
+html:not([data-theme="light"]) .jt-pick:hover, html:not([data-theme="light"]) .jt-pick:focus-visible { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .jt-val { color: #dbe6f0; }
+html:not([data-theme="light"]) .ji-hits-head { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-table th, html:not([data-theme="light"]) .an-table td { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-table thead th { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-table tbody th { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-table a { color: #7cc0f0; }
+html:not([data-theme="light"]) .an-matrix td { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-matrix td.on { background-color: #2a3d55; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-th:hover { color: #7cc0f0; }
+html:not([data-theme="light"]) .an-graph figcaption { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-small-t { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-unit { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-mode-label { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-seg { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-chip-ex { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-sub { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-def { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-def strong { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-csv { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-filterbar { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-count { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-count strong { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-none { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-chip { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-clear { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-combo-row:hover { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-combo-row.on { background-color: #2a3d55; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-combo-count { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-dot { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-combo-bar { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-match { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-match summary { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-match-item { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-match-item:hover { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .an-match-item .an-title { color: #dbe6f0; }
+html:not([data-theme="light"]) .an-match-item .an-why { color: #7cc0f0; }
+html:not([data-theme="light"]) .app-nav a { color: #dbe6f0; }
+html:not([data-theme="light"]) .hero .eyebrow { color: #7cc0f0; }
+html:not([data-theme="light"]) .hero h1 { color: #dbe6f0; }
+html:not([data-theme="light"]) .hero .lede { color: #dbe6f0; }
+html:not([data-theme="light"]) .btn.ghost { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .summary-strip { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .summary-strip strong { color: #dbe6f0; }
+html:not([data-theme="light"]) .cat-card { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .cat-ai .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .cat-contact .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .cat-network .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .cat-trust .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .cat-provenance .cat-icon { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .cat-title { color: #dbe6f0; }
+html:not([data-theme="light"]) .cat-count { color: #7cc0f0; }
+html:not([data-theme="light"]) .feature-card { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .feature-num { color: #7cc0f0; }
+html:not([data-theme="light"]) .feature-card h3 { color: #dbe6f0; }
+html:not([data-theme="light"]) .section-note { color: #dbe6f0; }
+html:not([data-theme="light"]) .fine-print { color: #dbe6f0; }
+html:not([data-theme="light"]) .page-head .crumbs { color: #dbe6f0; }
+html:not([data-theme="light"]) .page-head .crumbs a { color: #7cc0f0; }
+html:not([data-theme="light"]) .page-head h1 { color: #dbe6f0; }
+html:not([data-theme="light"]) .page-head p { color: #dbe6f0; }
+html:not([data-theme="light"]) .cat-active { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) .card-summary { color: #dbe6f0; }
+html:not([data-theme="light"]) .advanced summary { color: #7cc0f0; }
+    }
+    /* ---- Detail views: tabs, timeline, topology, JSON inspector ---- */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .detail-sum { font-size: .98rem; line-height: 1.5; color: var(--gray); margin: 4px 0 14px; max-width: 70ch; }
+    .plain-list { margin-left: 18px; font-size: .9rem; line-height: 1.7; }
+    .dv-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--blue-pale); margin: 18px 0 16px; flex-wrap: wrap; }
+    .dv-tabs a { padding: 10px 16px; color: var(--gray); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; font-weight: 500; }
+    .dv-tabs a:hover { color: var(--navy); text-decoration: none; background: var(--bg-soft); }
+    .dv-tabs a.on { color: var(--navy); border-bottom-color: var(--gold); }
+    .dv-tabs a:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+    .tl-legend { display: flex; gap: 8px; align-items: center; font-size: .82rem; color: var(--gray); margin-bottom: 10px; flex-wrap: wrap; }
+    .tl-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 8px; }
+    .tl-human-sw { background: #fff; border: 2px solid #65A7DB; }
+    .tl-ai-sw { background: #f0ebfa; border: 2px solid #7C5CC4; }
+    .tl-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 12px; background: #fff; border: 1px solid var(--blue-pale); border-radius: 10px; margin-bottom: 14px; }
+    .tl-controls button { border: 1px solid var(--blue); background: var(--blue); color: #fff; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: .85rem; cursor: pointer; }
+    .tl-controls button[data-tl="restart"] { background: #fff; color: var(--blue); }
+    .tl-controls select { font: inherit; font-size: .85rem; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--blue-pale); }
+    .tl-scrub { flex: 1 1 200px; min-width: 160px; }
+    .tl-scrub input { width: 100%; }
+    .tl-now { font-size: .82rem; color: var(--gray); }
+    .tl-list { list-style: none; margin: 0; padding: 0; position: relative; }
+    .tl-list::before { content: ""; position: absolute; left: 62px; top: 8px; bottom: 8px; width: 2px; background: var(--blue-pale); }
+    .tl-item { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 8px 0; position: relative; transition: opacity .25s ease; }
+    .tl-time { font-family: 'Roboto Mono', monospace; font-size: .78rem; color: var(--gray); padding-top: 8px; text-align: right; cursor: help; }
+    .tl-body { background: #fff; border: 1px solid var(--blue-pale); border-left: 4px solid #65A7DB; border-radius: 8px; padding: 10px 12px; min-width: 0; position: relative; z-index: 1; }
+    .tl-item.tl-ai .tl-body { border-left-color: #7C5CC4; background: #fbf9ff; }
+    .tl-item.tl-tool .tl-body { border-left-color: #16836D; }
+    .tl-item.tl-transfer .tl-body { border-left-color: #D97706; }
+    .tl-item.tl-system .tl-body, .tl-item.tl-party .tl-body, .tl-item.tl-reasoning .tl-body { border-left-color: #64748B; }
+    .tl-item.tl-analysis .tl-body, .tl-item.tl-attachment .tl-body { border-left-color: #0E2841; }
+    .tl-item.tl-future { opacity: .35; }
+    .tl-item.tl-current .tl-body { box-shadow: 0 0 0 2px #FDB73E; }
+    .tl-title { font-size: .92rem; color: var(--navy); line-height: 1.5; }
+    .tl-sub { font-size: .8rem; color: var(--gray); margin-top: 2px; }
+    .tl-msg { font-size: .92rem; color: #1f2933; margin-top: 4px; line-height: 1.5; }
+    .tl-tag { display: inline-block; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 999px; background: var(--bg-soft); color: var(--navy); border: 1px solid var(--blue-pale); margin-right: 4px; }
+    .tl-tag-tr { background: #fff6e6; border-color: #f5d9a6; color: #8a5a06; }
+    .tl-tag-an { background: #eef6e4; border-color: #cfe3b0; color: #3f5a14; }
+    .tl-ok { color: #16836D; font-weight: 500; }
+    .tl-err { color: #C74A41; font-weight: 500; }
+    .tl-warn { color: #8a5a06; font-weight: 500; }
+    .tl-tool summary { cursor: pointer; list-style: none; }
+    .tl-tool summary::-webkit-details-marker { display: none; }
+    .tl-tool summary::before { content: "▸ "; color: var(--blue); }
+    .tl-tool[open] summary::before { content: "▾ "; }
+    .tl-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--gray); margin: 8px 0 2px; }
+    .tl-pre { font-family: 'Roboto Mono', monospace; font-size: .78rem; background: #f5f9fc; border: 1px solid var(--blue-pale); border-radius: 6px; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; margin: 4px 0 0; }
+    .tl-more summary { cursor: pointer; color: var(--navy); }
+    .tl-divider { font-size: .9rem; color: var(--navy); margin: 26px 0 6px; font-weight: 500; }
+    .tl-post .tl-item { opacity: 1; }
+    .tp-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--blue-pale); border-radius: 10px; padding: 8px; }
+    .tp { width: 100%; min-width: 560px; height: auto; display: block; }
+    .tp rect { fill: #f5f9fc; stroke: #65A7DB; stroke-width: 1.5; }
+    .tp-node:hover rect, .tp-node:focus rect { fill: #eaf4fb; stroke: #1072BA; }
+    .tp-node:focus { outline: none; }
+    .tp-h { font-size: 12px; fill: #0E2841; font-weight: 500; font-family: Roboto, sans-serif; }
+    .tp-t { font-size: 10.5px; fill: #5a646a; font-family: Roboto, sans-serif; }
+    .tp-e { font-size: 10px; fill: #8a5a06; font-family: Roboto, sans-serif; }
+    .tp-edge line { stroke: #1072BA; stroke-width: 2; }
+    .ji { margin-top: 8px; }
+    .ji-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 12px; }
+    .ji-search { flex: 1 1 260px; display: flex; flex-direction: column; font-size: .8rem; color: var(--gray); gap: 4px; }
+    .ji-search input { font: inherit; padding: 7px 10px; border: 1px solid var(--blue-pale); border-radius: 8px; }
+    .ji-btn { border: 1px solid var(--blue); background: #fff; color: var(--blue); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: .85rem; cursor: pointer; }
+    .ji-btn:hover { background: var(--blue-pale); }
+    .ji-split { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 1.6fr); gap: 14px; align-items: start; }
+    .ji-tree { background: #fff; border: 1px solid var(--blue-pale); border-radius: 10px; padding: 10px 12px; max-height: 70vh; overflow: auto; font-size: .85rem; }
+    .ji-pane { background: #fff; border: 1px solid var(--blue-pale); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+    .ji-path code { font-family: 'Roboto Mono', monospace; font-size: .85rem; color: var(--navy); background: #eaf4fb; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+    .ji-note { font-size: .85rem; color: var(--gray); margin: 8px 0; line-height: 1.5; }
+    .ji-actions { margin-bottom: 8px; }
+    .ji-actions button { border: 1px solid var(--blue-pale); background: #fff; color: var(--navy); border-radius: 6px; padding: 4px 10px; font: inherit; font-size: .8rem; cursor: pointer; }
+    .ji-code { font-family: 'Roboto Mono', monospace; font-size: .78rem; line-height: 1.5; background: #f5f9fc; border: 1px solid var(--blue-pale); border-radius: 8px; padding: 10px 12px; max-height: 60vh; overflow: auto; white-space: pre; margin: 0; }
+    .jk { color: #17477e; }
+    .js { color: #16836D; }
+    .jn { color: #B45309; }
+    .jb { color: #7C5CC4; }
+    .jt { margin-left: 2px; }
+    .jt summary { cursor: pointer; padding: 2px 0; list-style-position: outside; }
+    .jt-kids { margin-left: 16px; border-left: 1px dashed var(--blue-pale); padding-left: 8px; }
+    .jt-leaf { padding: 2px 0 2px 16px; }
+    .jt-pick { border: 0; background: none; font: inherit; color: var(--navy); cursor: pointer; padding: 2px 4px; border-radius: 4px; font-family: 'Roboto Mono', monospace; font-size: .8rem; }
+    .jt-pick:hover, .jt-pick:focus-visible { background: #eaf4fb; outline: none; }
+    .jt-val { font-family: 'Roboto Mono', monospace; font-size: .75rem; color: var(--gray); }
+    .jt-hit { display: block; text-align: left; margin: 2px 0; }
+    .ji-hits-head { font-size: .78rem; color: var(--gray); margin: 10px 0 4px; border-top: 1px solid #eef3f7; padding-top: 8px; }
+    .ji-foot { font-size: .78rem; margin-top: 10px; }
+    @media (max-width: 760px) {
+      .ji-split { grid-template-columns: 1fr; }
+      .ji-tree { max-height: 40vh; }
+      .tl-item { grid-template-columns: 46px 1fr; gap: 10px; }
+      .tl-list::before { left: 50px; }
+      .tl-time { font-size: .7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tl-item { transition: none; } }
+
     /* ---- Analytics sections: structure, AI, network, trust, cross-conversation ---- */
     .an-treemap { display: flex; gap: 6px; flex-wrap: wrap; min-height: 84px; }
     .an-tile { min-width: 110px; padding: 10px 12px; border-radius: 8px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
@@ -916,6 +1611,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#app">Skip to content</a>
 
   <header class="app-header">
     <div class="title-block">
@@ -925,9 +1621,12 @@
       <a href="#/" data-nav="discover">Discover</a>
       <a href="#/library" data-nav="library">Explore</a>
       <a href="#/analytics" data-nav="analytics">Analytics</a>
+      <a href="#/learn" data-nav="learn">Learn</a>
+      <a href="#/import" data-nav="import">Import</a>
     </nav>
     <div class="header-right">
       <button class="help-btn" id="help-btn">Help</button>
+      <button class="help-btn" id="theme-btn" type="button" aria-pressed="false">Dark theme</button>
     </div>
   </header>
 
@@ -953,6 +1652,10 @@
         <li>Run <code>python3 _index.py</code> to rebuild <code>index.json</code>.</li>
         <li>Commit and push — GitHub Pages re-serves and the dashboard reflects the changes.</li>
       </ul>
+      <h3 style="margin-top:14px;">Importing a file</h3>
+      <p>Use Import to open a vCon JSON file from your computer. It is read in your browser only, is not uploaded, and is cleared when you reload. Results separate schema-style checks from pattern-based heuristics.</p>
+      <h3 style="margin-top:14px;">Dark theme</h3>
+      <p>Use the Dark theme button in the header. Your choice is remembered in this browser. Without a choice, the page follows your system setting.</p>
       <h3 style="margin-top:14px;">Running locally</h3>
       <p>Open a terminal in this folder and run <code>python3 -m http.server 8000</code>, then visit
         <code>http://localhost:8000/</code>. Opening the file directly via <code>file://</code>
@@ -1078,13 +1781,377 @@ async function boot() {
 }
 
 //---------------- Router ----------------------------------------------
+//---------------- Learn: Phase 3 education views ----------------------
+const LEARN_TOPICS = [
+  ['anatomy', 'Anatomy'], ['glossary', 'Glossary'], ['redaction', 'Redaction'], ['consent', 'Consent'],
+  ['encryption', 'Encryption'], ['sip', 'SIP call flow'], ['scitt', 'SCITT trail'], ['sound', 'Storage & quality']
+];
+const ANATOMY = {
+  vcon: 'Version marker for the container. The samples use "0.5.0".',
+  uuid: 'Identifier for this conversation record.',
+  created_at: 'When the container was created.',
+  subject: 'Short human-readable label.',
+  parties: 'People, bots or systems in the conversation. Dialog and events refer to parties by their position in this list.',
+  dialog: 'The conversation content: recordings or text segments, each with a start time, a duration and the parties involved.',
+  analysis: 'Data derived from the dialog, such as transcripts, summaries, redaction logs and vendor outputs.',
+  attachments: 'Other material linked to the conversation, such as documents or images.',
+  sessions: 'Logical sessions inside the conversation, such as segments of a transferred call or an agent session.',
+  events: 'Things that happened during the conversation: transfers, drops, tool calls and their results.',
+  extensions: 'Names of the extensions this record uses. Extensions add specialised data to the core format.'
+};
+const GLOSSARY = [
+  ['vCon', 'A JSON container that holds the record of one conversation: parties, dialog, analysis, attachments, sessions and events. The format is IETF work in progress; check the IETF datatracker for current status.'],
+  ['Party', 'A participant entry. Dialog, sessions and events refer to parties by index.'],
+  ['Dialog', 'A segment of conversation content, either a recording or text, with a start time, duration and the parties involved.'],
+  ['Analysis', 'Data derived from a dialog, such as a transcript or summary, with the vendor and product that produced it.'],
+  ['Attachment', 'Supporting material linked to the conversation.'],
+  ['Session', 'A logical grouping within a conversation, such as one call leg or one agent session.'],
+  ['Event', 'A timed occurrence such as a transfer, a drop, or a tool call.'],
+  ['Blind transfer', 'A transfer where the transferring party hands the call over without speaking to the target first.'],
+  ['Attended (consultation) transfer', 'A transfer where the transferring party speaks to the target before completing the handover.'],
+  ['Extension', 'A named addition to the core format, such as CC (contact centre) or ai_agent. Experimental drafts may change or be withdrawn.'],
+  ['Redaction', 'Masking of sensitive content in a transcript or recording. A masked display does not prove the underlying data has been removed from storage.'],
+  ['Consent', 'A recorded statement of whether a party agreed to recording or processing. Requirements vary by jurisdiction.'],
+  ['Signed and encrypted content', 'Ways of protecting a vCon so it can be verified or read only by authorised parties. Keys are managed outside the file.'],
+  ['SCITT', 'IETF work on Supply Chain Integrity, Transparency and Trust: signed statements recorded in a transparency service.'],
+  ['Receipt', 'Evidence that a statement was registered with a transparency service. It does not show that the statement is true.'],
+  ['SIP', 'Session Initiation Protocol (RFC 3261), used to set up, change and end calls.'],
+  ['INVITE, ACK, BYE', 'SIP requests that start a call, confirm the final response, and end the call.'],
+  ['Token usage', 'Counts of input and output tokens for an AI model call, used for cost and capacity analysis.'],
+  ['Tool call / tool result', 'An AI agent asking an external function to run, and the output it returned.']
+];
+const RED_LINES = [
+  [{t: 'Agent: Thanks for calling. May I have your name?'}],
+  [{t: 'Customer: It is '}, {t: 'Dana Whitfield', c: 'name'}, {t: '.'}],
+  [{t: 'Agent: And the card number, please?'}],
+  [{t: 'Customer: '}, {t: '4111 1111 1111 1111', c: 'card'}, {t: ', expiry 09/28.'}],
+  [{t: 'Agent: If we get cut off, call me on '}, {t: '555-0148', c: 'phone'}, {t: '.'}],
+  [{t: 'Customer: My postal code is '}, {t: '30301', c: 'zip'}, {t: '.'}]
+];
+const RED_LABELS = {name: 'Name', card: 'Card number', phone: 'Phone', zip: 'Postal code'};
+const CONSENT_PARTIES = [['a', 'Caller'], ['b', 'Agent'], ['c', 'Supervisor (listening)']];
+
+function learnState() {
+  if (!STATE.learn) STATE.learn = {
+    anatomy: 'vcon', gloss: '', enc: false, kbps: 32, minutes: 10, loss: 0,
+    redact: {name: true, card: true, phone: true, zip: true},
+    consent: {a: 'granted', b: 'granted', c: 'granted'}
+  };
+  return STATE.learn;
+}
+
+function renderLearn(topic) {
+  STATE.learnTopic = LEARN_TOPICS.some(t => t[0] === topic) ? topic : 'anatomy';
+  renderLearnPage();
+}
+
+function renderLearnPage() {
+  const topic = STATE.learnTopic || 'anatomy';
+  const tabs = LEARN_TOPICS.map(([k, l]) =>
+    `<a href="#/learn?topic=${k}" role="tab" aria-selected="${topic === k}" class="${topic === k ? 'on' : ''}">${l}</a>`).join('');
+  const bodies = {
+    anatomy: learnAnatomyHtml, glossary: learnGlossaryHtml, redaction: learnRedactionHtml,
+    consent: learnConsentHtml, encryption: learnEncryptionHtml, sip: learnSipHtml,
+    scitt: learnScittHtml, sound: learnSoundHtml
+  };
+  const intro = {
+    anatomy: 'Click a part of the container to see what it holds and where the samples use it.',
+    glossary: 'Plain-language definitions of the terms used across the explorer.',
+    redaction: 'Turn categories on and off to see how masking changes what a reader sees. The example is invented.',
+    consent: 'Set each party’s state to see what the record would imply for the segment. This is a teaching model, not legal advice.',
+    encryption: 'Compare what a relay sees with what an authorised reader sees. No keys are generated or stored here.',
+    sip: 'Real SIP messages from the attached trace in vCon 18, parsed from its pcap.',
+    scitt: 'What the vCon keeps and what sits on the transparency ledger, using a real sample.',
+    sound: 'An educational simulation. It shows arithmetic and trade-offs, not measured audio quality.'
+  }[topic];
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <section class="page-head">
+      <div class="crumbs"><a href="#/">Discover</a> / Learn</div>
+      <h1>Learn vCon</h1>
+      <p class="detail-sum">${intro}</p>
+    </section>
+    <nav class="dv-tabs learn-tabs" aria-label="Learning topics">${tabs}</nav>
+    <div id="learn-body">${bodies[topic]()}</div>`;
+  if (topic === 'glossary') renderGlossaryList();
+  if (topic === 'sound') updateSound();
+}
+
+function learnAnatomyHtml() {
+  const L = learnState();
+  const all = STATE.vcons || [];
+  const keys = Object.keys(ANATOMY);
+  const sel = keys.includes(L.anatomy) ? L.anatomy : 'vcon';
+  const withKey = all.filter(v => v[sel] !== undefined);
+  const example = withKey[0];
+  return `
+    <div class="learn-grid">
+      <div class="learn-keys" role="group" aria-label="Top-level parts">
+        ${keys.map(k => {
+          const n = all.filter(v => v[k] !== undefined).length;
+          return `<button type="button" class="learn-key ${k === sel ? 'on' : ''}" aria-pressed="${k === sel}" data-learn-key="${k}">
+            <code>${k}</code><span class="learn-n">${n} of ${all.length} samples</span></button>`;
+        }).join('')}
+      </div>
+      <div class="learn-detail lcard" aria-live="polite">
+        <h2><code>${sel}</code></h2>
+        <p>${escapeHtml(ANATOMY[sel])}</p>
+        <p class="muted">${withKey.length} of ${all.length} samples include this part.</p>
+        ${example ? `<p>Example: <a href="#/${escapeHtml(example.uuid)}">${escapeHtml(displayTitle(example))}</a></p>` : '<p class="muted">No sample includes this part.</p>'}
+      </div>
+    </div>`;
+}
+
+function learnGlossaryHtml() {
+  return `
+    <div class="learn-search">
+      <label for="gloss-filter">Filter terms</label>
+      <input id="gloss-filter" type="search" data-learn-input="gloss" value="${escapeHtml(learnState().gloss)}" placeholder="e.g. transfer, SCITT">
+    </div>
+    <dl class="gloss" id="gloss-list"></dl>`;
+}
+
+function renderGlossaryList() {
+  const el = document.getElementById('gloss-list');
+  if (!el) return;
+  const q = learnState().gloss.trim().toLowerCase();
+  const rows = GLOSSARY.filter(([t, d]) => !q || (t + ' ' + d).toLowerCase().includes(q));
+  el.innerHTML = rows.map(([t, d]) => `<div class="gloss-item"><dt>${escapeHtml(t)}</dt><dd>${escapeHtml(d)}</dd></div>`).join('')
+    || '<p class="muted">No matching terms.</p>';
+}
+
+function learnRedactionHtml() {
+  const L = learnState();
+  const btns = Object.keys(RED_LABELS).map(k => `<button type="button" class="learn-toggle" aria-pressed="${!!L.redact[k]}" data-learn-red="${k}">${RED_LABELS[k]}: ${L.redact[k] ? 'masked' : 'shown'}</button>`).join('');
+  const lines = RED_LINES.map(parts => `<p class="red-line">${parts.map(p => {
+    if (!p.c) return escapeHtml(p.t);
+    return L.redact[p.c] ? `<span class="red-mask">[${escapeHtml(RED_LABELS[p.c])}]</span>` : `<mark class="red-show">${escapeHtml(p.t)}</mark>`;
+  }).join('')}</p>`).join('');
+  return `
+    <div class="lcard">
+      <div class="learn-toggles" role="group" aria-label="Categories to mask">${btns}</div>
+      <div class="red-doc" aria-label="Example transcript">${lines}</div>
+      <p class="sim-note">Invented example. Masking the display is not the same as removing data from storage, media or logs. Verify redaction at every copy.</p>
+    </div>`;
+}
+
+function learnConsentHtml() {
+  const L = learnState();
+  const states = Object.values(L.consent);
+  let outcome;
+  if (states.includes('withdrawn')) outcome = 'Recording should stop. Handling of anything captured after withdrawal depends on your policy.';
+  else if (states.includes('none')) outcome = 'Consent is not on record for at least one party. Do not treat this segment as consented.';
+  else outcome = 'Consent is on record for every party in this segment.';
+  const labels = {granted: 'Granted', withdrawn: 'Withdrawn', none: 'Not recorded'};
+  return `
+    <div class="lcard">
+      <table class="an-table learn-table">
+        <thead><tr><th scope="col">Party</th><th scope="col">Consent state</th></tr></thead>
+        <tbody>${CONSENT_PARTIES.map(([p, name]) => `<tr><th scope="row">${escapeHtml(name)}</th><td>
+          <div class="learn-toggles" role="group" aria-label="Consent state for ${escapeHtml(name)}">
+          ${Object.keys(labels).map(s => `<button type="button" class="learn-toggle" aria-pressed="${L.consent[p] === s}" data-learn-consent="${p}:${s}">${labels[s]}</button>`).join('')}
+          </div></td></tr>`).join('')}</tbody>
+      </table>
+      <p class="learn-outcome" role="status"><strong>Outcome:</strong> ${outcome}</p>
+      <p class="sim-note">Teaching model only. Consent rules vary by jurisdiction and are not legal advice.</p>
+    </div>`;
+}
+
+function learnEncryptionHtml() {
+  const on = learnState().enc;
+  return `
+    <div class="lcard">
+      <div class="learn-toggles"><button type="button" class="learn-toggle" aria-pressed="${on}" data-learn-enc="1">Body protected: ${on ? 'on' : 'off'}</button></div>
+      <div class="enc-grid">
+        <div class="enc-col">
+          <h2>Relay without keys</h2>
+          <pre class="tl-pre">{
+  "vcon": "0.5.0",
+  "uuid": "(visible)",
+  "created_at": "(visible)",
+  "parties": "(count visible)",
+  "dialog": ${on ? '"[protected content: not readable without keys]"' : '"(plain content visible)"'}
+}</pre>
+        </div>
+        <div class="enc-col">
+          <h2>Authorised reader with keys</h2>
+          <pre class="tl-pre">{
+  "vcon": "0.5.0",
+  "dialog": "(content readable after the key is applied)"
+}</pre>
+        </div>
+      </div>
+      <p class="sim-note">Illustrative layout. It does not show real ciphertext or real keys. Key distribution and rotation sit outside the file.</p>
+    </div>`;
+}
+
+// Parsed from media/vcon-18-cc-sip-signaling-attached-trace.pcap (7 SIP messages, no RTP captured).
+// Times are seconds from the first packet. dir: a2b = 192.168.1.10 -> 10.0.5.20; b2a = reverse.
+const SIP_TRACE = [
+  {t: 0.000,   dir: 'a2b', line: 'INVITE sip:+17375550911@northwind.example', cseq: '314159 INVITE'},
+  {t: 0.012,   dir: 'b2a', line: 'SIP/2.0 100 Trying',                        cseq: '314159 INVITE'},
+  {t: 0.450,   dir: 'b2a', line: 'SIP/2.0 180 Ringing',                       cseq: '314159 INVITE'},
+  {t: 3.870,   dir: 'b2a', line: 'SIP/2.0 200 OK',                            cseq: '314159 INVITE'},
+  {t: 3.880,   dir: 'a2b', line: 'ACK sip:+17375550911@northwind.example',    cseq: '314159 ACK'},
+  {t: 240.500, dir: 'a2b', line: 'BYE sip:+17375550911@northwind.example',    cseq: '314160 BYE'},
+  {t: 240.510, dir: 'b2a', line: 'SIP/2.0 200 OK',                            cseq: '314160 BYE'}
+];
+const SIP_TRACE_URL = 'https://github.com/dredgie-vibe/vcon-explorer/blob/main/media/vcon-18-cc-sip-signaling-attached-trace.pcap';
+
+function learnSipHtml() {
+  const L = 150, R = 410, top = 78, step = 46;
+  const h = top + SIP_TRACE.length * step + 30;
+  const label = m => m.line.replace(' sip:+17375550911@northwind.example', '');
+  const rows = SIP_TRACE.map((m, i) => {
+    const y = top + i * step;
+    const from = m.dir === 'a2b' ? L : R, to = m.dir === 'a2b' ? R : L;
+    const resp = m.line.startsWith('SIP/2.0');
+    return `<line x1="${from}" y1="${y}" x2="${to}" y2="${y}" class="sip-msg ${resp ? 'dash' : ''}" marker-end="url(#sip-ar)"/>
+      <text x="${(L + R) / 2}" y="${y - 7}" text-anchor="middle" class="sip-lab">${escapeHtml(label(m))}</text>
+      <text x="14" y="${y + 4}" class="sip-time">+${m.t.toFixed(3)}s</text>`;
+  }).join('');
+  const list = SIP_TRACE.map(m => `<tr><td>+${m.t.toFixed(3)}s</td><td>${m.dir === 'a2b' ? '192.168.1.10 \u2192 10.0.5.20' : '10.0.5.20 \u2192 192.168.1.10'}</td><td><code>${escapeHtml(m.line)}</code></td><td><code>${escapeHtml(m.cseq)}</code></td></tr>`).join('');
+  return `
+    <div class="lcard">
+      <h2>Captured SIP call, vCon 18</h2>
+      <p class="muted">Seven SIP messages from the attached trace. The capture holds no media packets. Call-ID <code>a47f8b2e-9c1d-4a5b-9f3a-1e2f3a4b5c6d@edge1.northwind.example</code>.</p>
+      <div class="sip-wrap">
+        <svg viewBox="0 0 560 ${h}" class="sip" role="img" aria-label="SIP ladder from the captured trace: INVITE, 100 Trying, 180 Ringing, 200 OK, ACK, BYE, 200 OK.">
+          <defs><marker id="sip-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1072BA"/></marker></defs>
+          <line x1="${L}" y1="50" x2="${L}" y2="${h - 20}" class="sip-life"/>
+          <line x1="${R}" y1="50" x2="${R}" y2="${h - 20}" class="sip-life"/>
+          <rect x="${L - 85}" y="14" width="170" height="28" rx="6" class="sip-box"/>
+          <text x="${L}" y="33" text-anchor="middle" class="sip-name">192.168.1.10 (From: carrier)</text>
+          <rect x="${R - 85}" y="14" width="170" height="28" rx="6" class="sip-box"/>
+          <text x="${R}" y="33" text-anchor="middle" class="sip-name">10.0.5.20 (To: Northwind)</text>
+          ${rows}
+        </svg>
+      </div>
+      <div class="sip-table-wrap">
+        <table class="an-table learn-table">
+          <thead><tr><th scope="col">Time</th><th scope="col">Direction</th><th scope="col">Message</th><th scope="col">CSeq</th></tr></thead>
+          <tbody>${list}</tbody>
+        </table>
+      </div>
+      <p class="sim-note">Labels come from the trace's From and To headers. The sender addresses are as captured, not verified. <a href="${SIP_TRACE_URL}" target="_blank" rel="noopener">Download the pcap from the repository</a>.</p>
+    </div>`;
+}
+
+function learnScittHtml() {
+  const v = (STATE.vcons || []).find(x => x.__file === 'vcon-19-cc-lifecycle-scitt.json');
+  if (!v) return '<p class="muted">The lifecycle sample is not loaded.</p>';
+  const an = (v.analysis || []).find(a => a.type === 'scitt_receipts');
+  let data = {};
+  try { data = typeof an.body === 'string' ? JSON.parse(an.body) : (an.body || {}); } catch (e) { data = {}; }
+  const receipts = Array.isArray(data.receipts) ? data.receipts : [];
+  const red = (v.analysis || []).find(a => a.type === 'redaction_log');
+  let redN = 0;
+  try { redN = JSON.parse(typeof red.body === 'string' ? red.body : JSON.stringify(red.body)).length; } catch (e) { redN = 0; }
+  return `
+    <div class="learn-grid two">
+      <div class="lcard">
+        <h2>Kept in the vCon</h2>
+        <ul class="plain-list">
+          <li>The conversation, its parties and its analysis.</li>
+          <li>A redaction log with ${redN} entries for this sample.</li>
+          <li>References to ${receipts.length} SCITT receipts.</li>
+        </ul>
+      </div>
+      <div class="lcard">
+        <h2>Kept on the transparency ledger</h2>
+        <ul class="plain-list">
+          <li>Lifecycle statements, recorded as signed entries.</li>
+          <li>Each receipt shows an entry was registered. It does not prove the statement is true.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="lcard">
+      <h2>Receipt references in this sample</h2>
+      <p class="muted">Service: <code>${escapeHtml(data.transparency_service || 'not stated')}</code></p>
+      <ol class="plain-list">${receipts.map(r => `<li><code>${escapeHtml(r)}</code></li>`).join('') || '<li class="muted">None.</li>'}</ol>
+      <p class="sim-note">${escapeHtml(data.note || '')}</p>
+      <p>Sample: <a href="#/${escapeHtml(v.uuid)}">${escapeHtml(displayTitle(v))}</a></p>
+    </div>`;
+}
+
+function learnSoundHtml() {
+  const L = learnState();
+  const kbpsOpts = [8, 16, 32, 64, 128].map(k => `<option value="${k}" ${L.kbps === k ? 'selected' : ''}>${k} kbps</option>`).join('');
+  return `
+    <div class="lcard">
+      <div class="sound-controls">
+        <label>Bitrate <select data-learn-input="kbps">${kbpsOpts}</select></label>
+        <label>Length <input type="range" min="1" max="60" value="${L.minutes}" data-learn-input="minutes"> <span id="snd-min">${L.minutes} min</span></label>
+        <label>Simulated packet loss <input type="range" min="0" max="10" step="1" value="${L.loss}" data-learn-input="loss"> <span id="snd-loss">${L.loss}%</span></label>
+      </div>
+      <div class="sound-out" id="sound-out" aria-live="polite"></div>
+      <p class="sim-note">Educational simulation. Storage uses constant-bitrate arithmetic and ignores metadata and overhead. The loss descriptions are qualitative and do not measure any codec or network.</p>
+    </div>`;
+}
+
+function updateSound() {
+  const out = document.getElementById('sound-out');
+  if (!out) return;
+  const L = learnState();
+  const mb = (L.kbps * 125 * L.minutes * 60) / 1e6;
+  const lossText = L.loss === 0 ? 'No loss modelled.'
+    : L.loss < 3 ? 'Occasional short gaps. Many listeners would not notice them.'
+    : L.loss < 6 ? 'Gaps are easier to hear, and some words may be missing.'
+    : 'Speech is often hard to follow. Expect repeated or missing words.';
+  out.innerHTML = `<p><strong>Storage:</strong> about ${mb.toFixed(1)} MB for ${L.minutes} minutes at ${L.kbps} kbps.</p>
+    <p><strong>Simulated quality:</strong> ${lossText}</p>`;
+  const m = document.getElementById('snd-min'); if (m) m.textContent = L.minutes + ' min';
+  const l = document.getElementById('snd-loss'); if (l) l.textContent = L.loss + '%';
+}
+
+function learnRefocus(sel) {
+  if (!sel) return;
+  const el = document.querySelector(sel);
+  if (el) el.focus();
+}
+document.addEventListener('click', e => {
+  const L = learnState();
+  const t = e.target;
+  let sel = null;
+  const k = t.closest && t.closest('[data-learn-key]');
+  if (k) { L.anatomy = k.dataset.learnKey; sel = `[data-learn-key="${k.dataset.learnKey}"]`; }
+  const r = t.closest && t.closest('[data-learn-red]');
+  if (r) { const key = r.dataset.learnRed; L.redact[key] = !L.redact[key]; sel = `[data-learn-red="${key}"]`; }
+  const c = t.closest && t.closest('[data-learn-consent]');
+  if (c) { const [p, s] = c.dataset.learnConsent.split(':'); L.consent[p] = s; sel = `[data-learn-consent="${c.dataset.learnConsent}"]`; }
+  const en = t.closest && t.closest('[data-learn-enc]');
+  if (en) { L.enc = !L.enc; sel = '[data-learn-enc]'; }
+  if (k || r || c || en) { renderLearnPage(); learnRefocus(sel); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  const key = t && t.dataset && t.dataset.learnInput;
+  if (!key) return;
+  const L = learnState();
+  if (key === 'gloss') { L.gloss = t.value; renderGlossaryList(); return; }
+  if (key === 'minutes') { L.minutes = Number(t.value); updateSound(); return; }
+  if (key === 'loss') { L.loss = Number(t.value); updateSound(); return; }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t && t.dataset && t.dataset.learnInput === 'kbps') { learnState().kbps = Number(t.value); updateSound(); }
+});
+
 function route() {
+  tlStop();
   const raw = location.hash.replace(/^#\/?/, '');
   const [path, query = ''] = raw.split('?');
   const params = new URLSearchParams(query);
   if (path && STATE.byUuid.has(path)) {
-    setNav('');
-    renderDetail(STATE.byUuid.get(path));
+    const dv = STATE.byUuid.get(path);
+    setNav(dv.__imported ? 'import' : '');
+    STATE.detailView = params.get('view') || 'timeline';
+    try { renderDetail(dv); }
+    catch (e) {
+      console.error(e);
+      APP.innerHTML = '<p class="error" role="alert">This file could not be displayed. The viewer may not support every part of its shape. <a href="#/import">Back to import</a></p>';
+    }
+    if (dv.__imported) APP.insertAdjacentHTML('afterbegin', importBannerHtml(dv));
   } else if (path === 'library') {
     const cat = params.get('cat');
     STATE.category = (cat && CATEGORY_TESTS[cat]) ? cat : null;
@@ -1094,11 +2161,17 @@ function route() {
     if (params.has('v')) anApplyQuery(params);
     setNav('analytics');
     renderList('analytics');
+  } else if (path === 'import') {
+    setNav('import');
+    renderImport();
+  } else if (path === 'learn') {
+    setNav('learn');
+    renderLearn(params.get('topic') || 'anatomy');
   } else {
     setNav('discover');
     renderHome();
   }
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  window.scrollTo({top: 0, behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth'});
 }
 
 //---------------- Helpers ---------------------------------------------
@@ -2592,7 +3665,226 @@ function refreshCards() {
 //---------------- Charts ----------------------------------------------
 // ---- Chart creation wrapper: remembers each config so a chart can be popped out ----
 const CHART_CFGS = {};
+//---------------- Phase 4: theme, local import and validation -----------
+const THEME_KEY = 'vcon-theme';
+const IMPORT_MAX_BYTES = 5 * 1024 * 1024;
+const KNOWN_EXTENSIONS = ['CC', 'wtf_transcription', 'WTF', 'Consent', 'SIP', 'sip-signaling', 'Lifecycle', 'ai_agent', 'SCITT'];
+
+function storedTheme() { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
+function saveTheme(t) { try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* private window: keep the choice for this page only */ } }
+function isDarkTheme() {
+  const attr = document.documentElement.getAttribute('data-theme');
+  if (attr === 'dark') return true;
+  if (attr === 'light') return false;
+  return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function updateThemeButton() {
+  const b = document.getElementById('theme-btn');
+  if (!b) return;
+  const dark = isDarkTheme();
+  b.textContent = dark ? 'Light theme' : 'Dark theme';
+  b.setAttribute('aria-pressed', String(dark));
+}
+function applyTheme(t) {
+  if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  else document.documentElement.removeAttribute('data-theme');
+  updateThemeButton();
+}
+function applyChartTheme() {
+  if (typeof Chart === 'undefined' || !Chart.defaults) return;
+  const dark = isDarkTheme();
+  Chart.defaults.color = dark ? '#c3cfdb' : '#5a646a';
+  Chart.defaults.borderColor = dark ? '#2e3d52' : 'rgba(0,0,0,0.08)';
+}
+applyTheme(storedTheme());
+document.getElementById('theme-btn').addEventListener('click', () => {
+  const next = isDarkTheme() ? 'light' : 'dark';
+  saveTheme(next);
+  applyTheme(next);
+  const y = window.scrollY;
+  if (STATE.byUuid && document.getElementById('app')) route();
+  window.scrollTo({top: y, behavior: 'auto'});
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('help-modal').classList.remove('show');
+});
+
+// ---- Validation -------------------------------------------------------
+// Two kinds of check, reported separately:
+//  schema    - structure this explorer expects from core-05 (not the official validator)
+//  heuristic - pattern checks that can miss problems and can flag valid content
+function validateVcon(v) {
+  const res = {mode: 'unknown', schema: [], heuristic: [], fatal: false};
+  const S = (ok, msg) => res.schema.push({ok, msg});
+  const H = (ok, msg) => res.heuristic.push({ok, msg});
+  if (!v || typeof v !== 'object' || Array.isArray(v)) {
+    S(false, 'The top level of the file is not a JSON object.');
+    res.fatal = true;
+    return res;
+  }
+  if (v.vcon === undefined && v.ciphertext !== undefined && v.iv !== undefined && v.tag !== undefined) {
+    res.mode = 'encrypted';
+    S(true, 'Encrypted envelope fields are present (ciphertext, iv, tag).');
+    H(true, 'The contents are encrypted, so they are not inspected here.');
+    return res;
+  }
+  res.mode = v.vcon === '0.5.0' ? 'core-05' : 'unknown';
+  S(typeof v.vcon === 'string', typeof v.vcon === 'string' ? `Version field is "${v.vcon}".` : 'The "vcon" version field is missing.');
+  H(res.mode === 'core-05', res.mode === 'core-05'
+    ? 'Version 0.5.0 matches the core-05 shape this explorer uses.'
+    : 'The version is not 0.5.0. The schema checks assume core-05, so the results may not apply.');
+  S(typeof v.uuid === 'string' && v.uuid.length > 0, 'uuid is a non-empty string.');
+  S(typeof v.created_at === 'string' && !isNaN(Date.parse(v.created_at)), 'created_at is a parseable date.');
+  const parties = Array.isArray(v.parties) ? v.parties : null;
+  S(!!parties, 'parties is an array.');
+  const np = parties ? parties.length : 0;
+  const okIdx = i => Number.isInteger(i) && i >= 0 && i < np;
+  const dialog = v.dialog === undefined ? [] : v.dialog;
+  S(Array.isArray(dialog), 'dialog is an array when present.');
+  let badDialog = 0;
+  if (Array.isArray(dialog)) dialog.forEach(d => {
+    if (!d || !['recording', 'text'].includes(d.type) || isNaN(Date.parse(d.start)) || !Array.isArray(d.parties) || !d.parties.every(okIdx)) badDialog++;
+  });
+  S(badDialog === 0, badDialog ? `${badDialog} dialog ${badDialog === 1 ? 'entry has' : 'entries have'} a bad type, start time or party index.`
+    : 'Every dialog entry has a valid type, start time and party indices.');
+  const events = v.events === undefined ? [] : v.events;
+  S(Array.isArray(events), 'events is an array when present.');
+  let badEvents = 0;
+  if (Array.isArray(events)) events.forEach(e => {
+    if (!e || typeof e.type !== 'string' || (e.party !== undefined && !okIdx(e.party))) badEvents++;
+  });
+  S(badEvents === 0, badEvents ? `${badEvents} event ${badEvents === 1 ? 'is' : 'are'} missing a type or name a party outside the list.`
+    : 'Every event has a type and any party index is in range.');
+  const analysis = v.analysis === undefined ? [] : v.analysis;
+  S(Array.isArray(analysis) && analysis.every(a => a && typeof a.type === 'string'), 'analysis, when present, is an array of typed entries.');
+  S(v.attachments === undefined || Array.isArray(v.attachments), 'attachments, when present, is an array.');
+  S(v.sessions === undefined || Array.isArray(v.sessions), 'sessions, when present, is an array.');
+  S(v.extensions === undefined || (Array.isArray(v.extensions) && v.extensions.every(x => typeof x === 'string')), 'extensions, when present, is an array of names.');
+
+  const exts = Array.isArray(v.extensions) ? v.extensions : [];
+  const unknownExt = exts.filter(x => !KNOWN_EXTENSIONS.includes(x));
+  H(unknownExt.length === 0, unknownExt.length ? `Extension names this explorer does not know: ${unknownExt.join(', ')}.`
+    : 'Every extension name is one this explorer knows.');
+  const transfers = (Array.isArray(events) ? events : []).filter(e => e && /transfer/i.test(e.type || '') && e.transfer_target === undefined && e.target_session === undefined);
+  H(transfers.length === 0, transfers.length ? `${transfers.length} transfer ${transfers.length === 1 ? 'event names' : 'events name'} no target.`
+    : 'Transfer events name a target where one is present.');
+  const noContent = (Array.isArray(dialog) ? dialog : []).filter(d => d && !d.body && !d.url && !d.metadata_only && !(d.type === 'recording' && d.filename));
+  H(noContent.length === 0, noContent.length ? `${noContent.length} dialog ${noContent.length === 1 ? 'entry has' : 'entries have'} no body, URL or filename, and is not marked metadata-only.`
+    : 'Every dialog entry has content or is marked metadata-only.');
+  const raw = JSON.stringify(v) || '';
+  const secret = /"(password|passwd|api[_-]?key|client[_-]?secret|access[_-]?token)"\s*:/i.test(raw)
+    || /sk-[A-Za-z0-9]{16,}/.test(raw)
+    || /-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(raw);
+  H(!secret, secret ? 'A credential-like key or string was found. The file stays in this browser, but do not share it.'
+    : 'No credential-like keys or strings were found by pattern.');
+  return res;
+}
+
+function importReportHtml(res, meta) {
+  const modeLabel = {'core-05': 'core-05 shape', unknown: 'unrecognised version', encrypted: 'encrypted envelope'}[res.mode] || 'unknown';
+  const rows = list => list.map(r => `<li class="${r.ok ? 'pass' : 'attn'}"><span class="check-mark">${r.ok ? 'Pass' : 'Needs attention'}</span> ${escapeHtml(r.msg)}</li>`).join('');
+  const schemaOk = !res.fatal && res.schema.every(r => r.ok);
+  const canOpen = schemaOk && res.mode !== 'encrypted' && meta.uuid;
+  let action;
+  if (canOpen) action = `<p><a class="btn primary" href="#/${escapeHtml(meta.uuid)}">Open the conversation</a></p>`;
+  else if (res.mode === 'encrypted') action = '<p class="muted">Encrypted files are reported but not opened.</p>';
+  else action = '<p class="muted">Not opened. Fix the schema items above, or choose a different file.</p>';
+  return `
+    <div class="lcard import-report" aria-live="polite">
+      <h2>${escapeHtml(meta.name)} <span class="muted">(${meta.size ? (meta.size / 1024).toFixed(1) + ' KB, ' : ''}${escapeHtml(modeLabel)})</span></h2>
+      ${meta.note ? `<p class="import-note" role="status">${escapeHtml(meta.note)}</p>` : ''}
+      <h3>Schema check (core-05 shape)</h3>
+      <p class="muted">Checks the structure this explorer expects. It is not the official schema validator.</p>
+      <ul class="check-list">${rows(res.schema)}</ul>
+      <h3>Heuristic checks</h3>
+      <p class="muted">Pattern checks. They can miss problems and can flag valid content.</p>
+      <ul class="check-list">${rows(res.heuristic)}</ul>
+      ${action}
+    </div>`;
+}
+
+function renderImport() {
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <section class="page-head">
+      <div class="crumbs"><a href="#/">Discover</a> / Import</div>
+      <h1>Import a vCon file</h1>
+      <p class="detail-sum">Open a vCon JSON file from your computer to inspect it here.</p>
+    </section>
+    <div class="lcard">
+      <p class="import-privacy">The file is read by your browser only. Nothing is uploaded or sent anywhere. Imported files stay in memory on this page and are cleared when you reload. Files over 5 MB are not read.</p>
+      <div class="dropzone" id="import-drop">
+        <label class="btn primary" for="import-file">Choose a .json file</label>
+        <input id="import-file" type="file" accept=".json,application/json" class="sr-only">
+        <p class="muted">or drop a file here</p>
+      </div>
+      <div id="import-result" class="import-result"></div>
+    </div>`;
+  const input = document.getElementById('import-file');
+  const drop = document.getElementById('import-drop');
+  input.addEventListener('change', () => handleImportFile(input.files && input.files[0]));
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', e => {
+    e.preventDefault();
+    drop.classList.remove('over');
+    handleImportFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
+  });
+  if (STATE.imported) {
+    document.getElementById('import-result').innerHTML = `<p class="muted">Currently open: <a href="#/${escapeHtml(STATE.imported.uuid)}">${escapeHtml(STATE.imported.__importName)}</a></p>`;
+  }
+}
+
+function handleImportFile(file) {
+  const area = document.getElementById('import-result');
+  if (!area || !file) return;
+  const meta = {name: file.name, size: file.size, uuid: null, note: ''};
+  if (file.size > IMPORT_MAX_BYTES) {
+    area.innerHTML = importReportHtml({mode: 'unknown', schema: [{ok: false, msg: 'The file is larger than 5 MB and was not read.'}], heuristic: [], fatal: true}, meta);
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    let v;
+    try { v = JSON.parse(String(reader.result)); }
+    catch (e) {
+      area.innerHTML = importReportHtml({mode: 'unknown', schema: [{ok: false, msg: 'The file is not valid JSON.'}], heuristic: [], fatal: true}, meta);
+      return;
+    }
+    const res = validateVcon(v);
+    meta.uuid = (v && typeof v.uuid === 'string') ? v.uuid : null;
+    const schemaOk = !res.fatal && res.schema.every(r => r.ok);
+    if (schemaOk && res.mode !== 'encrypted') {
+      const existing = STATE.byUuid.get(v.uuid);
+      if (existing && !existing.__imported) {
+        meta.note = 'This uuid matches a sample in the explorer, so it is not replaced. Import a copy with a new uuid to view it here.';
+        area.innerHTML = importReportHtml(res, {...meta, uuid: null});
+        return;
+      }
+      v.__imported = true;
+      v.__file = 'local-import';
+      v.__importName = file.name;
+      v.dialog = Array.isArray(v.dialog) ? v.dialog : [];
+      v.analysis = Array.isArray(v.analysis) ? v.analysis : [];
+      v.attachments = Array.isArray(v.attachments) ? v.attachments : [];
+      v.events = Array.isArray(v.events) ? v.events : [];
+      v.sessions = Array.isArray(v.sessions) ? v.sessions : [];
+      v.extensions = Array.isArray(v.extensions) ? v.extensions : [];
+      STATE.byUuid.set(v.uuid, v);
+      STATE.imported = v;
+    }
+    area.innerHTML = importReportHtml(res, meta);
+  };
+  reader.onerror = () => { area.innerHTML = importReportHtml({mode: 'unknown', schema: [{ok: false, msg: 'The file could not be read.'}], heuristic: [], fatal: true}, meta); };
+  reader.readAsText(file);
+}
+
+function importBannerHtml(v) {
+  return `<div class="import-banner" role="note"><strong>Local file, not published.</strong> ${escapeHtml(v.__importName)} was read in this browser and was not uploaded. It is cleared when you reload. <a href="#/import">Back to import</a></div>`;
+}
+
 function mkChart(ctx, cfg) {
+  applyChartTheme();
   if (ctx && ctx.id) CHART_CFGS[ctx.id] = cfg;
   return new Chart(ctx, cfg);
 }
@@ -3302,81 +4594,439 @@ function renderAgentTrace(v) {
     </div>`;
 }
 
+//---------------- Detail views: Timeline, Structure and JSON (Phase 2) ------------
+const DETAIL_VIEWS = ['timeline', 'structure', 'json'];
+let TL_TIMER = null;
+STATE.tl = {idx: null, playing: false, speed: 1, n: 0};
+STATE.jsonPath = [];
+STATE.jsonQuery = '';
+
+// Plain-English notes for top-level vCon keys. The draft names are the references, not section numbers.
+const OBJECT_NOTES = {
+  vcon:        ['Version of the vCon data model this record follows.', 'draft-ietf-vcon-vcon-core-05'],
+  uuid:        ['Unique identifier for this conversation container.', 'draft-ietf-vcon-vcon-core-05'],
+  created_at:  ['When the container was created.', 'draft-ietf-vcon-vcon-core-05'],
+  subject:     ['A short human-readable subject line.', 'draft-ietf-vcon-vcon-core-05'],
+  parties:     ['Participants. Other objects refer to them by zero-based index.', 'draft-ietf-vcon-vcon-core-05'],
+  sessions:    ['Session objects: groups of parties and dialogs that interacted together.', 'draft-ietf-vcon-vcon-core-05'],
+  dialog:      ['Media or message segments. Each names the parties it involves by index.', 'draft-ietf-vcon-vcon-core-05'],
+  events:      ['Timestamped things that happened: joins, holds, transfers, tool calls and system events.', 'draft-ietf-vcon-vcon-core-05'],
+  analysis:    ['Derived records about the conversation: transcripts, summaries and measurements.', 'draft-ietf-vcon-vcon-core-05'],
+  attachments: ['Additional material associated with the conversation.', 'draft-ietf-vcon-vcon-core-05'],
+  extensions:  ['Extension identifiers this record uses.', 'draft-ietf-vcon-vcon-core-05'],
+  critical:    ['Extensions a reader must understand before it can process the record.', 'draft-ietf-vcon-vcon-core-05'],
+  group:       ['References to related vCons.', 'draft-ietf-vcon-vcon-core-05'],
+};
+
+function timeOf(x) { const t = Date.parse(x); return isNaN(t) ? null : t; }
+function mmss(sec) {
+  sec = Math.max(0, Math.round(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  const p = n => String(n).padStart(2, '0');
+  return h ? `${h}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
+}
+function tlPartyName(v, idx) {
+  if (idx == null) return '—';
+  const p = (v.parties || [])[idx];
+  return p ? (p.name || p.tel || p.mailto || 'party ' + idx) : 'party ' + idx;
+}
+function isAiParty(v, idx) { return !!((v.parties || [])[idx] || {}).agent_meta; }
+function partiesOf(list) { return Array.isArray(list) ? list : (list == null ? [] : [list]); }
+function jsonBlock(x) {
+  const s = typeof x === 'string' ? x : JSON.stringify(x, null, 2);
+  return `<pre class="tl-pre">${escapeHtml(s)}</pre>`;
+}
+function channelWord(d) {
+  const c = classifyChannel(d);
+  return CHANNEL_LABEL[c] || c;
+}
+
+// Builds the timeline from the record. Timed items are placed by their recorded time; nothing is invented.
+function timelineEntries(v) {
+  const dialogs = v.dialog || [];
+  const events = v.events || [];
+  const starts = [...dialogs.map(d => timeOf(d.start)), ...events.map(e => timeOf(e.time))].filter(x => x != null);
+  const t0 = starts.length ? Math.min(...starts) : timeOf(v.created_at);
+  const timed = [], post = [];
+  const toolResults = {};
+  for (const e of events) if (e.type === 'tool-result' && e.call_id) toolResults[e.call_id] = e;
+  const used = new Set();
+
+  dialogs.forEach((d, i) => {
+    const who = partiesOf(d.parties).map(p => tlPartyName(v, p)).join(', ');
+    const ai = partiesOf(d.parties).some(p => isAiParty(v, p));
+    let body;
+    if (d.type === 'recording') {
+      const meta = d.metadata_only ? ' · metadata only, no recording retained' : '';
+      body = `<div class="tl-title"><span class="tl-tag">${escapeHtml(channelWord(d))}</span> Recording${d.duration ? ' · ' + mmss(Number(d.duration)) : ''}${escapeHtml(meta)}</div>
+              <div class="tl-sub">${escapeHtml(who)}${d.disposition ? ' · ' + escapeHtml(d.disposition) : ''}</div>`;
+    } else {
+      const text = typeof d.body === 'string' ? d.body : '';
+      const short = text.length > 220 ? text.slice(0, 220) + '…' : text;
+      body = `<div class="tl-title"><span class="tl-tag">${escapeHtml(channelWord(d))}</span> ${escapeHtml(who)}</div>
+              ${text ? (text.length > 220
+                ? `<details class="tl-more"><summary>${escapeHtml(short)}</summary>${jsonBlock(text)}</details>`
+                : `<div class="tl-msg">${escapeHtml(text)}</div>`) : '<div class="tl-sub">No message text recorded.</div>'}`;
+    }
+    const t = timeOf(d.start);
+    const entry = {time: t, kind: 'dialog', ai, html: body, dialog: i};
+    (t == null ? post : timed).push(entry);
+  });
+
+  events.forEach((e, i) => {
+    const t = timeOf(e.time);
+    const who = e.party != null ? tlPartyName(v, Number(e.party)) : '';
+    const ai = e.party != null && isAiParty(v, Number(e.party));
+    const sess = partiesOf(e.sessions).map(s => 's' + s).join(', ');
+    let html = '', kind = 'event';
+    switch (e.type) {
+      case 'tool-call': {
+        kind = 'tool';
+        const r = e.call_id ? toolResults[e.call_id] : null;
+        if (r) used.add(r);
+        const ok = r ? !r.is_error : null;
+        const state = r == null ? '<span class="tl-warn">No result recorded</span>'
+                     : ok ? '<span class="tl-ok">Completed</span>' : '<span class="tl-err">Failed</span>';
+        html = `<details class="tl-tool"><summary><span class="tl-tag">Tool call</span> <strong>${escapeHtml(e.tool_name || 'tool')}</strong> · ${state}${r && r.status ? ' · ' + escapeHtml(r.status) : ''}</summary>
+                <div class="tl-sub">${escapeHtml(who)}${sess ? ' · ' + escapeHtml(sess) : ''}</div>
+                <div class="tl-label">Input</div>${jsonBlock(e.input ?? {})}
+                ${r ? `<div class="tl-label">Result</div>${jsonBlock(r.output ?? {})}` : ''}</details>`;
+        break;
+      }
+      case 'tool-result':
+        if (used.has(e)) return;
+        kind = 'tool';
+        html = `<div class="tl-title"><span class="tl-tag">Tool result</span> ${e.is_error ? '<span class="tl-err">Failed</span>' : '<span class="tl-ok">Completed</span>'}</div>
+                <div class="tl-sub">${escapeHtml(who)}${e.call_id ? ' · call ' + escapeHtml(e.call_id) : ''}</div>${jsonBlock(e.output ?? {})}`;
+        break;
+      case 'reasoning':
+        kind = 'reasoning';
+        html = e.content != null && !e.encrypted
+          ? `<div class="tl-title"><span class="tl-tag">Reasoning</span> ${e.subject ? escapeHtml(e.subject) : ''}</div><div class="tl-msg">${escapeHtml(typeof e.content === 'string' ? e.content : JSON.stringify(e.content))}</div>`
+          : `<div class="tl-title"><span class="tl-tag">Reasoning</span> <span class="muted">Recorded, but its content is withheld${e.encrypted ? ' (encrypted)' : ''}.</span></div>`;
+        break;
+      case 'system-event':
+        kind = 'system';
+        html = `<div class="tl-title"><span class="tl-tag">System event</span> ${escapeHtml(e.event_type || '')}</div>${e.data ? jsonBlock(e.data) : ''}`;
+        break;
+      case 'blind-transfer':
+      case 'consultative-transfer':
+      case 'consultation-start':
+      case 'transfer-abandoned': {
+        kind = 'transfer';
+        const label = {'blind-transfer': 'Blind transfer', 'consultative-transfer': 'Consultative transfer',
+                       'consultation-start': 'Consultation started', 'transfer-abandoned': 'Transfer abandoned'}[e.type];
+        const tr = e.transferee != null ? tlPartyName(v, Number(e.transferee)) : null;
+        const tt = e.transfer_target != null ? tlPartyName(v, Number(e.transfer_target)) : null;
+        html = `<div class="tl-title"><span class="tl-tag tl-tag-tr">${label}</span> ${tr ? escapeHtml(tr) + ' ' : ''}${tt ? '→ ' + escapeHtml(tt) : ''}</div>
+                <div class="tl-sub">${escapeHtml(who)}${e.target_session != null ? ' · to s' + escapeHtml(String(e.target_session)) : ''}${sess ? ' · from ' + escapeHtml(sess) : ''}</div>`;
+        break;
+      }
+      case 'join':
+      case 'drop':
+      case 'hold':
+      case 'unhold':
+      case 'mute':
+      case 'unmute': {
+        kind = 'party';
+        const verb = {join: 'joined', drop: 'left', hold: 'was put on hold', unhold: 'resumed', mute: 'was muted', unmute: 'was unmuted'}[e.type];
+        html = `<div class="tl-title"><span class="tl-tag">${escapeHtml(e.type)}</span> ${escapeHtml(who)} ${verb}</div>
+                <div class="tl-sub">${sess ? escapeHtml(sess) : ''}</div>`;
+        break;
+      }
+      default:
+        html = `<div class="tl-title"><span class="tl-tag">${escapeHtml(e.type || 'event')}</span> ${escapeHtml(who)}</div>${jsonBlock(e)}`;
+    }
+    const entry = {time: t, kind, ai, html};
+    (t == null ? post : timed).push(entry);
+  });
+
+  timed.sort((a, b) => a.time - b.time);
+  const analysisItems = (v.analysis || []).map((a, i) => {
+    const isScitt = a.type === 'scitt_receipts';
+    const isRed = a.type === 'redaction_log';
+    const label = isScitt ? 'SCITT receipt reference' : isRed ? 'Redaction log' : (a.type || 'analysis');
+    const note = isScitt ? '<div class="tl-sub">A reference to a receipt. Presence is not cryptographic verification.</div>' : '';
+    return {time: null, kind: 'analysis', ai: false, html: `<div class="tl-title"><span class="tl-tag tl-tag-an">${escapeHtml(label)}</span> ${escapeHtml(a.vendor || '')}${a.product ? ' · ' + escapeHtml(a.product) : ''}</div>${note}`};
+  });
+  const attachmentItems = (v.attachments || []).map(a => ({time: null, kind: 'attachment', ai: false,
+    html: `<div class="tl-title"><span class="tl-tag tl-tag-an">${escapeHtml(a.purpose || 'attachment')}</span> ${escapeHtml(a.filename || a.mediatype || '')}</div>`}));
+  post.push(...analysisItems, ...attachmentItems);
+  return {timed, post, t0};
+}
+
+function tlItemHtml(e, i, t0) {
+  const rel = e.time != null && t0 != null ? mmss((e.time - t0) / 1000) : '—';
+  const abs = e.time != null ? new Date(e.time).toLocaleString() : 'no time recorded';
+  return `<li class="tl-item tl-${e.kind}${e.ai ? ' tl-ai' : ' tl-human'}" data-i="${i}">
+    <time class="tl-time" title="${escapeHtml(abs)}">${rel}</time>
+    <div class="tl-body">${e.html}</div>
+  </li>`;
+}
+
+function timelineHtml(v) {
+  const {timed, post, t0} = timelineEntries(v);
+  STATE.tl.n = timed.length;
+  const legend = `<div class="tl-legend"><span class="tl-swatch tl-human-sw"></span> Human <span class="tl-swatch tl-ai-sw"></span> AI agent</div>`;
+  const controls = timed.length ? `
+    <div class="tl-controls" role="group" aria-label="Replay controls">
+      <button type="button" data-tl="toggle" aria-pressed="false">▶ Replay</button>
+      <button type="button" data-tl="restart">↺ Restart</button>
+      <label class="tl-speed">Speed
+        <select data-tl="speed">${[1, 2, 4, 8].map(s => `<option value="${s}"${s === STATE.tl.speed ? ' selected' : ''}>${s}×</option>`).join('')}</select>
+      </label>
+      <label class="tl-scrub"><span class="sr-only">Replay position</span>
+        <input type="range" min="0" max="${Math.max(0, timed.length - 1)}" value="${Math.max(0, timed.length - 1)}" data-tl="scrub"></label>
+      <span class="tl-now" id="tl-now" aria-live="polite">Showing all ${timed.length} timed entries</span>
+    </div>` : '';
+  const timedHtml = timed.map((e, i) => tlItemHtml(e, i, t0)).join('');
+  const postHtml = post.map((e, i) => tlItemHtml(e, 'p' + i, t0)).join('');
+  return `
+    <section class="section tl" aria-label="Conversation timeline">
+      <p class="section-note">Timed entries are placed by their recorded times, measured from the first recorded moment (+mm:ss). Hover a time to see the full timestamp.</p>
+      ${legend}
+      ${controls}
+      ${timed.length ? `<ol class="tl-list" id="tl-list">${timedHtml}</ol>` : '<div class="muted">No timed entries in this record.</div>'}
+      ${post.length ? `<h3 class="tl-divider">After the conversation, or with no recorded time</h3><ol class="tl-list tl-post">${postHtml}</ol>` : ''}
+    </section>`;
+}
+
+// Replay: reveals timed entries in order. Future entries are dimmed rather than removed, so the layout stays still.
+function tlPaint() {
+  const n = STATE.tl.n;
+  const idx = STATE.tl.idx;
+  document.querySelectorAll('#tl-list .tl-item').forEach(li => {
+    const i = Number(li.dataset.i);
+    li.classList.toggle('tl-future', idx != null && i > idx);
+    li.classList.toggle('tl-current', idx != null && i === idx);
+  });
+  const range = document.querySelector('[data-tl="scrub"]');
+  if (range && idx != null) range.value = String(idx);
+  const now = document.getElementById('tl-now');
+  if (now) now.textContent = idx == null ? `Showing all ${n} timed entries` : `Showing ${idx + 1} of ${n} timed entries`;
+  const btn = document.querySelector('[data-tl="toggle"]');
+  if (btn) { btn.textContent = STATE.tl.playing ? '❚❚ Pause' : '▶ Replay'; btn.setAttribute('aria-pressed', String(STATE.tl.playing)); }
+}
+function tlStop() {
+  if (TL_TIMER) clearInterval(TL_TIMER);
+  TL_TIMER = null;
+  STATE.tl.playing = false;
+}
+function tlStart() {
+  const n = STATE.tl.n;
+  if (!n) return;
+  if (STATE.tl.idx == null || STATE.tl.idx >= n - 1) STATE.tl.idx = 0;
+  STATE.tl.playing = true;
+  tlPaint();
+  TL_TIMER = setInterval(() => {
+    if (STATE.tl.idx >= n - 1) { tlStop(); tlPaint(); return; }
+    STATE.tl.idx++;
+    tlPaint();
+  }, 900 / STATE.tl.speed);
+}
+
+// Structure view: a session topology, then the existing renderers (parties, dialogs, agent trace, analysis, attachments).
+function sessionTopologyHtml(v) {
+  const sess = (v.sessions || []).map((s, i) => ({s, i}))
+    .sort((a, b) => (timeOf(a.s.start) || 0) - (timeOf(b.s.start) || 0) || a.i - b.i);
+  if (sess.length < 2) return '<div class="muted">One session, so there is no session-to-session flow to draw.</div>';
+  const NW = 190, NH = 96, GAP = 70, PAD = 12;
+  const W = PAD * 2 + sess.length * NW + (sess.length - 1) * GAP, H = NH + PAD * 2 + 28;
+  const x = k => PAD + k * (NW + GAP);
+  const nodes = sess.map((o, k) => {
+    const s = o.s;
+    const names = partiesOf(s.parties).slice(0, 2).map(p => tlPartyName(v, p)).join(', ') + (partiesOf(s.parties).length > 2 ? ' +' + (partiesOf(s.parties).length - 2) : '');
+    const kids = partiesOf(s.sessions).length ? 'child sessions: ' + partiesOf(s.sessions).map(c => 's' + c).join(', ') : '';
+    const t = timeOf(s.start);
+    const when = t != null ? new Date(t).toLocaleTimeString() : 'no start time';
+    return `<g class="tp-node" tabindex="0" aria-label="Session ${o.i}: ${escapeHtml(names)}">
+      <rect x="${x(k)}" y="${PAD + 28}" width="${NW}" height="${NH}" rx="10"/>
+      <text x="${x(k) + 10}" y="${PAD + 46}" class="tp-h">s${o.i}${s.format ? ' · ' + escapeHtml(s.format) : ''}</text>
+      <text x="${x(k) + 10}" y="${PAD + 62}" class="tp-t">${escapeHtml(names)}</text>
+      <text x="${x(k) + 10}" y="${PAD + 78}" class="tp-t">${escapeHtml(when)}${s.duration ? ' · ' + mmss(Number(s.duration)) : ''}</text>
+      <text x="${x(k) + 10}" y="${PAD + 94}" class="tp-t">${escapeHtml(kids || (partiesOf(s.dialog).length + ' dialog' + (partiesOf(s.dialog).length === 1 ? '' : 's')))}</text>
+    </g>`;
+  });
+  const edges = [];
+  for (let k = 0; k < sess.length - 1; k++) {
+    const nextIdx = sess[k + 1].i;
+    const evs = (v.events || []).filter(e => /transfer|consultation/.test(e.type || '') && (String(e.target_session) === String(nextIdx) || partiesOf(e.sessions).includes(sess[k].i) && e.target_session == null));
+    const label = evs.length ? [...new Set(evs.map(e => e.type))].join(', ') : 'continues';
+    const x1 = x(k) + NW, x2 = x(k + 1), y = PAD + 28 + NH / 2;
+    edges.push(`<g class="tp-edge"><line x1="${x1 + 4}" y1="${y}" x2="${x2 - 8}" y2="${y}" marker-end="url(#tp-arrow)"/>
+      <text x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle" class="tp-e">${escapeHtml(label)}</text></g>`);
+  }
+  return `<div class="tp-wrap"><svg viewBox="0 0 ${W} ${H}" class="tp" role="img" aria-label="Sessions in order of start time with the transitions recorded between them">
+    <defs><marker id="tp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1072BA"/></marker></defs>
+    ${edges.join('')}${nodes.join('')}</svg></div>
+    <p class="section-note">Sessions are ordered by start time. Labels on the arrows come from the transfer or consultation events the record contains; where none is recorded the arrow is labelled "continues".</p>`;
+}
+function structureHtml(v) {
+  const dialogsHtml = (v.dialog || []).map((d, i) => renderDialog(d, i, v)).join('');
+  const analysisHtml = (v.analysis || []).map((a, i) => renderAnalysis(a, i, v)).join('') ||
+                       '<div class="muted">No analysis records.</div>';
+  const attHtml = (v.attachments || []).map((a, i) => renderAttachment(a, i, v)).join('') ||
+                  '<div class="muted">No attachments.</div>';
+  const partiesHtml = (v.parties || []).map(renderParty).join('');
+  const groupHtml = (v.group || []).length ? `
+    <div class="section"><h2>Linked vCons (group)</h2>
+      <ul class="plain-list">${(v.group).map(g => {
+        const linked = STATE.byUuid.get(g.uuid);
+        return linked ? `<li><a href="#/${g.uuid}">${escapeHtml(displayTitle(linked))}</a></li>`
+                      : `<li><span class="muted">${escapeHtml(g.uuid)} (not in this corpus)</span></li>`;
+      }).join('')}</ul></div>` : '';
+  return `
+    <div class="section"><h2>Sessions</h2>${sessionTopologyHtml(v)}</div>
+    <div class="section"><h2>Parties (${(v.parties || []).length})</h2><div class="party-grid">${partiesHtml}</div></div>
+    <div class="section"><h2>Dialogs (${(v.dialog || []).length})</h2>${dialogsHtml}</div>
+    ${renderAgentTrace(v)}
+    <div class="section"><h2>Analysis (${(v.analysis || []).length})</h2>${analysisHtml}</div>
+    <div class="section"><h2>Attachments (${(v.attachments || []).length})</h2>${attHtml}</div>
+    ${groupHtml}`;
+}
+
+// JSON view: a visual inspector. Left: the object tree (zero-based indexes shown). Right: the selected object.
+function jsonClean(v) {
+  return JSON.parse(JSON.stringify(v, (k, val) => (typeof k === 'string' && k.startsWith('__')) ? undefined : val));
+}
+function jsonAt(obj, path) { return path.reduce((o, k) => (o == null ? undefined : o[k]), obj); }
+function jsonPathLabel(path) {
+  return '$' + path.map(k => typeof k === 'number' ? `[${k}]` : /^[A-Za-z_][A-Za-z0-9_]*$/.test(k) ? '.' + k : `["${k}"]`).join('');
+}
+function jsonPreview(x) {
+  if (x === null) return 'null';
+  if (typeof x === 'string') return '"' + (x.length > 60 ? x.slice(0, 60) + '…' : x) + '"';
+  if (typeof x === 'object') return '';
+  return String(x);
+}
+function jtreeHtml(node, path, depth, label) {
+  const pickAttr = escapeHtml(JSON.stringify(path));
+  const isObj = node !== null && typeof node === 'object';
+  const btn = `<button type="button" class="jt-pick" data-jpath="${pickAttr}">${escapeHtml(label)}</button>`;
+  if (!isObj) return `<div class="jt-leaf">${btn} <span class="jt-val">${escapeHtml(jsonPreview(node))}</span></div>`;
+  const entries = Array.isArray(node) ? node.map((x, i) => [i, x]) : Object.entries(node);
+  const desc = Array.isArray(node) ? `array, ${node.length} item${node.length === 1 ? '' : 's'}` : `object, ${entries.length} key${entries.length === 1 ? '' : 's'}`;
+  return `<details class="jt"${depth < 1 ? ' open' : ''}><summary>${btn} <span class="muted">${desc}</span></summary>
+    <div class="jt-kids">${entries.map(([k, x]) => jtreeHtml(x, [...path, k], depth + 1, Array.isArray(node) ? `[${k}]` : k)).join('')}</div></details>`;
+}
+function jsonHighlight(text) {
+  const re = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(text))) {
+    out += escapeHtml(text.slice(last, m.index));
+    const tok = m[0];
+    if (m[1]) out += (m[2] ? `<span class="jk">${escapeHtml(m[1])}</span>${escapeHtml(m[2])}` : `<span class="js">${escapeHtml(tok)}</span>`);
+    else if (m[3]) out += `<span class="jb">${escapeHtml(tok)}</span>`;
+    else out += `<span class="jn">${escapeHtml(tok)}</span>`;
+    last = m.index + tok.length;
+  }
+  return out + escapeHtml(text.slice(last));
+}
+function jsonPaneHtml() {
+  const path = STATE.jsonPath || [];
+  const val = jsonAt(STATE.jsonClean, path);
+  const top = path.length ? path[0] : null;
+  const note = path.length === 0 ? 'The whole vCon record.'
+    : (path.length === 1 && OBJECT_NOTES[top]) ? OBJECT_NOTES[top][0] + ` (${OBJECT_NOTES[top][1]})`
+    : typeof path[path.length - 1] === 'number' ? `Item ${path[path.length - 1]} in ${jsonPathLabel(path.slice(0, -1))} (zero-based index).`
+    : (OBJECT_NOTES[top] ? OBJECT_NOTES[top][0] + ` (${OBJECT_NOTES[top][1]})` : 'A field in the record.');
+  const text = val === undefined ? 'Nothing at this path.' : JSON.stringify(val, null, 2);
+  return `<div class="ji-path"><code>${escapeHtml(jsonPathLabel(path))}</code></div>
+    <div class="ji-note">${escapeHtml(note)}</div>
+    <div class="ji-actions"><button type="button" data-ji="copy-sel">Copy selected</button></div>
+    <pre class="ji-code">${jsonHighlight(text)}</pre>`;
+}
+function jsonSearchHits(q) {
+  const out = [];
+  const needle = q.toLowerCase();
+  const walk = (node, path) => {
+    if (out.length >= 200) return;
+    if (node !== null && typeof node === 'object') {
+      for (const k of Object.keys(node)) {
+        const kk = Array.isArray(node) ? Number(k) : k;
+        const child = node[k];
+        const keyHit = String(kk).toLowerCase().includes(needle);
+        const valHit = child === null || typeof child !== 'object' ? String(child).toLowerCase().includes(needle) : false;
+        if (keyHit || valHit) out.push({path: [...path, kk], preview: typeof child === 'object' ? '' : String(child)});
+        walk(child, [...path, kk]);
+      }
+    }
+  };
+  walk(STATE.jsonClean, []);
+  return out;
+}
+function jsonInspectorHtml(v) {
+  STATE.jsonClean = jsonClean(v);
+  const tree = jtreeHtml(STATE.jsonClean, [], 0, 'vCon');
+  return `
+    <section class="ji" aria-label="vCon JSON inspector">
+      <div class="ji-toolbar">
+        <label class="ji-search"><span>Search keys and values</span>
+          <input type="search" id="ji-q" value="${escapeHtml(STATE.jsonQuery)}" placeholder="for example: analysis, tool_name, scitt"></label>
+        <button type="button" class="ji-btn" data-ji="copy-all">Copy complete vCon</button>
+        <button type="button" class="ji-btn" data-ji="download">Download vCon JSON</button>
+      </div>
+      <div class="ji-split">
+        <div class="ji-tree" role="tree" aria-label="Object tree">
+          ${tree}
+          <div id="ji-hits"></div>
+        </div>
+        <div class="ji-pane" id="ji-pane" aria-live="polite">${jsonPaneHtml()}</div>
+      </div>
+      <p class="muted ji-foot">Indexes are zero-based, so dialog[0] is the first dialog. Private fields that start with two underscores belong to this viewer and are not shown.</p>
+    </section>`;
+}
+function jsonHitsHtml() {
+  const q = STATE.jsonQuery.trim();
+  const box = document.getElementById('ji-hits');
+  if (!box) return;
+  if (!q) { box.innerHTML = ''; return; }
+  const hits = jsonSearchHits(q);
+  box.innerHTML = `<div class="ji-hits-head">${hits.length}${hits.length >= 200 ? '+' : ''} match${hits.length === 1 ? '' : 'es'}</div>` +
+    hits.map(h => `<button type="button" class="jt-pick jt-hit" data-jpath="${escapeHtml(JSON.stringify(h.path))}">${escapeHtml(jsonPathLabel(h.path))}${h.preview ? ' <span class="jt-val">' + escapeHtml(jsonPreview(h.preview)) + '</span>' : ''}</button>`).join('');
+}
+
+// Detail page shell: header, view tabs, then the selected view.
+function detailTabsHtml(v) {
+  const cur = STATE.detailView;
+  const tabs = [['timeline', 'Timeline'], ['structure', 'Structure'], ['json', 'JSON']];
+  return `<nav class="dv-tabs" aria-label="Conversation views">${tabs.map(([k, l]) =>
+    `<a href="#/${escapeHtml(v.uuid)}?view=${k}" role="tab" aria-selected="${cur === k}" class="${cur === k ? 'on' : ''}">${l}</a>`).join('')}</nav>`;
+}
 function renderDetail(v) {
   destroyCharts();
-
-  // Encrypted vCons render a stub detail page — no content visible.
-  if (v.__encrypted) {
-    return renderEncryptedDetail(v);
-  }
-
-  const dialogsHtml = (v.dialog || []).map((d,i) => renderDialog(d,i,v)).join('');
-  const analysisHtml = (v.analysis || []).map((a,i) => renderAnalysis(a,i,v)).join('') ||
-                       '<div class="muted">No analysis records.</div>';
-  const attHtml = (v.attachments || []).map((a,i) => renderAttachment(a,i,v)).join('') ||
-                       '<div class="muted">No attachments.</div>';
-  const partiesHtml = (v.parties || []).map(renderParty).join('');
-  const agentHtml = renderAgentTrace(v);
-
-  const groupHtml = (v.group || []).length ?
-    `<div class="section">
-       <h2>Linked vCons (group)</h2>
-       <ul style="margin-left:18px;font-size:.9rem;line-height:1.7;">
-         ${(v.group).map(g => {
-            const linked = STATE.byUuid.get(g.uuid);
-            if (linked) return `<li><a href="#/${g.uuid}">${escapeHtml(linked.subject || g.uuid)}</a></li>`;
-            return `<li><span class="muted">${escapeHtml(g.uuid)} (not in this corpus)</span></li>`;
-         }).join('')}
-       </ul></div>` : '';
-
+  tlStop();
+  if (v.__encrypted) return renderEncryptedDetail(v);
+  const view = DETAIL_VIEWS.includes(STATE.detailView) ? STATE.detailView : 'timeline';
   const ext = v.extensions || [];
   const stdBadge = !ext.length ? '<span class="badge std">standard</span>' : '';
-
+  const body = view === 'json' ? jsonInspectorHtml(v)
+             : view === 'structure' ? structureHtml(v)
+             : timelineHtml(v);
   APP.innerHTML = `
     <a class="back-link" onclick="history.back()">&larr; Back to all vCons</a>
-
     <div class="detail-header">
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         ${stdBadge}${ext.map(badgeForExt).join('')}
         ${[...vconChannels(v)].map(badgeForChannel).join('')}
       </div>
-      <h1>${escapeHtml(v.subject || '(no subject)')}</h1>
+      <h1>${escapeHtml(displayTitle(v))}</h1>
+      ${displaySummary(v) ? `<p class="detail-sum">${escapeHtml(displaySummary(v))}</p>` : ''}
       <div class="meta-grid">
         <div><span class="key">UUID</span><span class="val" style="font-family:'Roboto Mono',monospace;font-size:.78rem;">${escapeHtml(v.uuid)}</span></div>
         <div><span class="key">Created</span><span class="val">${fmtDate(v.created_at)}</span></div>
         ${v.updated_at ? `<div><span class="key">Updated</span><span class="val">${fmtDate(v.updated_at)}</span></div>` : ''}
         <div><span class="key">vCon ver.</span><span class="val">${escapeHtml(v.vcon || '—')}</span></div>
+        <div><span class="key">Subject</span><span class="val">${escapeHtml(v.subject || '(no subject)')}</span></div>
         <div><span class="key">File</span><span class="val">${escapeHtml(v.__file)}</span></div>
         ${v.critical && v.critical.length ? `<div><span class="key">Critical extensions</span><span class="val">${v.critical.map(escapeHtml).join(', ')}</span></div>` : ''}
       </div>
     </div>
-
-    <div class="section"><h2>Parties (${(v.parties||[]).length})</h2>
-      <div class="party-grid">${partiesHtml}</div></div>
-
-    <div class="section"><h2>Dialogs (${(v.dialog||[]).length})</h2>
-      ${dialogsHtml}</div>
-
-    ${agentHtml}
-
-    <div class="section"><h2>Analysis (${(v.analysis||[]).length})</h2>
-      ${analysisHtml}</div>
-
-    <div class="section"><h2>Attachments (${(v.attachments||[]).length})</h2>
-      ${attHtml}</div>
-
-    ${groupHtml}
-
-    <div class="section">
-      <h2>Raw vCon JSON</h2>
-      <details class="collapsible">
-        <summary>Show raw JSON</summary>
-        <pre class="json-block">${escapeHtml(JSON.stringify(v, (k, val) => (typeof k === 'string' && k.startsWith('__')) ? undefined : val, 2))}</pre>
-      </details>
-    </div>
-  `;
-
-  // Wire up media error handlers (script tags injected via innerHTML don't execute)
+    ${detailTabsHtml(v)}
+    <div id="detail-view">${body}</div>`;
+  wireDetailMedia(v);
+}
+function wireDetailMedia(v) {
   (v.dialog || []).forEach((d, i) => {
     if (d.type !== 'recording') return;
     const m = document.getElementById('media-' + i);
@@ -3384,30 +5034,68 @@ function renderDetail(v) {
     m.addEventListener('error', () => {
       const wrap = document.getElementById('media-wrap-' + i);
       if (!wrap) return;
-      const isVideo = m.dataset.isvideo === '1';
-      const ext = isVideo ? 'mp4' : 'wav';
-      wrap.innerHTML =
-        `<div class="media-unavailable">⚠️ Media unavailable at this URL. Update ` +
-        `<code>dialog[${i}].url</code> in the vCon to point at a real <code>.${ext}</code> asset.</div>` +
-        wrap.innerHTML;
+      const ext = m.dataset.isvideo === '1' ? 'mp4' : 'wav';
+      wrap.innerHTML = `<div class="media-unavailable">⚠️ Media unavailable at this URL. Update ` +
+        `<code>dialog[${i}].url</code> in the vCon to point at a real <code>.${ext}</code> asset.</div>` + wrap.innerHTML;
     });
   });
-
-  // Wire up WTF segment seek handlers
   document.querySelectorAll('.wtf-seg[data-dialog][data-start]').forEach(seg => {
     seg.addEventListener('click', () => {
       const dIdx = seg.dataset.dialog;
       if (dIdx === '') return;
-      const start = parseFloat(seg.dataset.start);
       const m = document.getElementById('media-' + dIdx);
-      if (m) {
-        m.currentTime = start;
-        m.play().catch(()=>{});
-        m.scrollIntoView({behavior:'smooth', block:'center'});
-      }
+      if (m) { m.currentTime = parseFloat(seg.dataset.start); m.play().catch(() => {}); m.scrollIntoView({behavior: 'smooth', block: 'center'}); }
     });
   });
 }
+
+// Delegated handlers for the detail views (timeline replay, JSON inspector).
+function onDetailClick(e) {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const tl = t.closest('[data-tl]');
+  if (tl) {
+    const a = tl.dataset.tl;
+    if (a === 'toggle') { STATE.tl.playing ? tlStop() : tlStart(); tlPaint(); }
+    if (a === 'restart') { tlStop(); STATE.tl.idx = 0; tlStart(); }
+    return;
+  }
+  const pick = t.closest('[data-jpath]');
+  if (pick) {
+    e.preventDefault();
+    STATE.jsonPath = JSON.parse(pick.dataset.jpath);
+    const pane = document.getElementById('ji-pane');
+    if (pane) pane.innerHTML = jsonPaneHtml();
+    return;
+  }
+  const ji = t.closest('[data-ji]');
+  if (ji && STATE.jsonClean) {
+    const a = ji.dataset.ji;
+    if (a === 'copy-all') copyText(JSON.stringify(STATE.jsonClean, null, 2));
+    if (a === 'copy-sel') copyText(JSON.stringify(jsonAt(STATE.jsonClean, STATE.jsonPath) ?? null, null, 2));
+    if (a === 'download') saveBlob((STATE.jsonClean.uuid || 'vcon') + '.json',
+      new Blob([JSON.stringify(STATE.jsonClean, null, 2)], {type: 'application/json'}));
+  }
+}
+function onDetailInput(e) {
+  const t = e.target;
+  if (t && t.id === 'ji-q') { STATE.jsonQuery = t.value; jsonHitsHtml(); }
+  if (t && t.dataset && t.dataset.tl === 'scrub') {
+    tlStop();
+    STATE.tl.idx = Number(t.value);
+    tlPaint();
+  }
+}
+function onDetailChange(e) {
+  const t = e.target;
+  if (t && t.dataset && t.dataset.tl === 'speed') {
+    STATE.tl.speed = Number(t.value);
+    if (STATE.tl.playing) { tlStop(); tlStart(); }
+  }
+}
+document.addEventListener('click', onDetailClick);
+document.addEventListener('input', onDetailInput);
+document.addEventListener('change', onDetailChange);
 
 function renderEncryptedDetail(v) {
   const j = v.__jwe || {};
