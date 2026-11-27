@@ -1697,23 +1697,27 @@ function drawAiTokensChart(id, vcons) {
   const ctx = document.getElementById(id);
   const ai = vcons.filter(isAiVcon);
   if (!ai.length) return emptyChart(ctx, 'No ai_agent vCons yet.');
-  const labels = ai.map(shortLabel);
+  // Horizontal bars with short labels (no rotated text); cost shown in the tooltip.
+  const short = v => { const s = shortLabel(v); return s.length > 22 ? s.slice(0, 21) + '…' : s; };
+  const labels = ai.map(short);
   const tokens = ai.map(v => (v.dialog || []).reduce((t, d) => t + aiTokensOf(d), 0));
-  const cost   = ai.map(v => +(v.dialog || []).reduce((t, d) => t + (d.token_usage?.cost || 0), 0).toFixed(4));
+  const cost   = ai.map(v => (v.dialog || []).reduce((t, d) => t + (d.token_usage?.cost || 0), 0));
   STATE.charts.aiTokens = mkChart(ctx, {
     type: 'bar',
     data: {labels, datasets: [
-      {label:'Tokens', data: tokens, backgroundColor: PALETTE[0], borderRadius: 4, yAxisID: 'y'},
-      {type:'line', label:'Cost', data: cost, borderColor: PALETTE[3], backgroundColor: PALETTE[3],
-        pointRadius: 4, tension: .2, yAxisID: 'y2'},
+      {label:'Tokens', data: tokens, backgroundColor: PALETTE[0], borderRadius: 4},
     ]},
     options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: {legend: {position: 'bottom', labels: {color: '#5a646a'}}},
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+      plugins: {
+        legend: {display: false},
+        tooltip: {callbacks: {
+          afterLabel: (ctx2) => `cost: $${(cost[ctx2.dataIndex] || 0).toFixed(4)}`,
+        }},
+      },
       scales: {
-        x:  {ticks: {color: '#5a646a', maxRotation: 60, minRotation: 30, autoSkip: false}},
-        y:  {beginAtZero: true, title: {display: true, text: 'tokens'}},
-        y2: {beginAtZero: true, position: 'right', grid: {drawOnChartArea: false}, title: {display: true, text: 'cost'}},
+        x: {beginAtZero: true, ticks: {color: '#5a646a', callback: v => Number(v).toLocaleString()}},
+        y: {ticks: {color: '#17477e', autoSkip: false}},
       },
     },
   });
