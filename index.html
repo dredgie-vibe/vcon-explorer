@@ -1100,6 +1100,8 @@ function vconMatchesFilters(v) {
     let ok = false;
     for (const want of f.extension) {
       if (want === 'Standard' && ext.length === 0) { ok = true; break; }
+      // SCITT receipts: vCons carrying a scitt_receipts analysis record
+      if (want === 'SCITT' && (v.analysis || []).some(a => a.type === 'scitt_receipts')) { ok = true; break; }
       const aliases = EXT_ALIASES[want] || [want];
       if (aliases.some(a => ext.includes(a))) { ok = true; break; }
     }
@@ -1270,6 +1272,7 @@ function renderList() {
         <div class="pill-group" id="pg-ext">
           ${pillHtml('extension','__all__','Any')}
           ${['Standard','CC','WTF','Consent','SIP','Lifecycle','ai_agent'].map(e => pillHtml('extension',e,e)).join('')}
+          ${pillHtml('extension','SCITT','SCITT receipts')}
         </div>
       </div>
       <div class="field" style="grid-column: span 2; min-width:0;">
