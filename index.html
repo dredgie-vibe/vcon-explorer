@@ -695,6 +695,20 @@
     .chart-card .chart-wrap[style] { height: 140px !important; min-height: 0 !important; }
     @media (max-width: 640px) { .chart-card .chart-wrap, .chart-card .chart-wrap[style] { height: 150px !important; } }
 
+    /* AI agent panel: a distinct tinted area for everything ai_agent related */
+    .ai-panel {
+      margin-top: 28px; padding: 18px 18px 6px;
+      background: linear-gradient(180deg, #eaf4fb 0%, #f7fbfe 100%);
+      border: 1px solid #b9e0f7; border-left: 6px solid var(--navy);
+      border-radius: 0 16px 0 16px;
+    }
+    .ai-panel-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
+    .ai-panel-title { font-size: 1.25rem; font-weight: 700; color: var(--navy); letter-spacing: .02em; text-transform: uppercase; }
+    .ai-panel-sub { font-size: .9rem; color: var(--gray); }
+    .ai-panel .kpi-row { margin-bottom: 14px; }
+    .ai-panel .kpi-row.ai-kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%,300px), 1fr)); }
+    .ai-panel .chart-card { background: #fff; }
+
     /* Expand button on chart cards */
     .chart-card .chart-title { display: flex; align-items: center; gap: 8px; }
     .expand-btn {
@@ -1148,8 +1162,6 @@ function renderList() {
         <div class="delta">across all conversations</div></div>
       <div class="kpi"><div class="label">Analysis records</div><div class="value">${totalAnalysis}</div>
         <div class="delta">transcripts, summaries, scores…</div></div>
-      <div class="kpi ai"><div class="label">AI agent vCons</div><div class="value">${aiAll.length}</div>
-        <div class="delta">${aiTokens.toLocaleString()} tokens · $${aiCost.toFixed(4)} · ${aiToolCalls} tool calls${aiFailed ? ' · ' + aiFailed + ' failed' : ''}</div></div>
     </div>
 
     <div class="chart-row">
@@ -1181,8 +1193,27 @@ function renderList() {
       </div>
     </div>
 
-    <h2>AI agents &amp; transfers</h2>
-    <div class="chart-row" style="grid-template-columns: repeat(auto-fit, minmax(min(100%,420px), 1fr)); margin-top:8px;">
+    <div class="chart-row" style="margin-top:16px;">
+      <div class="chart-card">
+        <div class="chart-title">Transfers: blind vs consultative</div>
+        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-transfers"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Extension adoption by month</div>
+        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ext-time"></canvas></div>
+      </div>
+    </div>
+
+    <section class="ai-panel">
+      <div class="ai-panel-head">
+        <div class="ai-panel-title">AI agents</div>
+        <div class="ai-panel-sub">Everything from ai_agent vCons · use ⤢ on any chart to expand it</div>
+      </div>
+      <div class="kpi-row ai-kpis">
+        <div class="kpi ai"><div class="label">AI agent vCons</div><div class="value">${aiAll.length}</div>
+          <div class="delta">${aiTokens.toLocaleString()} tokens · $${aiCost.toFixed(4)} · ${aiToolCalls} tool calls${aiFailed ? ' · ' + aiFailed + ' failed' : ''}</div></div>
+      </div>
+    <div class="chart-row" style="grid-template-columns: repeat(auto-fit, minmax(min(100%,420px), 1fr));">
       <div class="chart-card">
         <div class="chart-title">AI tokens &amp; cost per AI vCon</div>
         <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ai-tokens"></canvas></div>
@@ -1199,15 +1230,8 @@ function renderList() {
         <div class="chart-title">Agent session format mix</div>
         <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ai-format"></canvas></div>
       </div>
-      <div class="chart-card">
-        <div class="chart-title">Transfers: blind vs consultative</div>
-        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-transfers"></canvas></div>
-      </div>
-      <div class="chart-card">
-        <div class="chart-title">Extension adoption by month</div>
-        <div class="chart-wrap" style="min-height:280px;"><canvas id="c-ext-time"></canvas></div>
-      </div>
     </div>
+    </section>
 
     <h2>Filter &amp; search</h2>
     <div class="filter-bar">
