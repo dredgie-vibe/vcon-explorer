@@ -10,7 +10,7 @@ The live site is served from GitHub Pages. The whole viewer is one file, `index.
 - `index.json` is the manifest the viewer reads first. It lists each sample file.
 - `vcon-*.json` are the sample conversations. They are synthetic. Names, numbers and organisations are invented.
 - `education.json` holds the editorial titles, summaries and categories shown on the cards.
-- `media/` holds the attached recordings, documents and packet captures that some samples reference. The media folder is not published to GitHub Pages, so links to it point to the repository on GitHub.
+- `media/` holds the attached recordings, documents and packet captures that some samples reference. The media folder is published with the rest of the site, so the viewer can play recordings and open attachments from it.
 - `_index.py` rebuilds `index.json` by scanning the vCon files. Run it after you add or change a sample.
 - `_generate.py` and the other `_make_*.py` scripts generate the samples and their media.
 
@@ -24,7 +24,7 @@ Then open `http://localhost:8000/`.
 
 ## Publishing
 
-Commit the changed files and push to `main`. GitHub Pages re-serves the site within a few minutes. `upload_to_github.py` uploads the `.json`, `.html` and `.py` files in the folder; it does not upload `media/`.
+Commit the changed files and push to `main`. GitHub Pages re-serves the site within a few minutes. `upload_to_github.py` uploads the `.json`, `.html` and `.py` files in the folder, and everything under `media/`.
 
 ## Pages in the viewer
 

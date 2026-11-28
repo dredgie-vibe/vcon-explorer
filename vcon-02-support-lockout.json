@@ -25,9 +25,9 @@
         0,
         1
       ],
-      "mediatype": "audio/x-wav",
-      "filename": "02-support-account-lockout.wav",
-      "url": "https://media.vcon.example.net/02-support-account-lockout.wav",
+      "mediatype": "audio/mp4",
+      "filename": "02-support-account-lockout.m4a",
+      "url": "https://media.vcon.example.net/02-support-account-lockout.m4a",
       "content_hash": "sha512-9348326c2d25682f38037080d5e07ee6667c53e3b10969305d4785a62d680961713b38eb0a889f752766c79eb3c33ea71de9fe5cc3f49ed48284319445ab41fb",
       "alg": "SHA-512",
       "disposition": "answered"

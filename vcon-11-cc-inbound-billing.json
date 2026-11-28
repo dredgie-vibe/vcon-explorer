@@ -26,9 +26,9 @@
         0,
         1
       ],
-      "mediatype": "audio/x-wav",
-      "filename": "11-cc-inbound-support-billing.wav",
-      "url": "https://media.vcon.example.net/11-cc-inbound-support-billing.wav",
+      "mediatype": "audio/mp4",
+      "filename": "11-cc-inbound-support-billing.m4a",
+      "url": "https://media.vcon.example.net/11-cc-inbound-support-billing.m4a",
       "content_hash": "sha512-bfccb4d3cbdbf1e2794da77ce2628267ccbc681ae17394fff16db30147de1e774add0740ae2163398947bc32a6c44d5d9033c6a47db687cdc25dc709d1641729",
       "alg": "SHA-512",
       "disposition": "answered",

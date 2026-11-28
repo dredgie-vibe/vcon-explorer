@@ -30,9 +30,9 @@
         0,
         1
       ],
-      "mediatype": "audio/x-wav",
-      "filename": "01-sales-call-priya-northwind.wav",
-      "url": "https://media.vcon.example.net/01-sales-call-priya-northwind.wav",
+      "mediatype": "audio/mp4",
+      "filename": "01-sales-call-priya-northwind.m4a",
+      "url": "https://media.vcon.example.net/01-sales-call-priya-northwind.m4a",
       "content_hash": "sha512-76588bd607674dc28fb0587462c47a68062ad304a128a24c6e055a0e0bd46f266536b6cc69eae806398dc68f5056d17af2ca41e21211b28010cd7f1d8a628e33",
       "alg": "SHA-512",
       "disposition": "answered"

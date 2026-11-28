@@ -24,9 +24,9 @@
         0,
         1
       ],
-      "mediatype": "audio/x-wav",
-      "filename": "07-voicemail-lakeshore-title.wav",
-      "url": "https://media.vcon.example.net/07-voicemail-lakeshore-title.wav",
+      "mediatype": "audio/mp4",
+      "filename": "07-voicemail-lakeshore-title.m4a",
+      "url": "https://media.vcon.example.net/07-voicemail-lakeshore-title.m4a",
       "content_hash": "sha512-50edb7eecd470725637229ce146bb680d4dec06fdcf65e2caa751fe3cb3e69ed40c145b0a8bfe45c494cc360d8b737c1d841fb692e2bfdd594149dbbd9379c4a",
       "alg": "SHA-512",
       "disposition": "voicemail"

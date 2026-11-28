@@ -24,9 +24,9 @@
         0,
         1
       ],
-      "mediatype": "audio/x-wav",
-      "filename": "19-cc-lifecycle-scitt-group.wav",
-      "url": "https://media.vcon.example.net/19-cc-lifecycle-scitt-group.wav",
+      "mediatype": "audio/mp4",
+      "filename": "19-cc-lifecycle-scitt-group.m4a",
+      "url": "https://media.vcon.example.net/19-cc-lifecycle-scitt-group.m4a",
       "content_hash": "sha512-bb143ff832f82fd00a7456846beb21f5320baa6feaa0340561c428772e606e44edca0782dee4050206a9204217a22531af790223d1378cc3d7c2b5689fade4ed",
       "alg": "SHA-512",
       "disposition": "answered",

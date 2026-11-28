@@ -36,9 +36,9 @@
         2,
         3
       ],
-      "mediatype": "audio/x-wav",
-      "filename": "14-cc-wtf-multispeaker-conference.wav",
-      "url": "https://media.vcon.example.net/14-cc-wtf-multispeaker-conference.wav",
+      "mediatype": "audio/mp4",
+      "filename": "14-cc-wtf-multispeaker-conference.m4a",
+      "url": "https://media.vcon.example.net/14-cc-wtf-multispeaker-conference.m4a",
       "content_hash": "sha512-96c1c5281800a4f00924c313a263773a716f71c1126f094ff1872604bf3db69f33442e5122a30e93b5c35cc15d1cadb9db542924f2a08674c8ea8ae345e2e795",
       "alg": "SHA-512",
       "disposition": "answered",

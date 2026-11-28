@@ -22,7 +22,8 @@ CREATING A PAT
     Copy the token immediately; GitHub only shows it once.
 
 The script uploads every .json, .html, and .py file in the folder to
-the root of the repo on the chosen branch.
+the root of the repo on the chosen branch, plus every file under media/
+(recordings, documents and packet captures) at the same relative path.
 """
 
 import os, sys, json, base64, getpass
@@ -94,13 +95,24 @@ def main():
         f for f in os.listdir(folder)
         if f.endswith((".json", ".html", ".py")) and not f.startswith(".")
     )
+    # media/ is served by the viewer (recordings, attachments, SCITT manifest),
+    # so every file under it goes up too, keeping its relative path.
+    media_dir = os.path.join(folder, "media")
+    if os.path.isdir(media_dir):
+        for root, dirs, files in os.walk(media_dir):
+            dirs[:] = [d for d in dirs if not d.startswith(".")]
+            for name in sorted(files):
+                if name.startswith("."):
+                    continue
+                rel = os.path.relpath(os.path.join(root, name), folder).replace(os.sep, "/")
+                targets.append(rel)
     if not targets:
-        print(f"! No .json/.html/.py files found in {folder}"); sys.exit(1)
+        print(f"! No files found in {folder}"); sys.exit(1)
 
     print(f"\nUploading {len(targets)} files to {owner}/{repo}@{branch} ...\n")
     fail = 0
     for i, fname in enumerate(targets, 1):
-        local = os.path.join(folder, fname)
+        local = os.path.join(folder, *fname.split("/"))
         code, data = upload_file(owner, repo, branch, token, local, fname)
         ok = code in (200, 201)
         flag = "OK  " if ok else "FAIL"

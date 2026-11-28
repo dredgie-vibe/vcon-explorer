@@ -24,9 +24,9 @@
         0,
         1
       ],
-      "mediatype": "audio/x-wav",
-      "filename": "20-cc-redacted-pci-pii.wav",
-      "url": "https://media.vcon.example.net/20-cc-redacted-pci-pii.wav",
+      "mediatype": "audio/mp4",
+      "filename": "20-cc-redacted-pci-pii.m4a",
+      "url": "https://media.vcon.example.net/20-cc-redacted-pci-pii.m4a",
       "content_hash": "sha512-ff67f9a4590e0b824985fc8c196210d983068dd485a0fdc0458e44070629c93a7c7d88f9bcc84b7a5a8c04c6147605841826d9a58bf2652d417570db7fc157c7",
       "alg": "SHA-512",
       "disposition": "answered",

@@ -37,9 +37,9 @@
         3,
         4
       ],
-      "mediatype": "audio/x-wav",
-      "filename": "08-conference-billing-arch-review.wav",
-      "url": "https://media.vcon.example.net/08-conference-billing-arch-review.wav",
+      "mediatype": "audio/mp4",
+      "filename": "08-conference-billing-arch-review.m4a",
+      "url": "https://media.vcon.example.net/08-conference-billing-arch-review.m4a",
       "content_hash": "sha512-d89641d7422d743a7ef060ee3385d47773b293303674405267e093504e5a7d7159fbe06da3a0856ca8dd9e2b6aa47e6543b13defbc847e5976f0e83b5197f6e7",
       "alg": "SHA-512",
       "disposition": "answered"

@@ -27,9 +27,9 @@
         0,
         1
       ],
-      "mediatype": "audio/x-wav",
-      "filename": "12-cc-outbound-renewal-campaign.wav",
-      "url": "https://media.vcon.example.net/12-cc-outbound-renewal-campaign.wav",
+      "mediatype": "audio/mp4",
+      "filename": "12-cc-outbound-renewal-campaign.m4a",
+      "url": "https://media.vcon.example.net/12-cc-outbound-renewal-campaign.m4a",
       "content_hash": "sha512-2cf3beac3c02894f940cfd47334e13a81fe21178da5a439dd06a553a30f94b5916f053626843a207e706bd3f80e12a29c8db7322c3ad35b3f7a975497e4caa7b",
       "alg": "SHA-512",
       "disposition": "answered",

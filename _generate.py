@@ -67,7 +67,7 @@ def party(name, *, tel=None, mailto=None, role=None, contact_list=None,
     return p
 
 def dialog_recording(slug, *, start, duration, parties, originator,
-                     mediatype="audio/x-wav", ext="wav",
+                     mediatype="audio/mp4", ext="m4a",
                      disposition="answered", **extras):
     d = {
         "type":         "recording",

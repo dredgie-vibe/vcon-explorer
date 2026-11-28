@@ -27,9 +27,9 @@
         0,
         1
       ],
-      "mediatype": "audio/x-wav",
-      "filename": "18-cc-sip-signaling-attached.wav",
-      "url": "https://media.vcon.example.net/18-cc-sip-signaling-attached.wav",
+      "mediatype": "audio/mp4",
+      "filename": "18-cc-sip-signaling-attached.m4a",
+      "url": "https://media.vcon.example.net/18-cc-sip-signaling-attached.m4a",
       "content_hash": "sha512-97fa0a7a64edbc6162316dcd0c5df24347b38388285676736ced089b97b5768839b048be502ebf18fc31695fc0e5414af887081d4d17637898ed3042514c7327",
       "alg": "SHA-512",
       "disposition": "answered",

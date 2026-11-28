@@ -26,9 +26,9 @@
         0,
         1
       ],
-      "mediatype": "audio/x-wav",
-      "filename": "15-cc-consent-recording-attached.wav",
-      "url": "https://media.vcon.example.net/15-cc-consent-recording-attached.wav",
+      "mediatype": "audio/mp4",
+      "filename": "15-cc-consent-recording-attached.m4a",
+      "url": "https://media.vcon.example.net/15-cc-consent-recording-attached.m4a",
       "content_hash": "sha512-304d7937c992cab358574bd77534bc10e62e64f22a56aa408db3e26fca6638c4c3fd600ae8ab690b38a85de53c0c496d4fb11d8304dff7030a99c70ded9ccb31",
       "alg": "SHA-512",
       "disposition": "answered",

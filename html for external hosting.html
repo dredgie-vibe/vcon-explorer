@@ -1,0 +1,2149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vCon Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --blue: #1072ba; --blue-light: #65a7db; --gray: #5a646a;
+      --gold: #fdb73e; --navy: #17477e; --navy-deep: #354c59;
+      --blue-pale: #b9e0f7; --green: #8bad44;
+      --bg-soft: #f5f7f8;
+      --card-radius: 0 16px 0 16px;  /* corner accent */
+      --shadow-sm: 0 1px 2px rgba(23,71,126,.06), 0 2px 8px rgba(23,71,126,.04);
+      --shadow-md: 0 2px 4px rgba(23,71,126,.08), 0 8px 24px rgba(23,71,126,.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #fff; color: var(--gray);
+      display: flex; flex-direction: column;
+      min-height: 100vh;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre { font-family: 'Roboto Mono', monospace; }
+    /* ---------- Header ---------- */
+    header.app-header {
+      background: #fff; padding: 14px 32px;
+      border-bottom: 1px solid var(--blue-pale);
+      display: flex; align-items: center; gap: 24px; justify-content: space-between;
+      position: sticky; top: 0; z-index: 50;
+    }
+    header.app-header img.logo { height: 32px; }
+    header.app-header .title-block { display: flex; align-items: baseline; gap: 12px; flex: 1; min-width: 0; }
+    header.app-header .title-block h1 {
+      font-size: 1.05rem; font-weight: 700; color: var(--navy); letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    header.app-header .title-block span.sub {
+      color: var(--gray); font-size: .85rem; font-weight: 400;
+    }
+    header.app-header .header-right { display: flex; align-items: center; gap: 16px; }
+    button.help-btn, button.icon-btn {
+      background: transparent; border: 1px solid var(--blue-pale);
+      color: var(--blue); padding: 6px 14px; border-radius: 100px; cursor: pointer;
+      font-family: inherit; font-size: .85rem; font-weight: 500;
+    }
+    button.help-btn:hover, button.icon-btn:hover { background: var(--blue-pale); }
+    /* ---------- Main ---------- */
+    main {
+      flex: 1; max-width: 1280px; width: 100%; margin: 0 auto;
+      padding: 28px 32px 48px;
+    }
+    h2 { font-weight: 700; color: var(--blue); font-size: 1.1rem; margin: 28px 0 12px;
+         text-transform: uppercase; letter-spacing: .04em; }
+    h3 { font-weight: 700; color: var(--navy); font-size: 1rem; }
+    .muted { color: var(--gray); font-size: .85rem; }
+    .navy  { color: var(--navy); }
+    /* ---------- KPIs ---------- */
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .kpi {
+      background: #fff; border: 1px solid var(--blue-pale);
+      border-radius: var(--card-radius); padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi .label { font-size: .75rem; color: var(--gray); text-transform: uppercase; letter-spacing: .05em; font-weight: 500; }
+    .kpi .value { font-size: 1.9rem; font-weight: 300; color: var(--navy); margin-top: 4px; line-height: 1; }
+    .kpi .delta { font-size: .8rem; color: var(--blue); margin-top: 6px; }
+    /* ---------- Charts ---------- */
+    .chart-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .chart-card {
+      background: #fff; border: 1px solid var(--blue-pale);
+      border-radius: var(--card-radius); padding: 14px 16px 18px;
+      box-shadow: var(--shadow-sm); min-height: 240px;
+      display: flex; flex-direction: column;
+    }
+    .chart-card .chart-title { font-weight: 700; font-size: .85rem; color: var(--navy); margin-bottom: 6px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .chart-card .chart-title .hint { font-weight: 400; font-size: .68rem; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; }
+    .chart-card .chart-wrap { flex: 1; position: relative; min-height: 200px; }
+    /* ---------- Filter bar ---------- */
+    .filter-bar {
+      background: var(--bg-soft); border: 1px solid var(--blue-pale);
+      border-radius: 12px; padding: 14px 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+      align-items: end; margin: 12px 0 18px;
+    }
+    .filter-bar .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .filter-bar label { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--gray); font-weight: 500; }
+    .filter-bar input, .filter-bar select {
+      font-family: inherit; padding: 7px 10px; border-radius: 6px;
+      border: 1px solid var(--blue-pale); background: #fff; color: var(--navy);
+      font-size: .9rem; min-width: 0;
+    }
+    .filter-bar input:focus, .filter-bar select:focus { outline: 2px solid var(--blue-light); border-color: var(--blue-light); }
+    .filter-bar .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: .75rem;
+      border: 1px solid var(--blue-pale); cursor: pointer;
+      background: #fff; color: var(--navy); user-select: none;
+    }
+    .pill.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .filter-bar .reset-btn {
+      grid-column: 1 / -1;
+      justify-self: end;
+      background: transparent; border: 0; color: var(--blue);
+      cursor: pointer; font-size: .8rem; padding: 6px 10px; font-family: inherit;
+    }
+    .filter-bar .reset-btn:hover { text-decoration: underline; }
+    .result-line { font-size: .85rem; color: var(--gray); margin-bottom: 10px; }
+    /* ---------- Card grid ---------- */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .vcon-card {
+      background: #fff; border: 1px solid var(--blue-pale);
+      border-radius: var(--card-radius); padding: 16px 18px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer; transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .vcon-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .vcon-card .subject { font-size: 1rem; font-weight: 500; color: var(--navy); line-height: 1.35; }
+    .vcon-card .meta { font-size: .78rem; color: var(--gray); display: flex; flex-wrap: wrap; gap: 10px; }
+    .vcon-card .badges { display: flex; flex-wrap: wrap; gap: 4px; }
+    .badge {
+      display: inline-flex; padding: 2px 8px; border-radius: 999px;
+      font-size: .7rem; font-weight: 500; letter-spacing: .04em;
+    }
+    .badge.std  { background: var(--bg-soft); color: var(--gray); border: 1px solid var(--blue-pale); }
+    .badge.cc   { background: var(--blue-pale); color: var(--navy); }
+    .badge.wtf  { background: #ecf6e2; color: #4d6627; border: 1px solid #cbe19f; }
+    .badge.cons { background: #fdebc6; color: #7a4f00; border: 1px solid #fcd58e; }
+    .badge.sip  { background: #e6e2f6; color: #2d2261; border: 1px solid #c8c0e4; }
+    .badge.life { background: #fde2ec; color: #722241; border: 1px solid #f4bbcd; }
+    .badge.channel { background: #fff; color: var(--blue); border: 1px solid var(--blue-pale); }
+    .badge.enc  { background: #354c59; color: #fff; }
+    .vcon-card.encrypted { border-color: var(--navy-deep); border-style: dashed; background: #f8f9fb; }
+    .vcon-card.encrypted:hover { border-style: solid; }
+    /* ---------- Detail page ---------- */
+    .back-link { display: inline-flex; align-items: center; gap: 6px;
+                 font-size: .85rem; color: var(--blue); margin-bottom: 14px; cursor: pointer; }
+    .back-link:hover { text-decoration: underline; }
+    .detail-header {
+      background: var(--bg-soft); border: 1px solid var(--blue-pale);
+      border-radius: var(--card-radius); padding: 20px 24px; margin-bottom: 24px;
+    }
+    .detail-header h1 { font-weight: 300; color: var(--navy); font-size: 1.7rem; line-height: 1.2; margin-bottom: 8px; }
+    .detail-header .meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 24px;
+      font-size: .85rem; margin-top: 12px;
+    }
+    .detail-header .meta-grid div { display: flex; gap: 8px; }
+    .detail-header .meta-grid .key { color: var(--gray); min-width: 80px; }
+    .detail-header .meta-grid .val { color: var(--navy); font-weight: 500; word-break: break-all; }
+    .section {
+      background: #fff; border: 1px solid var(--blue-pale);
+      border-radius: var(--card-radius); padding: 18px 22px; margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section h2 { margin-top: 0; font-size: 1rem; }
+    .party-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .party-card { padding: 12px 14px; background: var(--bg-soft);
+                  border-radius: 8px; border-left: 3px solid var(--blue-light); }
+    .party-card .pname { font-weight: 700; color: var(--navy); }
+    .party-card .pmeta { font-size: .8rem; margin-top: 4px; line-height: 1.5; }
+    .party-card .role { display: inline-block; font-size: .7rem; padding: 1px 8px;
+                        border-radius: 999px; background: var(--blue); color: #fff; margin-left: 6px; }
+    .dialog-card {
+      border: 1px solid var(--blue-pale); border-radius: 10px;
+      margin-bottom: 12px; overflow: hidden;
+    }
+    .dialog-head {
+      background: var(--bg-soft); padding: 10px 14px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      font-size: .82rem; color: var(--navy);
+      border-bottom: 1px solid var(--blue-pale);
+    }
+    .dialog-head .channel-icon { width: 22px; height: 22px; flex: 0 0 22px;
+                                 color: var(--blue); }
+    .dialog-body { padding: 14px; }
+    .dialog-body audio, .dialog-body video {
+      width: 100%; border-radius: 6px; background: #000; margin-bottom: 8px;
+    }
+    .dialog-body video { max-height: 360px; }
+    .dialog-body .text-bubble {
+      background: var(--bg-soft); border-left: 3px solid var(--blue-light);
+      padding: 10px 14px; border-radius: 4px; font-size: .92rem; color: var(--navy);
+      white-space: pre-wrap; word-wrap: break-word;
+    }
+    .dialog-body .url-line {
+      font-size: .78rem; color: var(--gray); margin-top: 6px; word-break: break-all;
+    }
+    .media-unavailable {
+      background: #fff8e6; border: 1px dashed var(--gold); border-radius: 6px;
+      padding: 8px 12px; font-size: .82rem; color: #7a4f00; margin-bottom: 8px;
+    }
+    .analysis-card { padding: 14px; border: 1px solid var(--blue-pale);
+                     border-radius: 8px; margin-bottom: 10px; }
+    .analysis-card .ahead { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap;
+                            margin-bottom: 8px; }
+    .analysis-card .ahead .atype { font-weight: 700; color: var(--navy); text-transform: capitalize; }
+    .analysis-card .ahead .vendor { font-size: .78rem; color: var(--gray); }
+    .analysis-card .body-text {
+      white-space: pre-wrap; font-size: .88rem; color: var(--navy); line-height: 1.55;
+      background: var(--bg-soft); padding: 10px 12px; border-radius: 4px;
+    }
+    .wtf-segments { display: flex; flex-direction: column; gap: 4px; }
+    .wtf-seg {
+      display: grid; grid-template-columns: 90px 100px 1fr;
+      gap: 10px; padding: 6px 8px; border-radius: 4px;
+      cursor: pointer; font-size: .87rem; color: var(--navy);
+      align-items: start; line-height: 1.4;
+    }
+    .wtf-seg:hover { background: var(--blue-pale); }
+    .wtf-seg .ts { font-family: 'Roboto Mono', monospace; color: var(--gray); font-size: .8rem; }
+    .wtf-seg .speaker { font-weight: 700; color: var(--blue); font-size: .82rem; }
+    .wtf-seg .speaker .role { font-weight: 400; color: var(--gray); font-size: .72rem; display: block; }
+    .wtf-seg.redacted { background: #fff8e6; }
+    .wtf-seg.redacted .text { color: #7a4f00; font-style: italic; }
+    .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .kv-grid .kv {
+      background: var(--bg-soft); padding: 10px 12px; border-radius: 6px; border-left: 3px solid var(--blue-light);
+    }
+    .kv .k { font-size: .72rem; color: var(--gray); text-transform: uppercase; letter-spacing: .04em; }
+    .kv .v { font-size: .95rem; color: var(--navy); font-weight: 500; margin-top: 2px; word-break: break-word; }
+    .cq-panel { display:grid; grid-template-columns: 140px 1fr; gap:18px; align-items:center;
+                background: var(--bg-soft); border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+    .cq-mos { border: 3px solid var(--blue); border-radius: 12px; padding: 10px 4px;
+              text-align:center; }
+    .cq-mos-num { font-size: 2.4rem; font-weight: 300; line-height: 1; }
+    .cq-mos-lbl { font-size: .7rem; letter-spacing:.1em; color: var(--gray); text-transform: uppercase; margin-top:4px; }
+    .cq-mos-grade { font-size: .85rem; font-weight: 700; text-transform: uppercase; margin-top: 6px; }
+    .cq-rf-head { display:flex; justify-content:space-between; font-size:.85rem; color: var(--navy); margin-bottom: 6px; }
+    .cq-rf-bar { width:100%; height: 14px; background:#e8eef3; border-radius: 999px; overflow: hidden; }
+    .cq-rf-fill { height: 100%; transition: width .4s ease; }
+    .cq-rf-scale { display:flex; justify-content:space-between; font-size:.7rem; color: var(--gray); margin-top: 4px; }
+    /* ---- CDR (Call Detail Record) panel ---- */
+    .cdr-panel { background: var(--bg-soft); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;
+                 border: 1px solid var(--blue-pale); }
+    .cdr-route { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch;
+                 margin-bottom: 12px; }
+    .cdr-route .leg {
+      background: #fff; border: 1px solid var(--blue-pale); border-radius: 8px; padding: 10px 12px;
+    }
+    .cdr-route .leg .leg-label { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+                                  color: var(--gray); margin-bottom: 4px; }
+    .cdr-route .leg .leg-num { font-family: 'Roboto Mono', monospace; font-size: 1.05rem; color: var(--navy);
+                                font-weight: 600; }
+    .cdr-route .leg .leg-meta { font-size: .76rem; color: var(--gray); margin-top: 4px; line-height: 1.45; }
+    .cdr-route .arrow { display:flex; align-items:center; justify-content:center; color: var(--blue);
+                         font-size: 1.4rem; font-weight: 700; }
+    .cdr-headline {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cdr-stat { background:#fff; border-radius: 6px; padding: 10px 12px; border-left: 3px solid var(--blue); }
+    .cdr-stat .lbl { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+                      color: var(--gray); }
+    .cdr-stat .val { font-size: 1.15rem; font-weight: 600; color: var(--navy); margin-top: 2px;
+                      font-family: 'Roboto Mono', monospace; }
+    .cdr-stat.charge { border-left-color: var(--gold); }
+    .cdr-stat.charge .val { color: #7a4f00; }
+    .cdr-stat.cause-ok { border-left-color: #2c8d4f; }
+    .cdr-stat.cause-fail { border-left-color: #c53a3a; }
+    .cdr-section-title { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+                          color: var(--gray); margin: 10px 0 6px; font-weight: 600; }
+    pre.json-block {
+      background: var(--navy); color: #d4e6f5;
+      padding: 14px 16px; border-radius: 8px;
+      font-size: .8rem; overflow-x: auto; line-height: 1.5;
+      max-height: 480px; overflow-y: auto;
+    }
+    /* ---- SIP signaling + STIR/SHAKEN panels (draft-howe-vcon-sip-signaling) ---- */
+    .sip-panel { background: var(--bg-soft); border-radius: 8px;
+                 padding: 14px 16px; margin-bottom: 10px;
+                 border: 1px solid var(--blue-pale); }
+    .sip-panel .sip-header {
+      display:flex; flex-wrap: wrap; gap: 6px 14px;
+      font-size:.78rem; color: var(--gray); margin-bottom: 10px;
+    }
+    .sip-panel .sip-header strong { color: var(--navy); font-weight: 600; }
+    .sip-ladder {
+      display: grid; grid-template-columns: 110px 1fr 1fr;
+      gap: 8px 12px; align-items: stretch;
+    }
+    .sip-ladder .lh { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+                       color: var(--gray); padding: 0 0 4px; border-bottom: 1px solid var(--blue-pale); }
+    .sip-ladder .row-ts { font-family: 'Roboto Mono', monospace; font-size: .72rem;
+                           color: var(--gray); padding: 8px 0; }
+    .sip-ladder .row-a, .sip-ladder .row-b {
+      background:#fff; border: 1px solid var(--blue-pale); border-radius: 6px;
+      padding: 6px 10px; font-size: .82rem; color: var(--navy);
+    }
+    .sip-ladder .row-a .label, .sip-ladder .row-b .label {
+      font-weight: 600; font-family: 'Roboto Mono', monospace; color: var(--blue);
+    }
+    .sip-ladder .row-a .label.req, .sip-ladder .row-b .label.req { color: #0a5b3a; }
+    .sip-ladder .row-a .label.prov, .sip-ladder .row-b .label.prov { color: #b07604; }
+    .sip-ladder .row-a .label.ok,   .sip-ladder .row-b .label.ok   { color: #0a5b3a; }
+    .sip-ladder .row-a .label.err,  .sip-ladder .row-b .label.err  { color: #b54040; }
+    .sip-ladder .row-a .ident, .sip-ladder .row-b .ident {
+      font-size: .68rem; color: var(--gray); margin-top: 4px;
+      font-family: 'Roboto Mono', monospace; word-break: break-all;
+      max-height: 2.6em; overflow: hidden; line-height: 1.3;
+    }
+    .sip-ladder .row-a.dim, .sip-ladder .row-b.dim {
+      background: transparent; border: 1px dashed transparent;
+    }
+    .sip-arrow {
+      grid-column: 2 / 4; text-align: center; font-size: .72rem;
+      color: var(--gray); padding: 0;
+    }
+    .stir-panel {
+      background: var(--bg-soft); border-radius: 8px;
+      padding: 14px 16px; margin-bottom: 10px;
+      border: 1px solid var(--blue-pale);
+    }
+    .stir-headline {
+      display: grid; grid-template-columns: 130px 1fr; gap: 18px;
+      align-items: center; margin-bottom: 14px;
+    }
+    .stir-badge {
+      border-radius: 12px; border: 3px solid var(--blue);
+      padding: 14px 6px; text-align: center; background:#fff;
+    }
+    .stir-badge .b-attest { font-size: 2.6rem; font-weight: 300; line-height: 1; }
+    .stir-badge .b-attest.none { font-size: 1.15rem; font-weight: 600; }
+    .stir-badge .b-lbl { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+                          color: var(--gray); margin-top: 6px; }
+    .stir-badge.verified  { border-color: #2c8d4f; color: #2c8d4f; }
+    .stir-badge.partial   { border-color: #b07604; color: #b07604; }
+    .stir-badge.gateway   { border-color: #a35a18; color: #a35a18; }
+    .stir-badge.failed    { border-color: #c53a3a; color: #c53a3a; }
+    .stir-badge.nosig     { border-color: var(--gray); color: var(--gray); }
+    .stir-result-block .stir-result {
+      font-size: 1.05rem; color: var(--navy); font-weight: 600; margin-bottom: 6px;
+    }
+    .stir-result-block .stir-friendly {
+      font-size: .82rem; color: var(--gray); margin-bottom: 6px;
+      font-family: 'Roboto Mono', monospace;
+    }
+    .stir-result-block .stir-reason {
+      font-size: .82rem; color: #7a4f00; background: #fff8e6;
+      border: 1px solid var(--gold); border-radius: 6px;
+      padding: 8px 12px; margin-top: 8px;
+    }
+    .stir-result-block .stir-tns {
+      font-size: .78rem; color: var(--navy);
+    }
+    .stir-result-block .stir-tns .tn-label { color: var(--gray); }
+    details.collapsible { background: var(--bg-soft); border-radius: 8px;
+                          padding: 10px 14px; margin-top: 8px; }
+    details.collapsible summary { cursor: pointer; font-weight: 500; color: var(--navy); font-size: .9rem; }
+    /* Help modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(23,71,126,.5);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 24px;
+    }
+    .modal-bg.show { display: flex; }
+    .modal {
+      background: #fff; border-radius: var(--card-radius);
+      padding: 24px 28px; max-width: 640px; width: 100%;
+      box-shadow: 0 20px 60px rgba(23,71,126,.3);
+      max-height: 80vh; overflow-y: auto;
+    }
+    .modal h2 { margin-top: 0; }
+    .modal p, .modal li { font-size: .9rem; line-height: 1.55; margin-bottom: 8px; }
+    .modal ul { padding-left: 20px; }
+    .modal code { background: var(--bg-soft); padding: 1px 6px; border-radius: 3px; font-size: .82rem; }
+    .modal .close-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+    /* Loading & error */
+    .loading {
+      text-align: center; padding: 60px 20px; color: var(--gray); font-size: .95rem;
+    }
+    .error-card {
+      background: #fff8e6; border: 1px solid var(--gold);
+      border-radius: var(--card-radius); padding: 18px 22px; color: #7a4f00;
+      font-size: .9rem; line-height: 1.55;
+    }
+    .error-card code { background: rgba(0,0,0,.06); padding: 1px 6px; border-radius: 3px; }
+    /* Footer */
+    footer.app-footer { margin-top: auto; padding-bottom: 24px; }
+    footer.app-footer img { width: 100%; display: block; }
+    .confidential { text-align: right; padding: 8px 24px;
+                    font-size: .75rem; color: var(--gray); }
+    .confidential a { color: var(--gray); }
+    /* Consent panel */
+    .consent-panel { background: var(--bg-soft); border: 1px solid var(--blue-pale);
+                     border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+    .consent-meta { display:flex; flex-wrap:wrap; gap: 6px 18px; align-items:center;
+                    font-size:.78rem; color: var(--gray); margin-bottom: 12px; }
+    .consent-meta strong { color: var(--navy); font-weight: 600; }
+    .consent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                    gap: 8px; }
+    .consent-item { display:flex; align-items:center; gap:10px;
+                    background:#fff; border:1px solid var(--blue-pale);
+                    border-left: 4px solid var(--blue-pale);
+                    border-radius: 6px; padding: 8px 12px; }
+    .consent-item.granted { border-left-color: var(--green); }
+    .consent-item.denied  { border-left-color: #c64646; }
+    .consent-mark { width: 22px; height: 22px; border-radius: 50%;
+                    display:flex; align-items:center; justify-content:center;
+                    font-size:.85rem; font-weight:700; color:#fff; flex-shrink:0; }
+    .consent-mark.granted { background: var(--green); }
+    .consent-mark.denied  { background: #c64646; }
+    .consent-text { display:flex; flex-direction:column; min-width:0; }
+    .consent-purpose { font-size:.85rem; color: var(--navy); font-weight:600;
+                       text-transform: capitalize; }
+    .consent-when    { font-size:.7rem; color: var(--gray); }
+    .consent-extras  { margin-top: 12px; display:flex; flex-direction:column; gap: 4px;
+                       font-size:.78rem; color: var(--gray); }
+    .consent-extras code { background:#fff; border:1px solid var(--blue-pale);
+                           padding:1px 6px; border-radius: 3px; color: var(--navy);
+                           font-size:.72rem; }
+    details.raw-json { margin-top: 8px; }
+    details.raw-json > summary { cursor:pointer; font-size:.75rem; color: var(--gray);
+                                 padding: 4px 0; user-select: none; }
+    details.raw-json > summary:hover { color: var(--blue); }
+    /* Lifecycle timeline */
+    .lifecycle-panel { background: var(--bg-soft); border: 1px solid var(--blue-pale);
+                       border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+    .lc-meta { display:flex; flex-wrap:wrap; gap: 6px 18px; align-items:center;
+               font-size:.78rem; color: var(--gray); margin-bottom: 14px; }
+    .lc-meta strong { color: var(--navy); font-weight: 600; }
+    .lc-timeline { position: relative; padding-left: 22px; }
+    .lc-timeline::before { content:""; position:absolute; left: 7px; top: 4px; bottom: 4px;
+                           width: 2px; background: var(--blue-pale); }
+    .lc-event { position: relative; padding: 0 0 14px 14px; }
+    .lc-event:last-child { padding-bottom: 0; }
+    .lc-dot { position:absolute; left: -22px; top: 4px; width: 16px; height: 16px;
+              border-radius: 50%; background: var(--blue);
+              border: 3px solid #fff; box-shadow: 0 0 0 1px var(--blue-pale); }
+    .lc-dot.start    { background: var(--blue); }
+    .lc-dot.complete { background: var(--green); }
+    .lc-dot.redact   { background: #c64646; }
+    .lc-dot.send     { background: var(--gold); }
+    .lc-event-head { display:flex; flex-wrap:wrap; align-items:baseline; gap: 8px 12px; }
+    /* Casing is set by fmtName() in renderLifecycle so vCon, PCI, PII etc.
+       render with their canonical capitalisation. No text-transform here —
+       text-transform: capitalize would re-uppercase the "v" in "vCon". */
+    .lc-event-name { font-size:.9rem; font-weight: 600; color: var(--navy); }
+    .lc-event-time { font-size:.72rem; color: var(--gray); font-variant-numeric: tabular-nums; }
+    .lc-event-actor { font-size:.72rem; color: var(--gray); }
+    .lc-event-actor code { background:#fff; border:1px solid var(--blue-pale);
+                           padding:1px 6px; border-radius: 3px; color: var(--navy);
+                           font-size:.7rem; }
+    .lc-event-details { margin-top: 4px; font-size:.75rem; color: var(--gray); }
+    .lc-event-details strong { color: var(--navy); font-weight: 600; }
+    .lc-event-receipt { font-size:.7rem; color: var(--gray); margin-top: 2px; }
+    .lc-event-receipt code { background:#fff; border:1px solid var(--blue-pale);
+                             padding:1px 6px; border-radius: 3px; color: var(--navy);
+                             font-size:.68rem; }
+    .lc-event-receipt a code { color: var(--blue); }
+    .lc-event-receipt a:hover code { background: var(--blue-pale); }
+    /* SCITT transparency-service footer for the lifecycle panel.
+       The lifecycle is what's logged to SCITT, so the transparency anchor
+       belongs at the bottom of this panel — not under consent. */
+    .lc-scitt {
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px dashed var(--blue-pale);
+      display: flex; flex-direction: column; gap: 4px;
+      font-size: .78rem; color: var(--gray);
+    }
+    .lc-scitt-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+    .lc-scitt-title { font-size: .8rem; color: var(--navy); margin-bottom: 4px; }
+    .lc-scitt-title strong { color: var(--navy); font-weight: 700; letter-spacing: .02em; }
+    .lc-scitt-title .draft { color: var(--gray); font-weight: 400; }
+    .lc-scitt-label { font-size: .68rem; text-transform: uppercase;
+                      letter-spacing: .04em; font-weight: 600; color: var(--navy); }
+    .lc-scitt code { background: #fff; border: 1px solid var(--blue-pale);
+                     padding: 1px 6px; border-radius: 3px; color: var(--navy);
+                     font-size: .72rem; }
+    .lc-scitt a code { color: var(--blue); }
+    .lc-scitt a:hover code { background: var(--blue-pale); }
+    /* small screens */
+    @media (max-width: 640px) {
+      header.app-header { padding: 12px 16px; }
+      main { padding: 16px; }
+      .detail-header h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-block">
+      <h1>vCon Explorer</h1>
+    </div>
+    <div class="header-right">
+      <button class="help-btn" id="help-btn">Help</button>
+    </div>
+  </header>
+  <main id="app">
+    <div class="loading">Loading vCon corpus…</div>
+  </main>
+  <!-- Help modal -->
+  <div class="modal-bg" id="help-modal">
+    <div class="modal">
+      <h2>About this dashboard</h2>
+      <p>The <strong>vCon Explorer</strong> is a static HTML dashboard for the IETF vCon corpus.
+        The dashboard code (this file) and the data live in separate places — the HTML can be
+        hosted anywhere, while the vCons stay in one canonical location.</p>
+      <h3 style="margin-top:14px;">How it works</h3>
+      <ul>
+        <li>On load, the page fetches <code>index.json</code> and each <code>vcon-*.json</code> from a configured data URL — currently <a href="https://github.com/dredgie-vibe/vcon-explorer" target="_blank" rel="noopener">github.com/dredgie-vibe/vcon-explorer</a> via <code>raw.githubusercontent.com</code>. GitHub serves these with permissive CORS, so the dashboard works from any host.</li>
+        <li>Filter, search, and drill-down all run client-side. No application server, no database — just static files and a public GitHub repo.</li>
+        <li>To point at a different data source, edit the <code>DATA_BASE</code> constant at the top of the script.</li>
+      </ul>
+      <h3 style="margin-top:14px;">Hosting the HTML</h3>
+      <p>Drop this file anywhere that serves HTML — S3 + CloudFront, Netlify, Vercel, an Nginx <code>root</code>, an internal IIS share, a SharePoint document library, even <code>file://</code> on your desktop. The dashboard pulls its data from GitHub, so the host doesn't need to know about JSON files at all.</p>
+      <h3 style="margin-top:14px;">Adding new vCons</h3>
+      <ul>
+        <li>Commit new <code>vcon-*.json</code> files to the repo's <code>main</code> branch.</li>
+        <li>Update <code>index.json</code> so the dashboard knows they exist — run <code>python3 _index.py</code> or hand-edit (it's a small JSON object with a <code>vcons</code> array of <code>{file, uuid, created_at}</code> entries).</li>
+        <li>Push. The dashboard reflects the change on next load — wherever it's hosted.</li>
+      </ul>
+      <div class="close-row">
+        <button class="help-btn" id="help-close">Close</button>
+      </div>
+    </div>
+  </div>
+  <footer class="app-footer">
+  </footer>
+<script>
+//----------------------------------------------------------------------
+// vCon Explorer — single-file dashboard
+//----------------------------------------------------------------------
+// Where the vCon data lives. Change this if you move the repo or want to
+// point at a different mirror (GitHub Pages, S3, a local checkout, etc.).
+// Empty string ('') means "fetch from the same folder as this HTML".
+const DATA_BASE = 'https://raw.githubusercontent.com/dredgie-vibe/vcon-explorer/main';
+const APP = document.getElementById('app');
+const STATE = {
+  index:   null,        // contents of index.json
+  vcons:   [],          // array of full vCon objects, in same order as index.vcons
+  byUuid:  new Map(),
+  scittReceiptIds: new Set(), // populated from media/scitt-receipts/_manifest.json on boot
+  filters: {
+    text:      '',
+    phone:     '',
+    dateFrom:  '',
+    dateTo:    '',
+    extension: new Set(['__all__']),  // 'CC','WTF','Consent','SIP','Lifecycle','Standard'
+    channel:   new Set(['__all__']),  // 'audio','video','text','email','sms','webchat','voicemail'
+    quality:   new Set(['__all__']),  // '__all__' or 'has' (vCons w/ a call_quality analysis)
+    form:      new Set(['__all__']),  // '__all__' / 'unsigned' / 'signed' / 'encrypted'
+  },
+  charts: {},
+};
+document.getElementById('help-btn').addEventListener('click',  () => document.getElementById('help-modal').classList.add('show'));
+document.getElementById('help-close').addEventListener('click',() => document.getElementById('help-modal').classList.remove('show'));
+document.getElementById('help-modal').addEventListener('click',(e) => {
+  if (e.target.id === 'help-modal') e.currentTarget.classList.remove('show');
+});
+//---------------- Boot -------------------------------------------------
+async function boot() {
+  try {
+    const idx = await fetch(DATA_BASE + '/index.json', {cache:'no-cache'}).then(r => {
+      if (!r.ok) throw new Error('Could not load index.json (' + r.status + ')');
+      return r.json();
+    });
+    STATE.index = idx;
+    // Try to load the SCITT receipt manifest. If it's missing we just fall
+    // through with an empty Set — receipt URNs will render as plain code
+    // instead of links.
+    try {
+      const m = await fetch(DATA_BASE + '/media/scitt-receipts/_manifest.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null);
+      if (m && Array.isArray(m.receipts)) {
+        STATE.scittReceiptIds = new Set(m.receipts.map(r => r.id));
+      }
+    } catch (e) { /* leave the Set empty */ }
+    // Fetch every vCon listed in the index
+    const fetched = await Promise.all(idx.vcons.map(async (row) => {
+      try {
+        const raw = await fetch(DATA_BASE + '/' + row.file, {cache:'no-cache'}).then(r => r.json());
+        // JWE-form detection: ciphertext + iv + tag at the top level
+        if (raw && raw.ciphertext && raw.iv && raw.tag) {
+          const up = raw.unprotected || {};
+          let protectedHdr = {};
+          try { protectedHdr = JSON.parse(b64uDecode(raw.protected || '')); } catch {}
+          const stub = {
+            vcon: '0.0.2',
+            uuid: up['vcon-uuid'] || row.uuid || ('encrypted-' + Math.random().toString(36).slice(2,10)),
+            created_at: up['vcon-created'] || row.created_at || null,
+            subject: null,
+            parties: [], dialog: [], analysis: [], attachments: [],
+            extensions: [],
+            __file: row.file, __indexRow: row,
+            __encrypted: true,
+            __jwe: {
+              protected:    protectedHdr,
+              unprotected:  up,
+              iv:           raw.iv,
+              tag:          raw.tag,
+              ciphertext_len: raw.ciphertext.length,
+              encrypted_key:  raw.encrypted_key || '',
+            },
+          };
+          return stub;
+        }
+        raw.__file = row.file; raw.__indexRow = row;
+        return raw;
+      } catch(e) {
+        console.warn('Failed to load', row.file, e);
+        return null;
+      }
+    }));
+    STATE.vcons = fetched.filter(Boolean);
+    STATE.vcons.forEach(v => STATE.byUuid.set(v.uuid, v));
+    window.addEventListener('hashchange', route);
+    route();
+  } catch (err) {
+    APP.innerHTML = `
+      <div class="error-card">
+        <strong>Couldn't load the corpus.</strong><br>
+        ${escapeHtml(err.message)}<br><br>
+        The dashboard fetches vCon data from <code>${escapeHtml(DATA_BASE)}</code>.
+        If that URL has moved, was made private, or the repo was renamed, edit the
+        <code>DATA_BASE</code> constant at the top of this file's <code>&lt;script&gt;</code> block
+        to point at the new location.
+      </div>`;
+  }
+}
+//---------------- Router ----------------------------------------------
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  if (h && STATE.byUuid.has(h)) {
+    renderDetail(STATE.byUuid.get(h));
+  } else {
+    renderList();
+  }
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+//---------------- Helpers ---------------------------------------------
+function b64uDecode(s) {
+  // base64url -> string
+  s = String(s).replace(/-/g,'+').replace(/_/g,'/');
+  while (s.length % 4) s += '=';
+  return atob(s);
+}
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function fmtDate(s) {
+  if (!s) return '—';
+  try {
+    const d = new Date(s);
+    return d.toLocaleString(undefined, {year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit'});
+  } catch { return s; }
+}
+function fmtDateOnly(s) {
+  if (!s) return '—';
+  try { return new Date(s).toLocaleDateString(undefined, {year:'numeric', month:'short', day:'2-digit'}); }
+  catch { return s; }
+}
+function fmtDuration(secs) {
+  if (secs == null) return '—';
+  secs = Math.round(Number(secs));
+  const h = Math.floor(secs/3600), m = Math.floor((secs%3600)/60), s = secs%60;
+  if (h) return `${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+  if (m) return `${m}m ${String(s).padStart(2,'0')}s`;
+  return `${s}s`;
+}
+function normalizePhone(s) {
+  if (!s) return '';
+  let p = String(s).replace(/[^\d+]/g,'');
+  if (!p.startsWith('+')) p = '+' + p;
+  return p;
+}
+// Rewrite recording URLs to point at ./media/<filename> when the JSON uses
+// the placeholder media.vcon.example.net host. Real external URLs are kept
+// as-is. Falls back to ./media/<filename> if no URL is present at all.
+//
+// Audio extension swap: the JSON uses .wav (since the spec/generator chose
+// audio/x-wav), but the actual files in media/ are .m4a. We swap on rewrite.
+const MEDIA_PLACEHOLDER_HOSTS = ['media.vcon.example.net'];
+const AUDIO_EXT_LOCAL = '.m4a';   // change to '.wav' if you swap formats later
+function resolveMediaUrl(d) {
+  const url = d.url || '';
+  let fname = d.filename || (url ? url.split('/').pop() : '');
+  const isVideo = (d.mediatype || '').startsWith('video/');
+  // Swap extension on audio recordings to match the local media folder
+  if (!isVideo && fname.toLowerCase().endsWith('.wav')) {
+    fname = fname.slice(0, -4) + AUDIO_EXT_LOCAL;
+  }
+  // If URL points at the synthetic placeholder host, rewrite to local media/
+  for (const host of MEDIA_PLACEHOLDER_HOSTS) {
+    if (url.includes(host)) return DATA_BASE + '/media/' + (fname || encodeURIComponent(url.split('/').pop()));
+  }
+  // No URL at all? Try local media folder by filename.
+  if (!url && fname) return DATA_BASE + '/media/' + fname;
+  return url;
+}
+function classifyChannel(d) {
+  // Returns the high-level channel for filtering: audio, video, sms, email, webchat, voicemail, text, other
+  if (!d) return 'other';
+  const mt = (d.mediatype || '').toLowerCase();
+  const t  = (d.type || '').toLowerCase();
+  if (t === 'recording') {
+    if (d.disposition === 'voicemail') return 'voicemail';
+    if (mt.startsWith('video/'))       return 'video';
+    if (mt.startsWith('audio/'))       return 'audio';
+    return 'audio';
+  }
+  if (mt === 'message/rfc822')         return 'email';
+  if (mt === 'text/plain' || t === 'text') {
+    // CC extension can specify the sub-channel directly on the dialog
+    const it = (d.interaction_type || '').toLowerCase();
+    if (it === 'sms')     return 'sms';
+    if (it === 'webchat' || it === 'chat') return 'webchat';
+    if (it === 'email')   return 'email';
+    return 'text';
+  }
+  return t || 'other';
+}
+function vconChannels(v) {
+  const set = new Set((v.dialog || []).map(classifyChannel));
+  // Refine generic 'text' dialogs by looking at the vCon-level subject/filename
+  if (set.has('text')) {
+    const subj = (v.subject || '').toLowerCase();
+    const file = (v.__file  || '').toLowerCase();
+    if (subj.includes('sms') || file.includes('sms')) { set.delete('text'); set.add('sms'); }
+    else if (subj.includes('webchat') || file.includes('webchat')) { set.delete('text'); set.add('webchat'); }
+  }
+  return set;
+}
+function badgeForExt(e) {
+  const map = {CC:'cc', WTF:'wtf', Consent:'cons', SIP:'sip',
+               'sip-signaling':'sip', Lifecycle:'life'};
+  return `<span class="badge ${map[e] || 'std'}">${escapeHtml(e)}</span>`;
+}
+// The "SIP" filter pill matches the legacy "SIP" extension token AND the
+// formal "sip-signaling" token registered by draft-howe-vcon-sip-signaling.
+const EXT_ALIASES = { SIP: ['SIP', 'sip-signaling'] };
+function badgeForChannel(c) {
+  return `<span class="badge channel">${escapeHtml(c)}</span>`;
+}
+//---------------- Filtering --------------------------------------------
+function vconMatchesFilters(v) {
+  const f = STATE.filters;
+  // Form filter (unsigned / signed / encrypted)
+  if (!f.form.has('__all__')) {
+    const form = v.__encrypted ? 'encrypted' : 'unsigned';   // signed not yet in corpus
+    if (!f.form.has(form)) return false;
+  }
+  // Encrypted vCons match ONLY the form filter — text/phone/extension/channel/etc.
+  // can't be applied because the dashboard can't see inside.
+  if (v.__encrypted) {
+    // Date range still applies (created_at is in the unprotected header).
+    if (f.dateFrom && (!v.created_at || new Date(v.created_at) < new Date(f.dateFrom))) return false;
+    if (f.dateTo) {
+      const end = new Date(f.dateTo); end.setHours(23,59,59,999);
+      if (!v.created_at || new Date(v.created_at) > end) return false;
+    }
+    // Any other active content-side filter excludes encrypted vCons by definition.
+    if (f.text || f.phone) return false;
+    if (!f.extension.has('__all__')) return false;
+    if (!f.channel.has('__all__'))   return false;
+    if (!f.quality.has('__all__'))   return false;
+    return true;
+  }
+  // Text search
+  if (f.text) {
+    const q = f.text.toLowerCase();
+    let hay = (v.subject || '').toLowerCase() + ' ' + (v.__file || '').toLowerCase();
+    for (const p of v.parties || []) hay += ' ' + [p.name, p.tel, p.mailto, p.role].filter(Boolean).join(' ').toLowerCase();
+    for (const a of v.analysis || []) {
+      if (typeof a.body === 'string') hay += ' ' + a.body.toLowerCase();
+    }
+    for (const d of v.dialog || []) {
+      if (typeof d.body === 'string') hay += ' ' + d.body.toLowerCase();
+    }
+    if (!hay.includes(q)) return false;
+  }
+  // Phone search
+  if (f.phone) {
+    const q = normalizePhone(f.phone).replace(/^\+/, '');
+    if (q.length >= 3) {
+      let hit = false;
+      for (const p of v.parties || []) {
+        const tel = normalizePhone(p.tel || '').replace(/^\+/, '');
+        if (tel && tel.includes(q)) { hit = true; break; }
+      }
+      if (!hit) return false;
+    }
+  }
+  // Date range
+  if (f.dateFrom) {
+    if (!v.created_at || new Date(v.created_at) < new Date(f.dateFrom)) return false;
+  }
+  if (f.dateTo) {
+    const end = new Date(f.dateTo); end.setHours(23,59,59,999);
+    if (!v.created_at || new Date(v.created_at) > end) return false;
+  }
+  // Extension filter
+  if (!f.extension.has('__all__')) {
+    const ext = v.extensions || [];
+    let ok = false;
+    for (const want of f.extension) {
+      if (want === 'Standard' && ext.length === 0) { ok = true; break; }
+      const aliases = EXT_ALIASES[want] || [want];
+      if (aliases.some(a => ext.includes(a))) { ok = true; break; }
+    }
+    if (!ok) return false;
+  }
+  // Channel filter
+  if (!f.channel.has('__all__')) {
+    const ch = vconChannels(v);
+    let ok = false;
+    for (const want of f.channel) if (ch.has(want)) { ok = true; break; }
+    if (!ok) return false;
+  }
+  // Quality filter (only show vCons with a call_quality analysis)
+  if (!f.quality.has('__all__') && f.quality.has('has')) {
+    if (!hasCallQuality(v)) return false;
+  }
+  return true;
+}
+function hasCallQuality(v) {
+  return (v.analysis || []).some(a => a.type === 'call_quality');
+}
+function callQualityFor(v) {
+  // Returns the parsed quality JSON of the first call_quality analysis, or null.
+  const a = (v.analysis || []).find(a => a.type === 'call_quality');
+  if (!a || typeof a.body !== 'string') return null;
+  try { return JSON.parse(a.body); } catch { return null; }
+}
+//---------------- List view --------------------------------------------
+function renderList() {
+  destroyCharts();
+  const all = STATE.vcons;
+  const filtered = all.filter(vconMatchesFilters);
+  // KPIs based on full corpus
+  const totals = {
+    total:     all.length,
+    encrypted: all.filter(v => v.__encrypted).length,
+    standard:  all.filter(v => !v.__encrypted && (!v.extensions || v.extensions.length === 0)).length,
+    extended:  all.filter(v => !v.__encrypted &&  v.extensions && v.extensions.length > 0).length,
+  };
+  const allParties = new Set();
+  const allTels = new Set();
+  let totalAnalysis = 0, totalDialogs = 0;
+  for (const v of all) {
+    for (const p of v.parties || []) {
+      if (p.tel)    allTels.add(normalizePhone(p.tel));
+      if (p.name)   allParties.add(p.name.trim().toLowerCase());
+      if (p.mailto) allParties.add(p.mailto.trim().toLowerCase());
+    }
+    totalAnalysis += (v.analysis || []).length;
+    totalDialogs  += (v.dialog || []).length;
+  }
+  APP.innerHTML = `
+    <h2>VCON SUMMARY</h2>
+    <div class="kpi-row">
+      <div class="kpi"><div class="label">Total vCons</div><div class="value">${totals.total}</div>
+        <div class="delta">${totals.standard} standard · ${totals.extended} extended${totals.encrypted ? ' · ' + totals.encrypted + ' encrypted' : ''}</div></div>
+      <div class="kpi"><div class="label">Unique parties</div><div class="value">${allParties.size}</div>
+        <div class="delta">${allTels.size} unique phone numbers</div></div>
+      <div class="kpi"><div class="label">Dialogs</div><div class="value">${totalDialogs}</div>
+        <div class="delta">across all conversations</div></div>
+      <div class="kpi"><div class="label">Analysis records</div><div class="value">${totalAnalysis}</div>
+        <div class="delta">transcripts, summaries, scores…</div></div>
+    </div>
+    <div class="chart-row">
+      <div class="chart-card"><div class="chart-title">Standard vs Extended <span class="hint">click to filter</span></div>
+        <div class="chart-wrap"><canvas id="c-cat"></canvas></div></div>
+      <div class="chart-card"><div class="chart-title">Extension usage <span class="hint">click to filter</span></div>
+        <div class="chart-wrap"><canvas id="c-ext"></canvas></div></div>
+      <div class="chart-card"><div class="chart-title">Channels <span class="hint">click to filter</span></div>
+        <div class="chart-wrap"><canvas id="c-chan"></canvas></div></div>
+      <div class="chart-card"><div class="chart-title">Conversations over time</div>
+        <div class="chart-wrap"><canvas id="c-time"></canvas></div></div>
+    </div>
+    <div class="chart-row" style="margin-top:16px;">
+      <div class="chart-card"><div class="chart-title">Conversation duration</div>
+        <div class="chart-wrap"><canvas id="c-dur"></canvas></div></div>
+      <div class="chart-card"><div class="chart-title">Hour of day</div>
+        <div class="chart-wrap"><canvas id="c-hour"></canvas></div></div>
+      <div class="chart-card"><div class="chart-title">Top phone numbers <span class="hint">click to filter</span></div>
+        <div class="chart-wrap"><canvas id="c-phones"></canvas></div></div>
+      <div class="chart-card"><div class="chart-title">Analysis vendors</div>
+        <div class="chart-wrap"><canvas id="c-vendors"></canvas></div></div>
+    </div>
+    <div class="chart-row" style="margin-top:16px; grid-template-columns: 1fr;">
+      <div class="chart-card">
+        <div class="chart-title">Call quality (MOS / R-Factor) over time <span class="hint">click a point to open the vCon</span></div>
+        <div class="chart-wrap" style="min-height:260px;"><canvas id="c-mos"></canvas></div>
+      </div>
+    </div>
+    <h2>Filter &amp; search</h2>
+    <div class="filter-bar">
+      <div class="field">
+        <label for="f-text">Free text</label>
+        <input id="f-text"  type="search" placeholder="subject, names, transcripts…" value="${escapeHtml(STATE.filters.text)}">
+      </div>
+      <div class="field">
+        <label for="f-phone">Phone number</label>
+        <input id="f-phone" type="search" placeholder="e.g. 415 555 0177" value="${escapeHtml(STATE.filters.phone)}">
+      </div>
+      <div class="field">
+        <label for="f-from">From</label>
+        <input id="f-from"  type="date" value="${escapeHtml(STATE.filters.dateFrom)}">
+      </div>
+      <div class="field">
+        <label for="f-to">To</label>
+        <input id="f-to"    type="date" value="${escapeHtml(STATE.filters.dateTo)}">
+      </div>
+      <div class="field" style="grid-column: span 2; min-width:0;">
+        <label>Extensions</label>
+        <div class="pill-group" id="pg-ext">
+          ${pillHtml('extension','__all__','Any')}
+          ${['Standard','CC','WTF','Consent','SIP','Lifecycle'].map(e => pillHtml('extension',e,e)).join('')}
+        </div>
+      </div>
+      <div class="field" style="grid-column: span 2; min-width:0;">
+        <label>Channels</label>
+        <div class="pill-group" id="pg-chan">
+          ${pillHtml('channel','__all__','Any')}
+          ${['audio','video','sms','webchat','email','voicemail'].map(c => pillHtml('channel',c,c)).join('')}
+        </div>
+      </div>
+      <div class="field" style="min-width:0;">
+        <label>Quality</label>
+        <div class="pill-group" id="pg-quality">
+          ${pillHtml('quality','__all__','Any')}
+          ${pillHtml('quality','has','Has call-quality')}
+        </div>
+      </div>
+      <div class="field" style="min-width:0;">
+        <label>Form</label>
+        <div class="pill-group" id="pg-form">
+          ${pillHtml('form','__all__','Any')}
+          ${pillHtml('form','unsigned','Unsigned')}
+          ${pillHtml('form','encrypted','🔒 Encrypted')}
+        </div>
+      </div>
+      <button class="reset-btn" id="reset">Reset filters</button>
+    </div>
+    <div class="result-line">Showing <strong>${filtered.length}</strong> of ${all.length} vCons</div>
+    <div class="card-grid" id="card-grid">
+      ${filtered.map(renderCard).join('') || '<div class="muted">No matching vCons.</div>'}
+    </div>
+  `;
+  // Wire filter inputs
+  bindFilterInputs();
+  // Charts based on the FULL corpus (so the user always has the global picture).
+  drawCategoryChart('c-cat',     all);
+  drawExtensionChart('c-ext',    all);
+  drawChannelChart('c-chan',     all);
+  drawTimelineChart('c-time',    all);
+  drawDurationChart('c-dur',     all);
+  drawHourChart('c-hour',        all);
+  drawTopPhonesChart('c-phones', all);
+  drawVendorsChart('c-vendors',  all);
+  drawMosChart('c-mos',          all);
+}
+function pillHtml(group, val, label) {
+  const set = STATE.filters[group];
+  const on  = set.has(val) ? ' on' : '';
+  return `<span class="pill${on}" data-group="${group}" data-val="${escapeHtml(val)}">${escapeHtml(label)}</span>`;
+}
+function renderCard(v) {
+  // Encrypted vCons get a distinct card with no content preview
+  if (v.__encrypted) {
+    return `
+      <div class="vcon-card encrypted" onclick="location.hash='/${v.uuid}'">
+        <div class="badges"><span class="badge enc">🔒 encrypted</span></div>
+        <div class="subject" style="color:var(--gray);font-style:italic;">Encrypted vCon — contents not viewable</div>
+        <div class="muted" style="font-size:.78rem;font-family:'Roboto Mono',monospace;word-break:break-all;">UUID: ${escapeHtml(v.uuid)}</div>
+        <div class="meta">
+          <span>📅 ${fmtDateOnly(v.created_at)}</span>
+          <span>🛡️ JWE / RFC 7516</span>
+        </div>
+      </div>`;
+  }
+  const r = v.__indexRow || {};
+  const created = fmtDateOnly(v.created_at);
+  const partyChips = (v.parties || []).slice(0,3).map(p => escapeHtml(p.name || p.tel || p.mailto || 'party')).join(' · ');
+  const more       = (v.parties||[]).length > 3 ? ` +${v.parties.length-3}` : '';
+  const extBadges  = (v.extensions || []).map(badgeForExt).join('');
+  const stdBadge   = (!v.extensions || !v.extensions.length) ? '<span class="badge std">standard</span>' : '';
+  const channels   = [...vconChannels(v)].slice(0,3).map(badgeForChannel).join('');
+  const dialogs    = (v.dialog||[]).length;
+  return `
+    <div class="vcon-card" onclick="location.hash='/${v.uuid}'">
+      <div class="badges">${stdBadge}${extBadges}${channels}</div>
+      <div class="subject">${escapeHtml(v.subject || '(no subject)')}</div>
+      <div class="muted" style="font-size:.78rem;">${escapeHtml(partyChips)}${more}</div>
+      <div class="meta">
+        <span>📅 ${created}</span>
+        <span>💬 ${dialogs} dialog${dialogs===1?'':'s'}</span>
+        <span>📊 ${(v.analysis||[]).length} analysis</span>
+        ${(v.attachments||[]).length ? `<span>📎 ${v.attachments.length}</span>` : ''}
+      </div>
+    </div>`;
+}
+function bindFilterInputs() {
+  document.getElementById('f-text').addEventListener('input',  e => { STATE.filters.text     = e.target.value; refreshCards(); });
+  document.getElementById('f-phone').addEventListener('input', e => { STATE.filters.phone    = e.target.value; refreshCards(); });
+  document.getElementById('f-from').addEventListener('change', e => { STATE.filters.dateFrom = e.target.value; refreshCards(); });
+  document.getElementById('f-to').addEventListener('change',   e => { STATE.filters.dateTo   = e.target.value; refreshCards(); });
+  document.querySelectorAll('.pill').forEach(p => {
+    p.addEventListener('click', () => {
+      const grp = p.dataset.group;
+      const val = p.dataset.val;
+      const set = STATE.filters[grp];
+      if (val === '__all__') {
+        set.clear(); set.add('__all__');
+      } else {
+        set.delete('__all__');
+        if (set.has(val)) set.delete(val); else set.add(val);
+        if (set.size === 0) set.add('__all__');
+      }
+      // Repaint pills + cards
+      document.querySelectorAll(`.pill[data-group="${grp}"]`).forEach(el => {
+        el.classList.toggle('on', set.has(el.dataset.val));
+      });
+      refreshCards();
+    });
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    STATE.filters = {text:'', phone:'', dateFrom:'', dateTo:'',
+                     extension:new Set(['__all__']), channel:new Set(['__all__']),
+                     quality:new Set(['__all__']),  form:new Set(['__all__'])};
+    renderList();
+  });
+}
+function refreshCards() {
+  const filtered = STATE.vcons.filter(vconMatchesFilters);
+  document.getElementById('card-grid').innerHTML =
+    filtered.map(renderCard).join('') || '<div class="muted">No matching vCons.</div>';
+  document.querySelector('.result-line').innerHTML =
+    `Showing <strong>${filtered.length}</strong> of ${STATE.vcons.length} vCons`;
+}
+//---------------- Charts ----------------------------------------------
+function destroyCharts() { for (const k in STATE.charts) STATE.charts[k]?.destroy?.(); STATE.charts = {}; }
+const PALETTE = ['#1072ba','#65a7db','#17477e','#fdb73e','#8bad44','#5e91cc','#a4d0ef','#354c59'];
+const EXT_LIST_FOR_FILTER = ['CC','WTF','Consent','SIP','Lifecycle'];
+// ---- click-to-filter helpers (driven by chart clicks) ----
+function reflectFilterChanges() {
+  // Re-paint pills + cards. Don't redraw charts (they show the full corpus).
+  document.querySelectorAll('.pill').forEach(el => {
+    const set = STATE.filters[el.dataset.group];
+    if (set) el.classList.toggle('on', set.has(el.dataset.val));
+  });
+  const phoneEl = document.getElementById('f-phone');
+  if (phoneEl) phoneEl.value = STATE.filters.phone;
+  refreshCards();
+}
+function setExtensionFilter(values /* array of strings */) {
+  STATE.filters.extension = new Set(values.length ? values : ['__all__']);
+  reflectFilterChanges();
+}
+function toggleInSet(set, val) {
+  set.delete('__all__');
+  if (set.has(val)) set.delete(val); else set.add(val);
+  if (set.size === 0) set.add('__all__');
+}
+function clickedCategory(label) {
+  // 'Standard' selects only std vCons; 'Extended' selects vCons that have any extension
+  const set = STATE.filters.extension;
+  if (label === 'Standard') {
+    // toggle Standard alone
+    if (set.has('Standard') && set.size === 1) set.clear();
+    else { set.clear(); set.add('Standard'); }
+  } else { // 'Extended'
+    const wantedExt = new Set(EXT_LIST_FOR_FILTER);
+    const same = set.size === wantedExt.size && [...wantedExt].every(x => set.has(x));
+    if (same) set.clear();
+    else { set.clear(); EXT_LIST_FOR_FILTER.forEach(e => set.add(e)); }
+  }
+  if (set.size === 0) set.add('__all__');
+  reflectFilterChanges();
+}
+function clickedExtension(label) {
+  toggleInSet(STATE.filters.extension, label);
+  reflectFilterChanges();
+}
+function clickedChannel(label) {
+  toggleInSet(STATE.filters.channel, label);
+  reflectFilterChanges();
+}
+function clickedPhone(phone) {
+  // populate the phone filter with the digits of the clicked party tel
+  STATE.filters.phone = (STATE.filters.phone === phone) ? '' : phone;
+  reflectFilterChanges();
+}
+// ---- chart drawers ----
+function drawCategoryChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const enc = vcons.filter(v =>  v.__encrypted).length;
+  const std = vcons.filter(v => !v.__encrypted && !(v.extensions||[]).length).length;
+  const ext = vcons.length - std - enc;
+  const labels = ['Standard','Extended','Encrypted'];
+  const data   = [std, ext, enc];
+  const colors = [PALETTE[1], PALETTE[0], '#354c59'];
+  STATE.charts.cat = new Chart(ctx, {
+    type: 'doughnut',
+    data: {labels, datasets:[{data, backgroundColor: colors, borderColor:'#fff', borderWidth:2}]},
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom', labels:{font:{family:'Roboto'}, color:'#5a646a'}}},
+      onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+      onClick: (_e, els) => {
+        if (!els.length) return;
+        const lbl = labels[els[0].index];
+        if (lbl === 'Encrypted') { /* drive the Form filter */
+          const set = STATE.filters.form;
+          if (set.has('encrypted') && set.size === 1) set.clear();
+          else { set.clear(); set.add('encrypted'); }
+          if (set.size === 0) set.add('__all__');
+          reflectFilterChanges();
+        } else clickedCategory(lbl);
+      },
+    },
+  });
+}
+function drawExtensionChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const counts = {};
+  for (const v of vcons) for (const e of (v.extensions||[])) counts[e] = (counts[e]||0)+1;
+  const labels = Object.keys(counts).sort();
+  STATE.charts.ext = new Chart(ctx, {
+    type: 'bar',
+    data: {labels, datasets:[{data: labels.map(l => counts[l]), backgroundColor: PALETTE, borderRadius:4}]},
+    options: {
+      responsive:true, maintainAspectRatio:false, indexAxis:'y',
+      plugins:{legend:{display:false}},
+      scales:{x:{beginAtZero:true, ticks:{stepSize:1, color:'#5a646a'}}, y:{ticks:{color:'#17477e'}}},
+      onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+      onClick: (_e, els) => { if (els.length) clickedExtension(labels[els[0].index]); },
+    },
+  });
+}
+function drawChannelChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const counts = {};
+  for (const v of vcons) for (const ch of vconChannels(v)) counts[ch] = (counts[ch]||0)+1;
+  const labels = Object.keys(counts).sort();
+  STATE.charts.chan = new Chart(ctx, {
+    type: 'bar',
+    data: {labels, datasets:[{data: labels.map(l => counts[l]), backgroundColor: PALETTE[0], borderRadius:4}]},
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{beginAtZero:true, ticks:{stepSize:1, color:'#5a646a'}}, x:{ticks:{color:'#17477e'}}},
+      onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+      onClick: (_e, els) => { if (els.length) clickedChannel(labels[els[0].index]); },
+    },
+  });
+}
+function drawTimelineChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const buckets = {};
+  for (const v of vcons) {
+    if (!v.created_at) continue;
+    const d = new Date(v.created_at);
+    const key = d.toISOString().slice(0,10);
+    buckets[key] = (buckets[key]||0)+1;
+  }
+  const labels = Object.keys(buckets).sort();
+  STATE.charts.time = new Chart(ctx, {
+    type: 'line',
+    data: {labels, datasets:[{data: labels.map(l => buckets[l]), borderColor: PALETTE[0], backgroundColor:'rgba(16,114,186,.15)', tension:.3, fill:true, pointRadius:3, pointBackgroundColor:PALETTE[0]}]},
+    options: {responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{beginAtZero:true, ticks:{stepSize:1, color:'#5a646a'}}, x:{ticks:{color:'#17477e', maxRotation:0, autoSkip:true, maxTicksLimit:8}}}},
+  });
+}
+function drawDurationChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const buckets = ['<1m','1–5m','5–15m','15–60m','>60m','none'];
+  const counts = [0,0,0,0,0,0];
+  for (const v of vcons) {
+    if (v.__encrypted) continue;   // can't measure what we can't see
+    let total = 0, found = false;
+    for (const d of (v.dialog||[])) {
+      if (d.duration != null) { total += Number(d.duration); found = true; }
+    }
+    if (!found) { counts[5]++; continue; }
+    if      (total < 60)    counts[0]++;
+    else if (total < 300)   counts[1]++;
+    else if (total < 900)   counts[2]++;
+    else if (total < 3600)  counts[3]++;
+    else                    counts[4]++;
+  }
+  STATE.charts.dur = new Chart(ctx, {
+    type: 'bar',
+    data: {labels: buckets, datasets:[{data: counts, backgroundColor: PALETTE[1], borderRadius:4}]},
+    options: {responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{beginAtZero:true, ticks:{stepSize:1, color:'#5a646a'}}, x:{ticks:{color:'#17477e'}}}},
+  });
+}
+function drawHourChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const hours = new Array(24).fill(0);
+  for (const v of vcons) for (const d of (v.dialog||[])) {
+    if (!d.start) continue;
+    const t = new Date(d.start);
+    if (!isNaN(t)) hours[t.getUTCHours()]++;
+  }
+  const labels = hours.map((_,i) => String(i).padStart(2,'0'));
+  STATE.charts.hour = new Chart(ctx, {
+    type: 'bar',
+    data: {labels, datasets:[{data: hours, backgroundColor: PALETTE[3], borderRadius:3}]},
+    options: {responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{title:(items)=>'Hour ' + items[0].label + ' UTC'}}},
+      scales:{y:{beginAtZero:true, ticks:{stepSize:1, color:'#5a646a'}}, x:{ticks:{color:'#17477e', maxRotation:0, autoSkip:true, maxTicksLimit:12}}}},
+  });
+}
+function drawTopPhonesChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const counts = {};
+  for (const v of vcons) for (const p of (v.parties||[])) {
+    if (!p.tel) continue;
+    const norm = normalizePhone(p.tel);
+    counts[norm] = (counts[norm]||0)+1;
+  }
+  const labels = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k])=>k);
+  const data   = labels.map(l => counts[l]);
+  STATE.charts.phones = new Chart(ctx, {
+    type: 'bar',
+    data: {labels, datasets:[{data, backgroundColor: PALETTE[0], borderRadius:4}]},
+    options: {
+      responsive:true, maintainAspectRatio:false, indexAxis:'y',
+      plugins:{legend:{display:false}},
+      scales:{x:{beginAtZero:true, ticks:{stepSize:1, color:'#5a646a'}}, y:{ticks:{color:'#17477e', font:{family:'Roboto Mono', size:10}}}},
+      onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+      onClick: (_e, els) => { if (els.length) clickedPhone(labels[els[0].index]); },
+    },
+  });
+}
+function drawMosChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  // collect (start_time, mos, r_factor, vcon_uuid, subject) for every vCon with a call_quality analysis
+  const pts = [];
+  for (const v of vcons) {
+    const q = callQualityFor(v);
+    if (!q) continue;
+    const start = (v.dialog && v.dialog[0] && v.dialog[0].start) || v.created_at;
+    if (!start) continue;
+    pts.push({
+      x: new Date(start).getTime(),
+      mos: q.mos != null ? Number(q.mos) : null,
+      rf:  q.r_factor != null ? Number(q.r_factor) : null,
+      uuid: v.uuid,
+      subject: v.subject,
+    });
+  }
+  pts.sort((a,b) => a.x - b.x);
+  if (!pts.length) {
+    ctx.parentElement.innerHTML =
+      '<div class="muted" style="padding:60px 0;text-align:center;">No vCons with call_quality analysis yet.</div>';
+    return;
+  }
+  const labels = pts.map(p => new Date(p.x).toLocaleString(undefined,
+                          {month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit'}));
+  const mosData = pts.map(p => p.mos);
+  const rfData  = pts.map(p => p.rf);
+  STATE.charts.mos = new Chart(ctx, {
+    type: 'line',
+    data: {labels, datasets: [
+      {label:'MOS', data: mosData, yAxisID:'y',
+        borderColor: PALETTE[0], backgroundColor:'rgba(16,114,186,.15)',
+        pointBackgroundColor: mosData.map(m => mosColor(m)),
+        pointRadius: 6, pointHoverRadius: 8, tension: .25, fill: true},
+      {label:'R-Factor', data: rfData, yAxisID:'y2',
+        borderColor: PALETTE[3], backgroundColor:'rgba(253,183,62,.10)',
+        pointBackgroundColor: PALETTE[3],
+        pointRadius: 4, pointHoverRadius: 6, tension: .25, fill: false, borderDash:[4,4]},
+    ]},
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: {position:'bottom', labels:{font:{family:'Roboto'}, color:'#5a646a'}},
+        tooltip: {
+          callbacks: {
+            title: (items) => pts[items[0].dataIndex].subject,
+            afterBody: (items) => {
+              const p = pts[items[0].dataIndex];
+              return [`MOS:      ${p.mos ?? '—'}`,
+                      `R-Factor: ${p.rf  ?? '—'}`,
+                      `Quality:  ${qualityRating(p.mos)}`];
+            },
+          },
+        },
+      },
+      scales: {
+        y:  {title:{display:true, text:'MOS (1–5)', color:'#1072ba'},
+             min:1, max:5, ticks:{stepSize:0.5, color:'#5a646a'}},
+        y2: {title:{display:true, text:'R-Factor (0–100)', color:'#fdb73e'},
+             min:0, max:100, position:'right', grid:{drawOnChartArea:false},
+             ticks:{stepSize:20, color:'#5a646a'}},
+        x:  {ticks:{color:'#17477e', maxRotation:0, autoSkip:true, maxTicksLimit:12}},
+      },
+      onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+      onClick: (_e, els) => {
+        if (!els.length) return;
+        const idx = els[0].index;
+        if (pts[idx]) location.hash = '/' + pts[idx].uuid;
+      },
+    },
+  });
+}
+function mosColor(m) {
+  if (m == null) return '#999';
+  if (m >= 4.0)  return '#8bad44';   // green — excellent / good
+  if (m >= 3.6)  return '#65a7db';   // blue — good
+  if (m >= 3.1)  return '#fdb73e';   // gold — fair
+  if (m >= 2.6)  return '#e57373';   // light red — poor
+  return '#b71c1c';                  // deep red — bad
+}
+function qualityRating(m) {
+  if (m == null) return '—';
+  if (m >= 4.3) return 'excellent';
+  if (m >= 4.0) return 'good';
+  if (m >= 3.6) return 'fair';
+  if (m >= 3.1) return 'poor';
+  if (m >= 2.6) return 'bad';
+  return 'unusable';
+}
+function drawVendorsChart(id, vcons) {
+  const ctx = document.getElementById(id);
+  const counts = {};
+  for (const v of vcons) for (const a of (v.analysis||[])) {
+    if (!a.vendor) continue;
+    counts[a.vendor] = (counts[a.vendor]||0)+1;
+  }
+  const labels = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k])=>k);
+  const data   = labels.map(l => counts[l]);
+  STATE.charts.vendors = new Chart(ctx, {
+    type: 'bar',
+    data: {labels, datasets:[{data, backgroundColor: PALETTE.slice(0, labels.length), borderRadius:4}]},
+    options: {responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{beginAtZero:true, ticks:{stepSize:1, color:'#5a646a'}}, x:{ticks:{color:'#17477e', maxRotation:30, minRotation:0}}}},
+  });
+}
+//---------------- Detail view -----------------------------------------
+function renderDetail(v) {
+  destroyCharts();
+  // Encrypted vCons render a stub detail page — no content visible.
+  if (v.__encrypted) {
+    return renderEncryptedDetail(v);
+  }
+  const dialogsHtml = (v.dialog || []).map((d,i) => renderDialog(d,i,v)).join('');
+  const analysisHtml = (v.analysis || []).map((a,i) => renderAnalysis(a,i,v)).join('') ||
+                       '<div class="muted">No analysis records.</div>';
+  const attHtml = (v.attachments || []).map((a,i) => renderAttachment(a,i,v)).join('') ||
+                       '<div class="muted">No attachments.</div>';
+  const partiesHtml = (v.parties || []).map(renderParty).join('');
+  const groupHtml = (v.group || []).length ?
+    `<div class="section">
+       <h2>Linked vCons (group)</h2>
+       <ul style="margin-left:18px;font-size:.9rem;line-height:1.7;">
+         ${(v.group).map(g => {
+            const linked = STATE.byUuid.get(g.uuid);
+            if (linked) return `<li><a href="#/${g.uuid}">${escapeHtml(linked.subject || g.uuid)}</a></li>`;
+            return `<li><span class="muted">${escapeHtml(g.uuid)} (not in this corpus)</span></li>`;
+         }).join('')}
+       </ul></div>` : '';
+  const ext = v.extensions || [];
+  const stdBadge = !ext.length ? '<span class="badge std">standard</span>' : '';
+  APP.innerHTML = `
+    <a class="back-link" onclick="history.back()">&larr; Back to all vCons</a>
+    <div class="detail-header">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        ${stdBadge}${ext.map(badgeForExt).join('')}
+        ${[...vconChannels(v)].map(badgeForChannel).join('')}
+      </div>
+      <h1>${escapeHtml(v.subject || '(no subject)')}</h1>
+      <div class="meta-grid">
+        <div><span class="key">UUID</span><span class="val" style="font-family:'Roboto Mono',monospace;font-size:.78rem;">${escapeHtml(v.uuid)}</span></div>
+        <div><span class="key">Created</span><span class="val">${fmtDate(v.created_at)}</span></div>
+        ${v.updated_at ? `<div><span class="key">Updated</span><span class="val">${fmtDate(v.updated_at)}</span></div>` : ''}
+        <div><span class="key">vCon ver.</span><span class="val">${escapeHtml(v.vcon || '—')}</span></div>
+        <div><span class="key">File</span><span class="val">${escapeHtml(v.__file)}</span></div>
+        ${v.must_support && v.must_support.length ? `<div><span class="key">Must support</span><span class="val">${v.must_support.map(escapeHtml).join(', ')}</span></div>` : ''}
+      </div>
+    </div>
+    <div class="section"><h2>Parties (${(v.parties||[]).length})</h2>
+      <div class="party-grid">${partiesHtml}</div></div>
+    <div class="section"><h2>Dialogs (${(v.dialog||[]).length})</h2>
+      ${dialogsHtml}</div>
+    <div class="section"><h2>Analysis (${(v.analysis||[]).length})</h2>
+      ${analysisHtml}</div>
+    <div class="section"><h2>Attachments (${(v.attachments||[]).length})</h2>
+      ${attHtml}</div>
+    ${groupHtml}
+    <div class="section">
+      <h2>Raw vCon JSON</h2>
+      <details class="collapsible">
+        <summary>Show raw JSON</summary>
+        <pre class="json-block">${escapeHtml(JSON.stringify(v, (k, val) => (typeof k === 'string' && k.startsWith('__')) ? undefined : val, 2))}</pre>
+      </details>
+    </div>
+  `;
+  // Wire up media error handlers (script tags injected via innerHTML don't execute)
+  (v.dialog || []).forEach((d, i) => {
+    if (d.type !== 'recording') return;
+    const m = document.getElementById('media-' + i);
+    if (!m) return;
+    m.addEventListener('error', () => {
+      const wrap = document.getElementById('media-wrap-' + i);
+      if (!wrap) return;
+      const isVideo = m.dataset.isvideo === '1';
+      const ext = isVideo ? 'mp4' : 'wav';
+      wrap.innerHTML =
+        `<div class="media-unavailable">⚠️ Media unavailable at this URL. Update ` +
+        `<code>dialog[${i}].url</code> in the vCon to point at a real <code>.${ext}</code> asset.</div>` +
+        wrap.innerHTML;
+    });
+  });
+  // Wire up WTF segment seek handlers
+  document.querySelectorAll('.wtf-seg[data-dialog][data-start]').forEach(seg => {
+    seg.addEventListener('click', () => {
+      const dIdx = seg.dataset.dialog;
+      if (dIdx === '') return;
+      const start = parseFloat(seg.dataset.start);
+      const m = document.getElementById('media-' + dIdx);
+      if (m) {
+        m.currentTime = start;
+        m.play().catch(()=>{});
+        m.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    });
+  });
+}
+function renderEncryptedDetail(v) {
+  const j = v.__jwe || {};
+  const ph = j.protected || {};
+  const up = j.unprotected || {};
+  APP.innerHTML = `
+    <a class="back-link" onclick="history.back()">&larr; Back to all vCons</a>
+    <div class="detail-header" style="background:#354c59; color:#fff; border-color:#354c59;">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <span class="badge enc">🔒 encrypted</span>
+      </div>
+      <h1 style="color:#fff;">Encrypted vCon</h1>
+      <p style="font-size:.95rem; color:rgba(255,255,255,.85); max-width: 70ch;">
+        This vCon's contents are sealed in a JWE (JSON Web Encryption, RFC 7516).
+        The audio, transcript, parties, and analysis are not readable from the file alone —
+        they're protected by AES-256-GCM with a key the operator did not include in this repo.
+        Only the holder of the symmetric key (or the recipient of an encrypted_key claim) can decrypt.
+      </p>
+      <div class="meta-grid" style="margin-top:14px;">
+        <div><span class="key" style="color:rgba(255,255,255,.7);">UUID</span>
+             <span class="val" style="color:#fff;font-family:'Roboto Mono',monospace;font-size:.78rem;">${escapeHtml(v.uuid || '—')}</span></div>
+        <div><span class="key" style="color:rgba(255,255,255,.7);">Created</span>
+             <span class="val" style="color:#fff;">${fmtDate(v.created_at)}</span></div>
+        <div><span class="key" style="color:rgba(255,255,255,.7);">File</span>
+             <span class="val" style="color:#fff;">${escapeHtml(v.__file || '—')}</span></div>
+      </div>
+    </div>
+    <div class="section">
+      <h2>JWE structure</h2>
+      <p class="muted" style="font-size:.85rem;margin-bottom:12px;">
+        These are the only fields visible without the key. The actual conversation data
+        (parties, dialogs, transcripts, attachments) is inside <code>ciphertext</code> and unreadable.
+      </p>
+      <div class="kv-grid">
+        <div class="kv"><div class="k">algorithm (alg)</div>     <div class="v">${escapeHtml(ph.alg || '—')}</div></div>
+        <div class="kv"><div class="k">encryption (enc)</div>     <div class="v">${escapeHtml(ph.enc || '—')}</div></div>
+        <div class="kv"><div class="k">key id (kid)</div>          <div class="v" style="font-family:'Roboto Mono',monospace;font-size:.85rem;">${escapeHtml(ph.kid || '—')}</div></div>
+        <div class="kv"><div class="k">content type (cty)</div>    <div class="v">${escapeHtml(ph.cty || up.cty || '—')}</div></div>
+        <div class="kv"><div class="k">IV (nonce)</div>            <div class="v" style="font-family:'Roboto Mono',monospace;font-size:.78rem;word-break:break-all;">${escapeHtml(j.iv || '—')}</div></div>
+        <div class="kv"><div class="k">auth tag</div>              <div class="v" style="font-family:'Roboto Mono',monospace;font-size:.78rem;word-break:break-all;">${escapeHtml(j.tag || '—')}</div></div>
+        <div class="kv"><div class="k">ciphertext length</div>     <div class="v">${j.ciphertext_len || 0} chars (base64url)</div></div>
+        <div class="kv"><div class="k">encrypted_key</div>         <div class="v">${j.encrypted_key ? '(present, key wrapping)' : '(empty — alg=dir, direct AES key)'}</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <h2>Visible (unprotected) header</h2>
+      <p class="muted" style="font-size:.85rem;margin-bottom:8px;">
+        Visible to anyone, used for routing and indexing — but <em>not</em> integrity-protected.
+        Only put non-sensitive metadata here.
+      </p>
+      <pre class="json-block">${escapeHtml(JSON.stringify(up, null, 2))}</pre>
+    </div>
+  `;
+}
+function renderParty(p, i) {
+  const role = p.role ? `<span class="role">${escapeHtml(p.role)}</span>` : '';
+  const rows = [];
+  if (p.tel)          rows.push(`<div>📞 <a href="tel:${escapeHtml(p.tel)}">${escapeHtml(p.tel)}</a></div>`);
+  if (p.mailto)       rows.push(`<div>✉️ <a href="mailto:${escapeHtml(p.mailto)}">${escapeHtml(p.mailto)}</a></div>`);
+  if (p.timezone)     rows.push(`<div>🕐 ${escapeHtml(p.timezone)}</div>`);
+  if (p.validation)   rows.push(`<div>✓ ${escapeHtml(p.validation)}</div>`);
+  if (p.contact_list) rows.push(`<div>📋 ${escapeHtml(p.contact_list)}</div>`);
+  if (p.civicaddress) rows.push(`<div>📍 ${escapeHtml([p.civicaddress.locality, p.civicaddress.region, p.civicaddress.country].filter(Boolean).join(', '))}</div>`);
+  return `
+    <div class="party-card">
+      <div class="pname">${escapeHtml(p.name || '(unnamed)')}${role}</div>
+      <div class="pmeta">${rows.join('')}</div>
+    </div>`;
+}
+const CHANNEL_ICONS = {
+  audio:    '🎙️', video: '🎬', text: '💬', sms: '💬',
+  webchat:  '💻', email: '✉️', voicemail: '📭', other: '📦',
+};
+function renderDialog(d, i, v) {
+  const ch = classifyChannel(d);
+  const icon = CHANNEL_ICONS[ch] || '📦';
+  const partiesNames = (d.parties||[]).map(p => (v.parties[p]?.name || `party#${p}`)).join(', ');
+  const orig = (d.originator != null) ? (v.parties[d.originator]?.name || `party#${d.originator}`) : '—';
+  let body = '';
+  if (d.type === 'recording' && d.metadata_only) {
+    body = `<div class="media-unavailable" style="background:var(--bg-soft);border-color:var(--blue-pale);color:var(--gray);">
+              📋 Call metadata only — no recording was retained.
+            </div>`;
+  } else if (d.type === 'recording') {
+    const isVideo = (d.mediatype || '').startsWith('video/');
+    const url = resolveMediaUrl(d);
+    const tag = isVideo ?
+      `<video id="media-${i}" data-isvideo="1" controls preload="metadata" src="${escapeHtml(url)}"></video>` :
+      `<audio id="media-${i}" data-isvideo="0" controls preload="metadata" src="${escapeHtml(url)}"></audio>`;
+    body = `
+      <div id="media-wrap-${i}">${tag}</div>
+      <div class="url-line">📎 <a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(d.filename || url)}</a></div>
+      ${d.content_hash ? `<div class="url-line">🔐 ${escapeHtml(d.content_hash)} (${escapeHtml(d.alg||'')})</div>` : ''}
+    `;
+  } else if (typeof d.body === 'string') {
+    body = `<div class="text-bubble">${escapeHtml(d.body)}</div>`;
+  } else if (d.url) {
+    body = `<div class="url-line">📎 <a href="${escapeHtml(d.url)}" target="_blank" rel="noopener">${escapeHtml(d.filename || d.url)}</a></div>`;
+  }
+  // CC extension fields
+  const cc = [];
+  if (d.campaign)         cc.push(`<span class="badge cc">campaign: ${escapeHtml(d.campaign)}</span>`);
+  if (d.interaction_type) cc.push(`<span class="badge cc">${escapeHtml(d.interaction_type)}</span>`);
+  if (d.interaction_id)   cc.push(`<span class="badge cc">int: ${escapeHtml(d.interaction_id)}</span>`);
+  if (d.skill)            cc.push(`<span class="badge cc">skill: ${escapeHtml(d.skill)}</span>`);
+  const partyHist = d.party_history && d.party_history.length ? `
+    <details class="collapsible" style="margin-top:8px;">
+      <summary>Party history (${d.party_history.length})</summary>
+      <ul style="margin-left:18px;font-size:.83rem;line-height:1.6;margin-top:4px;">
+        ${d.party_history.map(h => `<li><strong>${escapeHtml(v.parties[h.party]?.name || 'party#'+h.party)}</strong> — ${escapeHtml(h.event)} @ ${fmtDate(h.time)}</li>`).join('')}
+      </ul>
+    </details>` : '';
+  return `
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <span style="font-size:1.2rem;">${icon}</span>
+        <strong style="text-transform:capitalize;">${escapeHtml(d.type || 'dialog')}</strong>
+        <span class="muted">·</span>
+        <span>${fmtDate(d.start)}</span>
+        ${d.duration!=null ? `<span class="muted">· ${fmtDuration(d.duration)}</span>` : ''}
+        <span class="muted">·</span>
+        <span>${escapeHtml(d.mediatype || '—')}</span>
+        <span class="muted">·</span>
+        <span>parties: ${escapeHtml(partiesNames)} (orig: ${escapeHtml(orig)})</span>
+        ${d.disposition ? `<span class="badge std">${escapeHtml(d.disposition)}</span>` : ''}
+        ${cc.join('')}
+      </div>
+      <div class="dialog-body">
+        ${body}
+        ${partyHist}
+      </div>
+    </div>`;
+}
+function tryParseJson(s) { try { return [true, JSON.parse(s)]; } catch { return [false, null]; } }
+function renderAnalysis(a, i, v) {
+  const head = `
+    <div class="ahead">
+      <span class="atype">${escapeHtml(a.type || 'analysis')}</span>
+      <span class="vendor">${escapeHtml([a.vendor, a.product, a.schema].filter(Boolean).join(' · '))}</span>
+      ${(a.dialog||[]).length ? `<span class="vendor">→ dialog ${a.dialog.join(', ')}</span>` : ''}
+    </div>`;
+  // WTF transcript: schema starts with WTF or body parses as JSON with .segments
+  let parsed = null;
+  if (typeof a.body === 'string') {
+    const [ok, obj] = tryParseJson(a.body);
+    if (ok) parsed = obj;
+  }
+  let body;
+  if (a.type === 'call_quality' && parsed && (parsed.mos != null || parsed.r_factor != null)) {
+    body = renderCallQuality(parsed);
+  } else if (a.type === 'call_detail_record' && parsed && typeof parsed === 'object') {
+    body = renderCDR(parsed);
+  } else if (parsed && Array.isArray(parsed.segments)) {
+    // WTF-style transcript
+    const refDialog = (a.dialog && a.dialog.length) ? a.dialog[0] : null;
+    const speakers = parsed.speakers || [];
+    const speakerLookup = {};
+    for (const sp of speakers) speakerLookup[sp.speaker] = sp;
+    const segs = parsed.segments.map(seg => {
+      const sp = speakerLookup[seg.speaker] || {};
+      const partyName = (sp.party != null && v.parties[sp.party]) ? v.parties[sp.party].name : seg.speaker;
+      const role = sp.role ? `<span class="role">${escapeHtml(sp.role)}</span>` : '';
+      const ts = `${seg.start.toFixed(1)}s → ${seg.end.toFixed(1)}s`;
+      const cls = seg.redaction ? 'wtf-seg redacted' : 'wtf-seg';
+      return `<div class="${cls}" data-dialog="${refDialog!=null?refDialog:''}" data-start="${seg.start}">
+        <span class="ts">${escapeHtml(ts)}</span>
+        <span class="speaker">${escapeHtml(partyName)}${role}</span>
+        <span class="text">${escapeHtml(seg.text)}</span>
+      </div>`;
+    }).join('');
+    const meta = parsed.quality ? `<div class="muted" style="font-size:.78rem;margin-bottom:6px;">confidence: ${parsed.quality.overall_confidence ?? '—'} · redaction: ${parsed.quality.redaction_applied ? 'yes' : 'no'}</div>` : '';
+    body = `${meta}<div class="wtf-segments">${segs}</div>`;
+  } else if (parsed && typeof parsed === 'object') {
+    // Generic JSON (sentiment / scorecard / disposition / etc.) — pretty kv
+    body = renderJsonKv(parsed);
+  } else if (typeof a.body === 'string') {
+    body = `<div class="body-text">${escapeHtml(a.body)}</div>`;
+  } else if (a.url) {
+    body = `<div class="url-line">📎 <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener">${escapeHtml(a.filename || a.url)}</a></div>`;
+  } else {
+    body = '<div class="muted">(empty)</div>';
+  }
+  return `<div class="analysis-card">${head}${body}</div>`;
+}
+function renderCallQuality(q) {
+  const mos = q.mos != null ? Number(q.mos) : null;
+  const rf  = q.r_factor != null ? Number(q.r_factor) : null;
+  const grade = qualityRating(mos);
+  const color = mosColor(mos);
+  // The other call-quality metrics surface as KV cards.
+  const meta = {};
+  for (const k of ['concealed_seconds','jitter_buffer_discards','burst_loss_avg_packets',
+                   'codec_impact_ie','codec','jitter_ms','avg_loss_pct',
+                   'latency_ms_round_trip','pdd_ms','pdd_threshold_ms',
+                   'samples_total','rating']) {
+    if (q[k] !== undefined) meta[k] = q[k];
+  }
+  const rfPct = rf != null ? Math.max(0, Math.min(100, rf)) : 0;
+  return `
+    <div class="cq-panel">
+      <div class="cq-mos" style="color:${color}; border-color:${color};">
+        <div class="cq-mos-num">${mos != null ? mos.toFixed(2) : '—'}</div>
+        <div class="cq-mos-lbl">MOS</div>
+        <div class="cq-mos-grade">${escapeHtml(grade)}</div>
+      </div>
+      <div class="cq-rf">
+        <div class="cq-rf-head">
+          <span><strong>R-Factor</strong></span>
+          <span>${rf != null ? rf.toFixed(1) : '—'} / 100</span>
+        </div>
+        <div class="cq-rf-bar"><div class="cq-rf-fill" style="width:${rfPct}%;background:${color};"></div></div>
+        <div class="cq-rf-scale">
+          <span>0</span><span>50</span><span>80 good</span><span>100</span>
+        </div>
+      </div>
+    </div>
+    ${renderJsonKv(meta)}`;
+}
+// ---- Call Detail Record ----------------------------------------------
+// Renders a softswitch-style CDR (the kind a B2BUA / SBC hands to a BSS
+// for rating + billing). Fields are grouped: route, headline KPIs,
+// charging, parties, technical. Falls back gracefully if fields missing.
+function renderCDR(c) {
+  const f = (k, def='—') => (c[k] != null && c[k] !== '' ? c[k] : def);
+  const fmtMoney = n => n == null ? '—' :
+    (Math.abs(n) < 0.01 ? `$${Number(n).toFixed(4)}` : `$${Number(n).toFixed(2)}`);
+  const fmtDur = s => {
+    if (s == null) return '—';
+    const m = Math.floor(s/60), r = s - m*60;
+    return `${m}m ${r.toString().padStart(2,'0')}s`;
+  };
+  const causeClass = (c.q850_cause === 16 || c.disposition === 'ANSWERED')
+    ? 'cause-ok' : 'cause-fail';
+  const route = `
+    <div class="cdr-route">
+      <div class="leg">
+        <div class="leg-label">A — Calling Party</div>
+        <div class="leg-num">${escapeHtml(String(f('calling_number')))}</div>
+        <div class="leg-meta">
+          ${escapeHtml(f('ingress_trunk',''))} · ${escapeHtml(f('ingress_carrier',''))}<br/>
+          src ip ${escapeHtml(f('ingress_src_ip',''))}
+          ${c.calling_presentation ? ` · pres ${escapeHtml(c.calling_presentation)}` : ''}
+        </div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="leg">
+        <div class="leg-label">B — Called Party</div>
+        <div class="leg-num">${escapeHtml(String(f('called_number')))}</div>
+        <div class="leg-meta">
+          ${escapeHtml(f('egress_trunk',''))} · ${escapeHtml(f('egress_carrier',''))}<br/>
+          dst ip ${escapeHtml(f('egress_dst_ip',''))}
+          ${c.lrn ? ` · lrn ${escapeHtml(c.lrn)}` : ''}
+        </div>
+      </div>
+    </div>`;
+  const headline = `
+    <div class="cdr-headline">
+      <div class="cdr-stat">
+        <div class="lbl">Duration</div>
+        <div class="val">${escapeHtml(fmtDur(c.duration_seconds))}</div>
+      </div>
+      <div class="cdr-stat charge">
+        <div class="lbl">Charge (${escapeHtml(f('currency','USD'))})</div>
+        <div class="val">${escapeHtml(fmtMoney(c.charge_amount_usd))}</div>
+      </div>
+      <div class="cdr-stat">
+        <div class="lbl">Billing Min</div>
+        <div class="val">${escapeHtml(String(f('billing_minutes')))}</div>
+      </div>
+      <div class="cdr-stat">
+        <div class="lbl">Rate / min</div>
+        <div class="val">${escapeHtml(fmtMoney(c.rate_per_minute_usd))}</div>
+      </div>
+      <div class="cdr-stat ${causeClass}">
+        <div class="lbl">Disposition</div>
+        <div class="val">${escapeHtml(String(f('disposition')))}</div>
+      </div>
+      <div class="cdr-stat ${causeClass}">
+        <div class="lbl">SIP / Q.850</div>
+        <div class="val">${escapeHtml(String(f('sip_response')))} · ${escapeHtml(String(f('q850_cause')))}</div>
+      </div>
+    </div>`;
+  // Identifiers (top), then sections of grouped fields.
+  const identGroup = {
+    record_type:    f('record_type'),
+    record_id:      f('record_id'),
+    sip_call_id:    f('sip_call_id'),
+    correlation_id: f('correlation_id'),
+    switch_id:      f('switch_id'),
+    cdr_version:    f('cdr_version'),
+  };
+  const timingGroup = {
+    setup_time:    f('setup_time'),
+    alerting_time: f('alerting_time'),
+    answer_time:   f('answer_time'),
+    release_time:  f('release_time'),
+    pdd_ms:        f('pdd_ms'),
+    ring_ms:       f('ring_ms'),
+    release_party: f('release_party'),
+    q850_cause_text: f('q850_cause_text'),
+  };
+  const ratingGroup = {
+    rated:               f('rated'),
+    rate_plan:           f('rate_plan'),
+    rate_per_minute_usd: f('rate_per_minute_usd'),
+    billable_seconds:    f('billable_seconds'),
+    billing_minutes:     f('billing_minutes'),
+    charge_amount_usd:   f('charge_amount_usd'),
+    currency:            f('currency'),
+    charge_indicator:    f('charge_indicator'),
+    jurisdiction:        f('jurisdiction'),
+    route_label:         f('route_label'),
+  };
+  const partyGroup = {
+    calling_number:       f('calling_number'),
+    called_number:        f('called_number'),
+    charge_number:        f('charge_number'),
+    calling_presentation: f('calling_presentation'),
+    calling_screening:    f('calling_screening'),
+    calling_nature:       f('calling_nature'),
+    called_nature:        f('called_nature'),
+    lrn:                  f('lrn'),
+  };
+  const techGroup = {
+    codec:          f('codec'),
+    media_path:     f('media_path'),
+    transport:      f('transport'),
+    pcap_filename:  f('pcap_filename'),
+  };
+  return `
+    <div class="cdr-panel">
+      ${route}
+      ${headline}
+      <div class="cdr-section-title">Identifiers</div>
+      ${renderJsonKv(identGroup)}
+      <div class="cdr-section-title">Timing &amp; release</div>
+      ${renderJsonKv(timingGroup)}
+      <div class="cdr-section-title">Rating &amp; charging</div>
+      ${renderJsonKv(ratingGroup)}
+      <div class="cdr-section-title">Party detail</div>
+      ${renderJsonKv(partyGroup)}
+      <div class="cdr-section-title">Media / transport</div>
+      ${renderJsonKv(techGroup)}
+      <details class="collapsible" style="margin-top:10px;">
+        <summary>Raw CDR JSON</summary>
+        <pre class="json-block">${escapeHtml(JSON.stringify(c, null, 2))}</pre>
+      </details>
+    </div>`;
+}
+function renderConsent(c, v, a) {
+  // c: parsed consent body (vCon-Consent/0.x)
+  const fmtPurpose = s => String(s || '')
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, m => m.toUpperCase());
+  const fmtTime = s => {
+    if (!s) return '';
+    try { return new Date(s).toLocaleString(); } catch { return String(s); }
+  };
+  // Header: who granted, when it expires
+  const partyIdx = Array.isArray(c.parties) ? c.parties[0] : (a && a.party);
+  const grantor  = partyIdx != null && v.parties[partyIdx] ? v.parties[partyIdx].name : null;
+  const grantorRole = partyIdx != null && v.parties[partyIdx] ? v.parties[partyIdx].role : null;
+  const dialogRef = Array.isArray(c.dialog) && c.dialog.length
+    ? `dialog ${c.dialog.join(', ')}` : null;
+  const headerBits = [];
+  if (grantor)      headerBits.push(`<span>Granted by <strong>${escapeHtml(grantor)}</strong>${grantorRole ? ` (${escapeHtml(grantorRole)})` : ''}</span>`);
+  if (dialogRef)    headerBits.push(`<span>scope: ${escapeHtml(dialogRef)}</span>`);
+  if (c.expires_at) headerBits.push(`<span>expires <strong>${escapeHtml(fmtTime(c.expires_at))}</strong></span>`);
+  if (c.consent_version) headerBits.push(`<span>spec: <strong>${escapeHtml(c.consent_version)}</strong></span>`);
+  // Per-purpose chips
+  const items = (c.consents || []).map(it => {
+    const cls   = it.granted ? 'granted' : 'denied';
+    const glyph = it.granted ? '✓' : '✕';
+    const when  = it.granted_at ? `granted ${fmtTime(it.granted_at)}`
+                : it.denied_at  ? `denied ${fmtTime(it.denied_at)}`
+                : '';
+    return `<div class="consent-item ${cls}">
+      <div class="consent-mark ${cls}" aria-hidden="true">${glyph}</div>
+      <div class="consent-text">
+        <span class="consent-purpose">${escapeHtml(fmtPurpose(it.purpose))}</span>
+        ${when ? `<span class="consent-when">${escapeHtml(when)}</span>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  // Extras: AI preferences. (SCITT receipt lives in the Lifecycle panel —
+  // transparency-log evidence is a property of the whole lifecycle, not of
+  // consent specifically. Consent events are themselves one of the things
+  // logged there.)
+  const extras = [];
+  if (c.ai_preferences) {
+    const ai = c.ai_preferences;
+    const bits = [];
+    if (ai.allow_inference != null) bits.push(`inference: <strong>${ai.allow_inference ? 'allowed' : 'denied'}</strong>`);
+    if (ai.allow_training  != null) bits.push(`training: <strong>${ai.allow_training  ? 'allowed' : 'denied'}</strong>`);
+    if (bits.length) extras.push(`<div><span>AI preferences — </span>${bits.join(' · ')}</div>`);
+  }
+  return `<div class="consent-panel">
+    <div class="consent-meta">${headerBits.join('<span style="color:var(--blue-pale);">|</span>')}</div>
+    <div class="consent-grid">${items || '<div class="muted">No consent items.</div>'}</div>
+    ${extras.length ? `<div class="consent-extras">${extras.join('')}</div>` : ''}
+  </div>`;
+}
+function renderLifecycle(lc, v, a) {
+  // lc: parsed lifecycle body (vCon-Lifecycle-SCITT/0.x)
+  // Title-case each word, then fix canonical capitalisation for tokens
+  // that aren't plain English words: vCon (lowercase-v / capital-C) and
+  // standard acronyms like PCI / PII / SIP / SMS / API.
+  const FMT_OVERRIDES = {
+    'Vcon': 'vCon',
+    'Pci':  'PCI',
+    'Pii':  'PII',
+    'Sip':  'SIP',
+    'Sms':  'SMS',
+    'Api':  'API',
+  };
+  const fmtName = s => String(s || '')
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, m => m.toUpperCase())
+    .replace(/\b(Vcon|Pci|Pii|Sip|Sms|Api)\b/g, w => FMT_OVERRIDES[w]);
+  const fmtTime = s => {
+    if (!s) return '';
+    try { return new Date(s).toLocaleString(); } catch { return String(s); }
+  };
+  // Classify event for dot colour
+  const klass = name => {
+    const n = String(name || '').toLowerCase();
+    if (n.includes('redact'))                                      return 'redact';
+    if (n.endsWith('_sent') || n === 'email_sent')                 return 'send';
+    if (n.endsWith('_completed') || n.endsWith('_captured')
+        || n === 'transcribed' || n === 'summarised'
+        || n === 'summarized')                                     return 'complete';
+    return 'start';
+  };
+  // Sort events chronologically (some files list them in workflow order, not time order)
+  const events = (lc.events || []).slice().sort((x, y) => {
+    const tx = new Date(x.at || 0).getTime();
+    const ty = new Date(y.at || 0).getTime();
+    return tx - ty;
+  });
+  const t0 = events.length ? new Date(events[0].at).getTime() : 0;
+  // Header — `transparency_service` is rendered in the SCITT footer block
+  // below, not here, so this row stays focused on the lifecycle itself.
+  const headerBits = [];
+  if (lc.lifecycle_version)      headerBits.push(`<span>spec: <strong>${escapeHtml(lc.lifecycle_version)}</strong></span>`);
+  headerBits.push(`<span><strong>${events.length}</strong> events</span>`);
+  // Timeline rows
+  const rows = events.map(ev => {
+    const cls = klass(ev.event);
+    const tEv = new Date(ev.at).getTime();
+    const dt  = isFinite(tEv - t0) ? `+${humanDelta(tEv - t0)}` : '';
+    let detailsHtml = '';
+    if (ev.details && typeof ev.details === 'object') {
+      const flat = Object.entries(ev.details).map(([k, val]) => {
+        let v;
+        if (Array.isArray(val)) v = val.map(x => Array.isArray(x) ? `[${x.join(' – ')}]` : String(x)).join(', ');
+        else if (val && typeof val === 'object') v = JSON.stringify(val);
+        else v = String(val);
+        return `<strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}`;
+      }).join(' · ');
+      if (flat) detailsHtml = `<div class="lc-event-details">${flat}</div>`;
+    }
+    const receiptHtml = ev.receipt
+      ? `<div class="lc-event-receipt">receipt: ${scittReceiptLink(ev.receipt)}</div>`
+      : '';
+    return `<div class="lc-event">
+      <div class="lc-dot ${cls}"></div>
+      <div class="lc-event-head">
+        <span class="lc-event-name">${escapeHtml(fmtName(ev.event))}</span>
+        <span class="lc-event-time">${escapeHtml(fmtTime(ev.at))}${dt ? ' · ' + escapeHtml(dt) : ''}</span>
+        ${ev.actor ? `<span class="lc-event-actor">by <code>${escapeHtml(ev.actor)}</code></span>` : ''}
+      </div>
+      ${detailsHtml}
+      ${receiptHtml}
+    </div>`;
+  }).join('');
+  // SCITT footer: the lifecycle log is the artifact whose transparency we're
+  // attesting. Show the transparency service URL and the most recent event's
+  // receipt as the current head of the log for this vCon.
+  const latest = events[events.length - 1];
+  const headReceiptUrn = (lc.scitt_receipt && lc.scitt_receipt.receipt_id)
+                        || (latest && latest.receipt)
+                        || null;
+  const tsUrl = (lc.scitt_receipt && lc.scitt_receipt.transparency_service)
+                || lc.transparency_service
+                || null;
+  let scittFooter = '';
+  if (tsUrl || headReceiptUrn) {
+    const tsBits = [];
+    if (headReceiptUrn) {
+      tsBits.push(`<span><span class="lc-scitt-label">head receipt</span> ${scittReceiptLink(headReceiptUrn)}</span>`);
+    }
+    if (tsUrl) {
+      tsBits.push(`<span><span class="lc-scitt-label">transparency service</span> <a href="${escapeHtml(tsUrl)}" target="_blank" rel="noopener">${escapeHtml(tsUrl)}</a></span>`);
+    }
+    scittFooter = `<div class="lc-scitt">
+      <div class="lc-scitt-title">
+        <strong>SCITT</strong>: Supply Chain Integrity, Transparency, and Trust
+        <span class="draft">(IETF Internet-Draft)</span>
+      </div>
+      <div class="lc-scitt-row">${tsBits.join('<span style="color:var(--blue-pale);">|</span>')}</div>
+      <div class="muted" style="font-size:.72rem;">Every lifecycle event above is a signed statement appended to the transparency log; the head receipt is the most recent one for this vCon.</div>
+    </div>`;
+  }
+  return `<div class="lifecycle-panel">
+    <div class="lc-meta">${headerBits.join('<span style="color:var(--blue-pale);">|</span>')}</div>
+    <div class="lc-timeline">${rows || '<div class="muted">No events.</div>'}</div>
+    ${scittFooter}
+  </div>`;
+}
+// Turn a "urn:scitt:receipt:<id>" string into a link to the receipt viewer.
+// Only URNs that have a real COSE_Sign1 receipt on disk (as advertised by
+// media/scitt-receipts/_manifest.json, loaded into STATE.scittReceiptIds
+// during boot) are rendered as clickable links. Anything else falls back
+// to plain <code> so the URN is still visible.
+function scittReceiptLink(urn) {
+  const s = String(urn || '');
+  const m = s.match(/^urn:scitt:receipt:([A-Za-z0-9_-]+)$/);
+  if (m && STATE.scittReceiptIds.has(m[1])) {
+    const href = `scitt-receipt.html?id=${encodeURIComponent(m[1])}`;
+    return `<a href="${href}" target="_blank" rel="noopener" title="Open the verifiable COSE_Sign1 receipt"><code>${escapeHtml(s)}</code></a>`;
+  }
+  return `<code>${escapeHtml(s)}</code>`;
+}
+function humanDelta(ms) {
+  if (ms < 0) ms = 0;
+  const s = Math.round(ms / 1000);
+  if (s < 60)        return `${s}s`;
+  if (s < 3600)      return `${Math.floor(s/60)}m ${s%60}s`;
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  return `${h}h ${m}m`;
+}
+function rawJsonBlock(obj, label) {
+  return `<details class="raw-json"><summary>${escapeHtml(label || 'Show raw JSON')}</summary>
+    <pre class="json-block">${escapeHtml(JSON.stringify(obj, null, 2))}</pre>
+  </details>`;
+}
+function renderJsonKv(obj) {
+  // If it's a flat object with primitives, render as KV grid; otherwise fall back to JSON block.
+  const isFlatPrim = obj && typeof obj === 'object' && !Array.isArray(obj) &&
+    Object.values(obj).every(v => v == null || ['string','number','boolean'].includes(typeof v));
+  if (isFlatPrim) {
+    const items = Object.entries(obj).map(([k,v]) => `
+      <div class="kv">
+        <div class="k">${escapeHtml(k)}</div>
+        <div class="v">${escapeHtml(String(v))}</div>
+      </div>`).join('');
+    return `<div class="kv-grid">${items}</div>`;
+  }
+  // Try arrays of flat objects (e.g. action items)
+  if (Array.isArray(obj) && obj.every(o => o && typeof o === 'object' && !Array.isArray(o))) {
+    const cols = Array.from(new Set(obj.flatMap(o => Object.keys(o))));
+    return `<div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:.85rem;">
+        <thead><tr>${cols.map(c => `<th style="text-align:left;padding:6px 10px;border-bottom:1px solid var(--blue-pale);color:var(--gray);text-transform:uppercase;font-size:.72rem;">${escapeHtml(c)}</th>`).join('')}</tr></thead>
+        <tbody>${obj.map(row => `<tr>${cols.map(c => `<td style="padding:6px 10px;border-bottom:1px solid var(--bg-soft);color:var(--navy);">${escapeHtml(row[c] != null ? String(row[c]) : '')}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+  // Else: JSON block
+  return `<pre class="json-block">${escapeHtml(JSON.stringify(obj, null, 2))}</pre>`;
+}
+// ---- SIP signaling: message trace (draft-howe-vcon-sip-signaling §6.2) ----
+// Renders the structured INVITE/100/180/200/ACK/BYE exchange as a ladder
+// diagram between party A and party B, with timestamps and selected
+// headers (notably the Identity header when STIR/SHAKEN is in play).
+function renderSipMessageTrace(t, v, a) {
+  const msgs = Array.isArray(t.messages) ? t.messages : [];
+  const partyName = (idx) => v.parties && v.parties[idx] ? v.parties[idx].name : ('Party #'+idx);
+  const fmtTs = (s) => {
+    if (!s) return '';
+    const d = new Date(s);
+    if (isNaN(d)) return s;
+    return d.toISOString().replace('T',' ').replace('Z','').replace(/\.\d{3}/, m => m);
+  };
+  const HEADER_HIGHLIGHT = ['Call-ID', 'CSeq', 'Contact', 'Identity', 'P-Asserted-Identity', 'User-Agent'];
+  const headerSummary = (h) => {
+    if (!h) return '';
+    const keys = HEADER_HIGHLIGHT.filter(k => h[k] != null);
+    if (!keys.length) return '';
+    return keys.map(k => `<div><strong>${escapeHtml(k)}</strong>: ${escapeHtml(String(h[k])).slice(0,180)}</div>`).join('');
+  };
+  const rows = msgs.map((m, idx) => {
+    const isReq  = !!m.method;
+    const isProv = m.status_code != null && m.status_code >= 100 && m.status_code < 200;
+    const isOk   = m.status_code != null && m.status_code >= 200 && m.status_code < 300;
+    const isErr  = m.status_code != null && m.status_code >= 400;
+    const labelCls = isReq ? 'req' : (isProv ? 'prov' : (isOk ? 'ok' : (isErr ? 'err' : '')));
+    const label = isReq ? m.method : `${m.status_code} ${m.status_text || ''}`;
+    const cell = `<div class="row-${m.party === 0 ? 'a' : 'b'}">
+        <div class="label ${labelCls}">${escapeHtml(label)}</div>
+        <div class="ident">${headerSummary(m.headers)}</div>
+      </div>`;
+    const empty = `<div class="row-${m.party === 0 ? 'b' : 'a'} dim"></div>`;
+    return `<div class="row-ts">${escapeHtml(fmtTs(m.timestamp))}</div>
+            ${m.party === 0 ? cell + empty : empty + cell}`;
+  }).join('');
+  const meta = `
+    <div class="sip-header">
+      <span><strong>Call-ID</strong>: ${escapeHtml(t.call_id || '')}</span>
+      <span><strong>Trace version</strong>: ${escapeHtml(t.version || '')}</span>
+      <span><strong>${escapeHtml(partyName(0))}</strong> ↔ <strong>${escapeHtml(partyName(1))}</strong></span>
+    </div>`;
+  return `
+    <div class="sip-panel">
+      ${meta}
+      <div class="sip-ladder">
+        <div class="lh">Timestamp</div>
+        <div class="lh">${escapeHtml(partyName(0))} (A)</div>
+        <div class="lh">${escapeHtml(partyName(1))} (B)</div>
+        ${rows}
+      </div>
+    </div>`;
+}
+// ---- STIR/SHAKEN verification report (draft-howe-vcon-sip-signaling §7.3) ----
+// Renders the attestation badge and verifier result alongside the KV grid.
+function renderStirVerificationReport(r, v, a) {
+  const attest = r.attestation || null;
+  const result = (r.result || '').toLowerCase();
+  let badgeCls = 'verified';
+  let badgeLabel = attest || '—';
+  let badgeIsNone = false;
+  if (result === 'no-signature') {
+    badgeCls = 'nosig'; badgeLabel = 'NO SIG'; badgeIsNone = true;
+  } else if (result === 'failed' || result === 'certificate-error' || result === 'stale') {
+    badgeCls = 'failed';
+  } else if (attest === 'A') {
+    badgeCls = 'verified';
+  } else if (attest === 'B') {
+    badgeCls = 'partial';
+  } else if (attest === 'C') {
+    badgeCls = 'gateway';
+  }
+  const headerName = (idx) => v.parties && v.parties[idx] ? v.parties[idx].name : ('Party #'+idx);
+  // Resolve TN -> party name if possible.
+  const tnToParty = {};
+  if (Array.isArray(v.parties)) {
+    v.parties.forEach((p, i) => {
+      const tn = (p.tel || '').replace(/[^+0-9]/g, '');
+      if (tn) tnToParty[tn] = p.name;
+    });
+  }
+  const tnLabel = (tn) => tnToParty[tn] ? ` (${tnToParty[tn]})` : '';
+  const dests = Array.isArray(r.dest_tn) ? r.dest_tn : (r.dest_tn ? [r.dest_tn] : []);
+  return `
+    <div class="stir-panel">
+      <div class="stir-headline">
+        <div class="stir-badge ${badgeCls}">
+          <div class="b-attest ${badgeIsNone ? 'none' : ''}">${escapeHtml(badgeLabel)}</div>
+          <div class="b-lbl">${badgeIsNone ? 'NO PASSporT' : 'ATTESTATION'}</div>
+        </div>
+        <div class="stir-result-block">
+          <div class="stir-result">Verification result: ${escapeHtml(result || '—')}</div>
+          <div class="stir-friendly">verifier: ${escapeHtml(r.verifier || '—')}</div>
+          <div class="stir-tns">
+            <span class="tn-label">orig</span> ${escapeHtml(r.orig_tn || '—')}${escapeHtml(tnLabel(r.orig_tn || ''))}
+            &nbsp;&rarr;&nbsp;
+            <span class="tn-label">dest</span> ${dests.map(t => escapeHtml(t) + escapeHtml(tnLabel(t))).join(', ') || '—'}
+          </div>
+          ${r.reason ? `<div class="stir-reason">${escapeHtml(r.reason)}</div>` : ''}
+        </div>
+      </div>
+    </div>`;
+}
+function renderAttachment(a, i, v) {
+  const label = a.purpose || a.type || 'attachment';
+  const head = `<div class="ahead">
+    <span class="atype">${escapeHtml(label)}</span>
+    <span class="vendor">${escapeHtml(a.mediatype || '')} ${a.filename ? '· ' + escapeHtml(a.filename) : ''}</span>
+    ${a.party != null ? `<span class="vendor">party: ${escapeHtml(v.parties[a.party]?.name || ('#'+a.party))}</span>` : ''}
+    ${(a.dialog||[]).length ? `<span class="vendor">→ dialog ${a.dialog.join(', ')}</span>` : ''}
+  </div>`;
+  let body = '';
+  if (typeof a.body === 'string') {
+    const [ok, obj] = tryParseJson(a.body);
+    if (ok) {
+      // Consent and lifecycle get dedicated visual panels + raw JSON underneath.
+      const looksLikeConsent = a.type === 'consent'
+        || (obj && Array.isArray(obj.consents) && typeof obj.consent_version === 'string');
+      const looksLikeLifecycle = a.type === 'lifecycle'
+        || (obj && Array.isArray(obj.events) && typeof obj.lifecycle_version === 'string');
+      // draft-howe-vcon-sip-signaling attachments — dispatch by `purpose`.
+      if      (a.purpose === 'sip-message-trace'
+               || (obj && Array.isArray(obj.messages) && obj.version && obj.call_id)) {
+        body = renderSipMessageTrace(obj, v, a) + rawJsonBlock(obj);
+      }
+      else if (a.purpose === 'stir-verification-report'
+               || (obj && typeof obj.verifier === 'string' && typeof obj.result === 'string')) {
+        body = renderStirVerificationReport(obj, v, a) + rawJsonBlock(obj);
+      }
+      else if (looksLikeConsent)   body = renderConsent(obj, v, a)   + rawJsonBlock(obj);
+      else if (looksLikeLifecycle) body = renderLifecycle(obj, v, a) + rawJsonBlock(obj);
+      else                         body = renderJsonKv(obj);
+    }
+    else    body = `<div class="body-text">${escapeHtml(a.body)}</div>`;
+  } else if (a.url) {
+    const localUrl = resolveMediaUrl(a);
+    const isPdf  = (a.mediatype || '').includes('pdf') || (a.filename || '').toLowerCase().endsWith('.pdf');
+    const preview = isPdf
+      ? `<iframe src="${escapeHtml(localUrl)}" style="width:100%;height:520px;border:1px solid var(--blue-pale);border-radius:6px;background:var(--bg-soft);" title="${escapeHtml(a.filename || 'PDF preview')}"></iframe>`
+      : '';
+    body = `${preview}
+      <div class="url-line">📎 <a href="${escapeHtml(localUrl)}" target="_blank" rel="noopener">${escapeHtml(a.filename || localUrl)}</a></div>
+      ${a.content_hash ? `<div class="url-line">🔐 ${escapeHtml(a.content_hash)} (${escapeHtml(a.alg||'')})</div>` : ''}`;
+  } else {
+    body = '<div class="muted">(empty)</div>';
+  }
+  return `<div class="analysis-card">${head}${body}</div>`;
+}
+//---------------- Boot ------------------------------------------------
+boot();
+</script>
+</body>
+</html>
