@@ -14,6 +14,7 @@ core-05 transfer types where a transfer happens. Run _index.py afterwards.
 Note: the ai_agent draft still says "session" (singular) in places where
 core-05 says "sessions" (array). These samples follow core-05.
 """
+raise SystemExit("OBSOLETE: the AI samples now come from _make_ai_demo.py. Do not run this script.")
 import hashlib
 import json
 import os

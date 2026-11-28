@@ -1,213 +1,458 @@
 {
   "_about": "Editorial metadata for the vCon Explorer. Keyed by sample filename. Augments the vCon records; never edits them. All conversations are SYNTHETIC sample data.",
   "_categories": {
-    "capture":    {"label": "Conversation Capture",     "description": "How vCons capture voice, video, SMS, email, chat and other channels."},
-    "ai":         {"label": "AI and Intelligence",      "description": "AI agents, conversation intelligence, tool invocations, model usage and orchestration."},
-    "contact":    {"label": "Contact Center",           "description": "Transfers, escalations, multi-session interactions, transcripts and service workflows."},
-    "network":    {"label": "Network Intelligence",     "description": "SIP signalling, STIR/SHAKEN, call detail records, media quality, latency, jitter and loss."},
-    "trust":      {"label": "Trust and Privacy",        "description": "Consent, redaction, encryption and controlled access to conversation information."},
-    "provenance": {"label": "Conversation Provenance",  "description": "Lifecycle management, SCITT receipts, integrity evidence and relationships between records."}
+    "capture": {
+      "label": "Conversation Capture",
+      "description": "How vCons capture voice, video, SMS, email, chat and other channels."
+    },
+    "ai": {
+      "label": "AI and Intelligence",
+      "description": "AI agents, conversation intelligence, tool invocations, model usage and orchestration."
+    },
+    "contact": {
+      "label": "Contact Center",
+      "description": "Transfers, escalations, multi-session interactions, transcripts and service workflows."
+    },
+    "network": {
+      "label": "Network Intelligence",
+      "description": "SIP signalling, STIR/SHAKEN, call detail records, media quality, latency, jitter and loss."
+    },
+    "trust": {
+      "label": "Trust and Privacy",
+      "description": "Consent, redaction, encryption and controlled access to conversation information."
+    },
+    "provenance": {
+      "label": "Conversation Provenance",
+      "description": "Lifecycle management, SCITT receipts, integrity evidence and relationships between records."
+    }
   },
   "vcon-01-sales-call.json": {
     "title": "A sales call about pricing",
     "summary": "A single voice conversation between a sales representative and a prospect, with transcript and analysis.",
-    "learn": ["How a single-dialog voice conversation is represented", "How analysis records sit alongside the dialog"],
-    "categories": ["capture"], "level": "Beginner"
+    "learn": [
+      "How a single-dialog voice conversation is represented",
+      "How analysis records sit alongside the dialog"
+    ],
+    "categories": [
+      "capture"
+    ],
+    "level": "Beginner"
   },
   "vcon-02-support-lockout.json": {
     "title": "A support call about a locked account",
     "summary": "A customer support voice call about an account lockout, showing a standard support conversation.",
-    "learn": ["Parties and their roles in a support call", "Transcripts stored as analysis"],
-    "categories": ["capture", "contact"], "level": "Beginner"
+    "learn": [
+      "Parties and their roles in a support call",
+      "Transcripts stored as analysis"
+    ],
+    "categories": [
+      "capture",
+      "contact"
+    ],
+    "level": "Beginner"
   },
   "vcon-03-team-standup.json": {
     "title": "A team standup recorded as a vCon",
     "summary": "An internal team meeting with a recording attachment, showing how media can be referenced from a vCon.",
-    "learn": ["How attachments reference media", "Summaries and transcripts as separate analysis records"],
-    "categories": ["capture"], "level": "Beginner"
+    "learn": [
+      "How attachments reference media",
+      "Summaries and transcripts as separate analysis records"
+    ],
+    "categories": [
+      "capture"
+    ],
+    "level": "Beginner"
   },
   "vcon-04-sms-thread.json": {
     "title": "An SMS thread",
     "summary": "A text message exchange represented as a sequence of dialogs, showing how messaging fits the same container as voice.",
-    "learn": ["Text messaging as dialogs", "One container format across channels"],
-    "categories": ["capture"], "level": "Beginner"
+    "learn": [
+      "Text messaging as dialogs",
+      "One container format across channels"
+    ],
+    "categories": [
+      "capture"
+    ],
+    "level": "Beginner"
   },
   "vcon-05-email-thread.json": {
     "title": "An email thread",
     "summary": "An email conversation with an attachment, showing asynchronous, multi-message exchanges.",
-    "learn": ["Asynchronous messages in a vCon", "Attachments alongside dialogs"],
-    "categories": ["capture"], "level": "Beginner"
+    "learn": [
+      "Asynchronous messages in a vCon",
+      "Attachments alongside dialogs"
+    ],
+    "categories": [
+      "capture"
+    ],
+    "level": "Beginner"
   },
   "vcon-06-webchat.json": {
     "title": "A web chat about a metrics page",
     "summary": "A six-dialog web chat session, showing how a longer text conversation is structured.",
-    "learn": ["Multi-dialog text conversations", "Analysis attached to a chat"],
-    "categories": ["capture"], "level": "Beginner"
+    "learn": [
+      "Multi-dialog text conversations",
+      "Analysis attached to a chat"
+    ],
+    "categories": [
+      "capture"
+    ],
+    "level": "Beginner"
   },
   "vcon-07-voicemail.json": {
     "title": "A voicemail",
     "summary": "A voicemail left for a recipient, showing a one-way recorded message.",
-    "learn": ["One-way recorded messages", "Recordings as dialogs"],
-    "categories": ["capture"], "level": "Beginner"
+    "learn": [
+      "One-way recorded messages",
+      "Recordings as dialogs"
+    ],
+    "categories": [
+      "capture"
+    ],
+    "level": "Beginner"
   },
   "vcon-08-conference-call.json": {
     "title": "A conference call",
     "summary": "A multi-party architecture review with several participants on one conversation.",
-    "learn": ["Multi-party conversations", "Party roles and identities"],
-    "categories": ["capture"], "level": "Intermediate"
+    "learn": [
+      "Multi-party conversations",
+      "Party roles and identities"
+    ],
+    "categories": [
+      "capture"
+    ],
+    "level": "Intermediate"
   },
   "vcon-09-telehealth.json": {
     "title": "A telehealth follow-up",
     "summary": "A video consultation with an attachment, showing how video channels are represented.",
-    "learn": ["Video as a channel", "Attachments on a video conversation"],
-    "categories": ["capture"], "level": "Beginner"
+    "learn": [
+      "Video as a channel",
+      "Attachments on a video conversation"
+    ],
+    "categories": [
+      "capture"
+    ],
+    "level": "Beginner"
   },
   "vcon-10-job-interview.json": {
     "title": "A job interview",
     "summary": "A recorded video interview with transcript and analysis.",
-    "learn": ["Video conversations with analysis", "Structured analysis records"],
-    "categories": ["capture"], "level": "Beginner"
+    "learn": [
+      "Video conversations with analysis",
+      "Structured analysis records"
+    ],
+    "categories": [
+      "capture"
+    ],
+    "level": "Beginner"
   },
   "vcon-11-cc-inbound-billing.json": {
     "title": "An inbound billing call with a SCITT receipt",
     "summary": "A contact-center billing call that carries a SCITT receipt reference, showing how a conversation record links to its lifecycle evidence.",
-    "learn": ["The CC extension for contact-centre fields", "What a SCITT receipts analysis record contains"],
-    "categories": ["contact", "provenance"], "level": "Intermediate", "featured": false
+    "learn": [
+      "The CC extension for contact-centre fields",
+      "What a SCITT receipts analysis record contains"
+    ],
+    "categories": [
+      "contact",
+      "provenance"
+    ],
+    "level": "Intermediate",
+    "featured": false
   },
   "vcon-12-cc-outbound-renewal-wtf.json": {
     "title": "An outbound renewal call with WTF transcription",
     "summary": "An outbound contact-centre call with a transcript in the World Transcription Format.",
-    "learn": ["Contact-centre fields on an outbound call", "The wtf_transcription analysis type"],
-    "categories": ["contact", "capture"], "level": "Intermediate"
+    "learn": [
+      "Contact-centre fields on an outbound call",
+      "The wtf_transcription analysis type"
+    ],
+    "categories": [
+      "contact",
+      "capture"
+    ],
+    "level": "Intermediate"
   },
   "vcon-13-cc-omnichannel.json": {
     "title": "An omnichannel IBAN update",
     "summary": "A contact-centre interaction across three dialogs and channels, showing one customer journey in a single record.",
-    "learn": ["Multiple dialogs in one interaction", "Omnichannel customer journeys"],
-    "categories": ["contact", "capture"], "level": "Intermediate"
+    "learn": [
+      "Multiple dialogs in one interaction",
+      "Omnichannel customer journeys"
+    ],
+    "categories": [
+      "contact",
+      "capture"
+    ],
+    "level": "Intermediate"
   },
   "vcon-14-cc-escalation-wtf.json": {
     "title": "A tier-3 escalation with a refund",
     "summary": "An escalated contact-centre call about a duplicate charge, with a WTF transcript.",
-    "learn": ["Escalation as a contact-centre workflow", "Transcripts for escalation review"],
-    "categories": ["contact"], "level": "Intermediate"
+    "learn": [
+      "Escalation as a contact-centre workflow",
+      "Transcripts for escalation review"
+    ],
+    "categories": [
+      "contact"
+    ],
+    "level": "Intermediate"
   },
   "vcon-15-cc-with-consent.json": {
     "title": "A KYC call recorded with consent",
     "summary": "A know-your-customer call with a consent attachment recording explicit permission to record.",
-    "learn": ["Consent as an attachment", "Recording notification and its record"],
-    "categories": ["trust", "contact"], "level": "Intermediate", "featured": false
+    "learn": [
+      "Consent as an attachment",
+      "Recording notification and its record"
+    ],
+    "categories": [
+      "trust",
+      "contact"
+    ],
+    "level": "Intermediate",
+    "featured": false
   },
   "vcon-16-cc-multisegment-transfer.json": {
     "title": "A hardware support call that moves between agents",
     "summary": "A multi-segment support call where the customer is transferred between sessions, showing how each segment and the transfer are recorded.",
-    "learn": ["Session segments and parent-child relationships", "Blind transfer events"],
-    "categories": ["contact"], "level": "Advanced", "featured": true, "featured_order": 5,
+    "learn": [
+      "Session segments and parent-child relationships",
+      "Blind transfer events"
+    ],
+    "categories": [
+      "contact"
+    ],
+    "level": "Advanced",
+    "featured": true,
+    "featured_order": 5,
     "featured_title": "Follow a customer through a transfer",
     "featured_hook": "One support call, three sessions, two transfers."
   },
   "vcon-17-cc-supervisor-monitor.json": {
     "title": "A supervisor-monitored support call",
     "summary": "A quality-monitored support call where a supervisor listens in, showing a monitoring participant on a call.",
-    "learn": ["Supervisor monitoring as a party role", "Quality-managed contact-centre calls"],
-    "categories": ["contact"], "level": "Intermediate"
+    "learn": [
+      "Supervisor monitoring as a party role",
+      "Quality-managed contact-centre calls"
+    ],
+    "categories": [
+      "contact"
+    ],
+    "level": "Intermediate"
   },
   "vcon-18-cc-sip-signaling.json": {
     "title": "A support call with STIR/SHAKEN attestation",
     "summary": "A support call that carries SIP signalling and STIR/SHAKEN verification information.",
-    "learn": ["SIP signalling records", "What STIR/SHAKEN attestation represents"],
-    "categories": ["network", "contact"], "level": "Advanced"
+    "learn": [
+      "SIP signalling records",
+      "What STIR/SHAKEN attestation represents"
+    ],
+    "categories": [
+      "network",
+      "contact"
+    ],
+    "level": "Advanced"
   },
   "vcon-19-cc-lifecycle-scitt.json": {
     "title": "A renewal call with a SCITT lifecycle trail",
     "summary": "A renewal call that includes lifecycle activity, redaction and SCITT receipt references.",
-    "learn": ["Lifecycle activity versus the conversation itself", "Receipts as references, not proof by presence alone"],
-    "categories": ["provenance", "trust", "contact"], "level": "Advanced", "featured": true, "featured_order": 7,
+    "learn": [
+      "Lifecycle activity versus the conversation itself",
+      "Receipts as references, not proof by presence alone"
+    ],
+    "categories": [
+      "provenance",
+      "trust",
+      "contact"
+    ],
+    "level": "Advanced",
+    "featured": true,
+    "featured_order": 7,
     "featured_title": "Trace a conversation's lifecycle",
     "featured_hook": "Where a conversation has been, and what evidence exists for it."
   },
   "vcon-20-cc-redacted-pci-pii.json": {
     "title": "A card-on-file update with redaction",
     "summary": "A contact-centre call in which payment card and personal data have been redacted.",
-    "learn": ["Redaction as data minimisation", "Derived records after redaction"],
-    "categories": ["trust", "contact"], "level": "Intermediate"
+    "learn": [
+      "Redaction as data minimisation",
+      "Derived records after redaction"
+    ],
+    "categories": [
+      "trust",
+      "contact"
+    ],
+    "level": "Intermediate"
   },
   "vcon-21-quality-santaclarita-scottsdale-pristine.json": {
     "title": "A pristine call across the Southwest",
     "summary": "A call between Santa Clarita and Scottsdale with a clean connection, used as the baseline for network comparisons.",
-    "learn": ["Call quality measurements at their best", "SIP signalling for a voice call"],
-    "categories": ["network"], "level": "Advanced", "featured": true, "featured_order": 4,
+    "learn": [
+      "Call quality measurements at their best",
+      "SIP signalling for a voice call"
+    ],
+    "categories": [
+      "network"
+    ],
+    "level": "Advanced",
+    "featured": true,
+    "featured_order": 4,
     "featured_title": "What a good call looks like",
     "featured_hook": "A clean connection, measured end to end."
   },
   "vcon-22-quality-nyc-boston-good.json": {
     "title": "A good narrowband call, New York to Boston",
     "summary": "A call between Manhattan and Boston over a narrowband path, showing a good but constrained connection.",
-    "learn": ["Narrowband codecs and their limits", "Reading MOS and R-Factor"],
-    "categories": ["network"], "level": "Advanced"
+    "learn": [
+      "Narrowband codecs and their limits",
+      "Reading MOS and R-Factor"
+    ],
+    "categories": [
+      "network"
+    ],
+    "level": "Advanced"
   },
   "vcon-23-quality-chicago-denver-degraded.json": {
     "title": "A call degraded by jitter and loss",
     "summary": "A call between Chicago and Denver with measurable jitter and packet loss.",
-    "learn": ["Jitter and its effect on playback", "Packet loss in call-quality metrics"],
-    "categories": ["network"], "level": "Advanced"
+    "learn": [
+      "Jitter and its effect on playback",
+      "Packet loss in call-quality metrics"
+    ],
+    "categories": [
+      "network"
+    ],
+    "level": "Advanced"
   },
   "vcon-24-quality-london-tokyo-latency.json": {
     "title": "A high-latency international call",
     "summary": "A London to Tokyo call where delay, not loss, dominates the quality picture.",
-    "learn": ["Latency versus loss", "Why international paths behave differently"],
-    "categories": ["network"], "level": "Advanced"
+    "learn": [
+      "Latency versus loss",
+      "Why international paths behave differently"
+    ],
+    "categories": [
+      "network"
+    ],
+    "level": "Advanced"
   },
   "vcon-25-quality-atlanta-miami-burst-loss.json": {
     "title": "A call hit by burst loss",
     "summary": "A call between Atlanta and Miami with heavy burst packet loss, showing short sharp losses rather than steady loss.",
-    "learn": ["Burst loss versus random loss", "Packet loss concealment in practice"],
-    "categories": ["network"], "level": "Advanced"
+    "learn": [
+      "Burst loss versus random loss",
+      "Packet loss concealment in practice"
+    ],
+    "categories": [
+      "network"
+    ],
+    "level": "Advanced"
   },
   "vcon-26-cc-webchat-to-voice-escalation.json": {
     "title": "From web chat to voice to email",
     "summary": "A billing dispute that moves across web chat, voice and email in one record, with consent and lifecycle information.",
-    "learn": ["Omnichannel escalation in one record", "Consent and lifecycle used together"],
-    "categories": ["capture", "contact", "trust", "provenance"], "level": "Advanced", "featured": true, "featured_order": 3,
+    "learn": [
+      "Omnichannel escalation in one record",
+      "Consent and lifecycle used together"
+    ],
+    "categories": [
+      "capture",
+      "contact",
+      "trust",
+      "provenance"
+    ],
+    "level": "Advanced",
+    "featured": true,
+    "featured_order": 3,
     "featured_title": "One customer, three channels",
     "featured_hook": "Web chat becomes a voice call becomes an email, all in one record."
   },
   "vcon-27-encrypted-internal-meeting.json": {
     "title": "An encrypted internal meeting",
     "summary": "A JSON Web Encryption record. Its contents are not readable here by design; the envelope and headers are visible.",
-    "learn": ["What encryption protects and what it does not", "Visible envelope versus encrypted contents"],
-    "categories": ["trust"], "level": "Advanced", "featured": true, "featured_order": 6,
+    "learn": [
+      "What encryption protects and what it does not",
+      "Visible envelope versus encrypted contents"
+    ],
+    "categories": [
+      "trust"
+    ],
+    "level": "Advanced",
+    "featured": true,
+    "featured_order": 6,
     "featured_title": "A record you cannot read",
     "featured_hook": "The envelope is visible. The conversation is not."
   },
-  "vcon-28-ai-receptionist.json": {
-    "title": "When AI Answers the Phone",
-    "summary": "Follow an AI agent as it answers a call, checks appointment availability and books an appointment.",
-    "learn": ["AI participant identity", "Tool invocation and results", "Token usage on a model"],
-    "categories": ["ai", "contact"], "level": "Intermediate", "featured": true, "featured_order": 1,
-    "featured_title": "When AI Answers the Phone",
-    "featured_hook": "An AI receptionist checks the calendar and books the appointment."
+  "_experiences": {
+    "PCI": {
+      "label": "Post-Conversation Intelligence",
+      "description": "A human call is completed first. Afterwards an AI agent transcribes it, extracts the appointment details, updates the patient system and writes a report. Nothing the AI did happened during the call."
+    },
+    "AIAC": {
+      "label": "AI-Assisted Conversation",
+      "description": "A human receptionist runs the call. An AI copilot listens in real time, looks things up and suggests replies. The caller only hears the receptionist, and the receptionist approves every booking."
+    },
+    "AIHC": {
+      "label": "AI-Handled Conversation",
+      "description": "An AI voice agent answers, discloses that it is automated, verifies the caller, changes the appointment through a tool call and ends the call. No human is on the line."
+    }
   },
-  "vcon-29-ai-assisted-call.json": {
-    "title": "A billing call with real-time AI assistance",
-    "summary": "A human-led billing call where an AI assistant supports the agent during the conversation.",
-    "learn": ["AI-assisted rather than AI-handled conversations", "Agent sessions alongside a human session"],
-    "categories": ["ai", "contact"], "level": "Intermediate"
+  "vcon-28-ai-pci.json": {
+    "title": "PCI: Post-Conversation Intelligence",
+    "summary": "A receptionist moves a dental cleaning. Afterwards an AI agent transcribes the call, extracts the details, updates the patient system and writes a report.",
+    "learn": [
+      "AI work that happens after the call ends",
+      "Diarised transcript and extracted appointment details",
+      "A failed API call, then a successful retry"
+    ],
+    "categories": [
+      "ai",
+      "contact"
+    ],
+    "level": "Intermediate",
+    "experience": "PCI",
+    "featured": true,
+    "featured_order": 1,
+    "featured_title": "PCI: after the call",
+    "featured_hook": "The human call ends first. Everything the AI does comes afterwards, and each step is logged."
   },
-  "vcon-30-ai-multiagent.json": {
-    "title": "One Conversation. Multiple AI Agents.",
-    "summary": "Discover how multiple AI agents collaborate to resolve a customer request, from triage through billing.",
-    "learn": ["Agent collaboration and delegation", "Session relationships", "Shared conversation context"],
-    "categories": ["ai", "contact"], "level": "Advanced", "featured": true, "featured_order": 2,
-    "featured_title": "One Conversation. Multiple AI Agents.",
-    "featured_hook": "A triage agent hands the case to a billing agent."
+  "vcon-29-ai-aiac.json": {
+    "title": "AIAC: AI-Assisted Conversation",
+    "summary": "A receptionist talks to the patient while an AI copilot looks up the record and checks availability. The receptionist approves the booking.",
+    "learn": [
+      "AI that runs during a live call without speaking to the caller",
+      "Recommendations linked to moments in the conversation",
+      "A timed-out calendar query, then a retry"
+    ],
+    "categories": [
+      "ai",
+      "contact"
+    ],
+    "level": "Intermediate",
+    "experience": "AIAC",
+    "featured": true,
+    "featured_order": 2,
+    "featured_title": "AIAC: the copilot in the room",
+    "featured_hook": "The AI never speaks to the caller. It helps the receptionist, and the receptionist makes the decision."
   },
-  "vcon-31-ai-governance.json": {
-    "title": "Can You Trust What an AI Agent Did?",
-    "summary": "Examine failed operations, retries, audit records and sensitive data redaction in an AI agent's actions.",
-    "learn": ["AI action auditing", "Tool invocation failures and retries", "Sensitive data handling"],
-    "categories": ["ai", "trust", "provenance"], "level": "Advanced", "featured": true, "featured_order": 8,
-    "featured_title": "Can You Trust What an AI Agent Did?",
-    "featured_hook": "A failed CRM update, a retry, and an audit trail."
+  "vcon-30-ai-aihc.json": {
+    "title": "AIHC: AI-Handled Conversation",
+    "summary": "An automated receptionist answers, discloses that it is AI, verifies the caller and reschedules the appointment through a tool call. It then sends the confirmation.",
+    "learn": [
+      "AI disclosure and interruption handling",
+      "Tool requests and responses inside the call",
+      "Caller speech and AI speech on separate tracks"
+    ],
+    "categories": [
+      "ai",
+      "contact"
+    ],
+    "level": "Advanced",
+    "experience": "AIHC",
+    "featured": true,
+    "featured_order": 3,
+    "featured_title": "AIHC: the call with no person on the line",
+    "featured_hook": "Listen to the call, then follow the tool calls that changed the appointment, in the same timeline."
   }
 }

@@ -1,0 +1,12 @@
+{
+  "request": {
+    "phone": "+1-555-010-0177",
+    "name": "Dana Whitfield",
+    "dob": "1984-05-17"
+  },
+  "response": {
+    "patient_id": "PT-30418",
+    "verified": true,
+    "method": "name+dob"
+  }
+}

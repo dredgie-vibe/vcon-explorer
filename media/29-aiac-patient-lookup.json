@@ -1,0 +1,19 @@
+{
+  "request": {
+    "name": "Dana Whitfield",
+    "dob": "1984-05-17"
+  },
+  "response": {
+    "patient_id": "PT-30418",
+    "name": "Dana Whitfield",
+    "dob": "1984-05-17",
+    "upcoming": [
+      {
+        "appointment_id": "AP-1203-0930",
+        "start": "2026-12-03T09:30:00-05:00",
+        "type": "Cleaning and check-up"
+      }
+    ],
+    "match": "name+dob"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "PATCH",
+    "path": "/patients/PT-30418/appointments/AP-1203-0930",
+    "body": {
+      "start": "2026-12-08T14:15:00-05:00",
+      "end": "2026-12-08T15:15:00-05:00",
+      "provider": "Dr. Okafor",
+      "reference": "BFD-884213",
+      "source": "call-recording"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "status": 503,
+        "error": "upstream_timeout",
+        "message": "Scheduling service did not respond in time"
+      }
+    },
+    {
+      "attempt": 2,
+      "response": {
+        "status": 200,
+        "appointment_id": "AP-1208-1415",
+        "record_version": 7,
+        "audit_id": "AUD-55721",
+        "reference": "BFD-884213"
+      }
+    }
+  ]
+}

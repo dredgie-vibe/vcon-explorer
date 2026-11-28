@@ -1,0 +1,15 @@
+{
+  "request": {
+    "appointment_id": "AP-1203-0930",
+    "new_start": "2026-12-08T14:15:00-05:00",
+    "new_end": "2026-12-08T15:15:00-05:00",
+    "provider": "Dr. Okafor",
+    "reference": "BFD-884213",
+    "caller_confirmed": true
+  },
+  "response": {
+    "status": "completed",
+    "appointment_id": "AP-1208-1415",
+    "reference": "BFD-884213"
+  }
+}

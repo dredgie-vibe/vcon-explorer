@@ -1,0 +1,545 @@
+{
+  "vcon": "0.5.0",
+  "uuid": "4f1c0a30-7d2e-4b19-9a6c-30c0ffee0030",
+  "created_at": "2026-11-26T10:12:04-05:00",
+  "subject": "AI-handled conversation: an automated receptionist rescheduling a cleaning",
+  "parties": [
+    {
+      "name": "Dana Whitfield",
+      "tel": "+1-555-010-0177"
+    },
+    {
+      "name": "AI receptionist (automated voice)",
+      "type": "bot",
+      "agent_meta": {
+        "model_id": "claude-sonnet-4-5",
+        "model_provider": "anthropic"
+      }
+    }
+  ],
+  "dialog": [
+    {
+      "type": "recording",
+      "start": "2026-11-26T10:12:04-05:00",
+      "duration": 78.9,
+      "parties": [
+        0,
+        1
+      ],
+      "mediatype": "audio/mp4",
+      "filename": "30-aihc-call.m4a",
+      "url": "https://media.vcon.example.net/30-aihc-call.m4a",
+      "disposition": "answered",
+      "interaction_type": "voice",
+      "interaction_id": "INT-AIHC-30",
+      "disclosure": "AI disclosure given at start of call"
+    },
+    {
+      "type": "recording",
+      "start": "2026-11-26T10:12:04-05:00",
+      "duration": 78.9,
+      "parties": [
+        0
+      ],
+      "mediatype": "audio/mp4",
+      "filename": "30-aihc-call-caller.m4a",
+      "url": "https://media.vcon.example.net/30-aihc-call-caller.m4a",
+      "disposition": "answered",
+      "interaction_type": "voice",
+      "track": "caller"
+    },
+    {
+      "type": "recording",
+      "start": "2026-11-26T10:12:04-05:00",
+      "duration": 78.9,
+      "parties": [
+        1
+      ],
+      "mediatype": "audio/mp4",
+      "filename": "30-aihc-call-ai.m4a",
+      "url": "https://media.vcon.example.net/30-aihc-call-ai.m4a",
+      "disposition": "answered",
+      "interaction_type": "voice",
+      "track": "ai-generated"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-26T10:12:04-05:00",
+      "duration": 7.51,
+      "parties": [
+        1
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Thank you for calling Bayside Family Dental. I am an automated AI assistant, and this call may be recorded. How can I help you?",
+      "model_id": "claude-sonnet-4-5",
+      "token_usage": {
+        "input": 1180,
+        "output": 41,
+        "total": 1221
+      },
+      "entry_id": "aihc-t0"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-26T10:12:17-05:00",
+      "duration": 4.89,
+      "parties": [
+        1
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "I can help with that. First, can you tell me your full name and date of birth?",
+      "model_id": "claude-sonnet-4-5",
+      "token_usage": {
+        "input": 1272,
+        "output": 31,
+        "total": 1303
+      },
+      "entry_id": "aihc-t2"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-26T10:12:28-05:00",
+      "duration": 9.42,
+      "parties": [
+        1
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Thank you, Dana. I've verified your identity. I can see your cleaning on Thursday the third of December at nine thirty with Dr. Okafor. Would you like to move it?",
+      "model_id": "claude-sonnet-4-5",
+      "token_usage": {
+        "input": 1364,
+        "output": 49,
+        "total": 1413
+      },
+      "entry_id": "aihc-t4"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-26T10:12:42-05:00",
+      "duration": 5.74,
+      "parties": [
+        1
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "I have Tuesday the eighth at two fifteen, or Wednesday the ninth at eleven twenty. Which would you like?",
+      "model_id": "claude-sonnet-4-5",
+      "token_usage": {
+        "input": 1456,
+        "output": 34,
+        "total": 1490
+      },
+      "entry_id": "aihc-t6"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-26T10:12:49-05:00",
+      "duration": 11.13,
+      "parties": [
+        1
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Got it. To confirm: I will move your cleaning from Thursday the third of December at nine thirty to Tuesday the eighth of December at two fifteen, with Dr. Okafor. Shall I make that change?",
+      "model_id": "claude-sonnet-4-5",
+      "token_usage": {
+        "input": 1548,
+        "output": 56,
+        "total": 1604
+      },
+      "entry_id": "aihc-t8"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-26T10:13:05-05:00",
+      "duration": 8.63,
+      "parties": [
+        1
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Thank you. Your appointment is updated. I will send you a text confirmation and a calendar invitation. Is there anything else I can help with?",
+      "model_id": "claude-sonnet-4-5",
+      "token_usage": {
+        "input": 1640,
+        "output": 42,
+        "total": 1682
+      },
+      "entry_id": "aihc-t10"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-26T10:13:18-05:00",
+      "duration": 3.91,
+      "parties": [
+        1
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Thanks for calling Bayside Family Dental, Dana. Goodbye.",
+      "model_id": "claude-sonnet-4-5",
+      "token_usage": {
+        "input": 1732,
+        "output": 19,
+        "total": 1751
+      },
+      "entry_id": "aihc-t12"
+    }
+  ],
+  "analysis": [
+    {
+      "type": "transcript",
+      "dialog": [
+        0
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "vendor": "Anthropic",
+      "product": "Claude Sonnet 4.5",
+      "body": "[00:00:00.800-00:00:08.310] AI receptionist (automated): Thank you for calling Bayside Family Dental. I am an automated AI assistant, and this call may be recorded. How can I help you?\n[00:00:09.210-00:00:12.810] Dana Whitfield (caller): Hi, I need to move my appointment on Thursday.\n[00:00:13.610-00:00:18.500] AI receptionist (automated): I can help with that. First, can you tell me your full name and date of birth?\n[00:00:19.100-00:00:23.570] Dana Whitfield (caller): Dana Whitfield. Seventeenth of May, nineteen eighty-four.\n[00:00:24.470-00:00:33.890] AI receptionist (automated): Thank you, Dana. I've verified your identity. I can see your cleaning on Thursday the third of December at nine thirty with Dr. Okafor. Would you like to move it?\n[00:00:34.790-00:00:38.070] Dana Whitfield (caller): Yes, to next week if you have something.\n[00:00:38.870-00:00:44.610] AI receptionist (automated): I have Tuesday the eighth at two fifteen, or Wednesday the ninth at eleven twenty. Which would you like?\n[00:00:42.310-00:00:44.230] Dana Whitfield (caller): Tuesday at two fifteen.\n[00:00:45.130-00:00:56.260] AI receptionist (automated): Got it. To confirm: I will move your cleaning from Thursday the third of December at nine thirty to Tuesday the eighth of December at two fifteen, with Dr. Okafor. Shall I make that change?\n[00:00:59.060-00:01:00.730] Dana Whitfield (caller): Yes, please.\n[00:01:01.630-00:01:10.260] AI receptionist (automated): Thank you. Your appointment is updated. I will send you a text confirmation and a calendar invitation. Is there anything else I can help with?\n[00:01:11.060-00:01:14.290] Dana Whitfield (caller): No, that's everything. Thanks.\n[00:01:14.990-00:01:18.900] AI receptionist (automated): Thanks for calling Bayside Family Dental, Dana. Goodbye."
+    },
+    {
+      "type": "summary",
+      "dialog": [
+        0
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "vendor": "Anthropic",
+      "product": "Claude Sonnet 4.5",
+      "body": "Automated receptionist verified the caller and moved a Thursday 3 December cleaning to Tuesday 8 December at 2:15 pm with Dr. Okafor after the caller confirmed. Confirmation text and calendar invitation were sent."
+    }
+  ],
+  "attachments": [
+    {
+      "purpose": "tool-response",
+      "mediatype": "application/json",
+      "filename": "30-aihc-patient-lookup.json",
+      "dialog": [
+        0
+      ],
+      "party": 1,
+      "url": "https://media.vcon.example.net/30-aihc-patient-lookup.json"
+    },
+    {
+      "purpose": "tool-response",
+      "mediatype": "application/json",
+      "filename": "30-aihc-existing-appointment.json",
+      "dialog": [
+        0
+      ],
+      "party": 1,
+      "url": "https://media.vcon.example.net/30-aihc-existing-appointment.json"
+    },
+    {
+      "purpose": "tool-request-response",
+      "mediatype": "application/json",
+      "filename": "30-aihc-calendar-availability.json",
+      "dialog": [
+        0
+      ],
+      "party": 1,
+      "url": "https://media.vcon.example.net/30-aihc-calendar-availability.json"
+    },
+    {
+      "purpose": "tool-request-response",
+      "mediatype": "application/json",
+      "filename": "30-aihc-reschedule.json",
+      "dialog": [
+        0
+      ],
+      "party": 1,
+      "url": "https://media.vcon.example.net/30-aihc-reschedule.json"
+    },
+    {
+      "purpose": "calendar-invitation",
+      "mediatype": "text/calendar",
+      "filename": "30-aihc-invite.ics",
+      "dialog": [
+        0
+      ],
+      "party": 1,
+      "url": "https://media.vcon.example.net/30-aihc-invite.ics"
+    },
+    {
+      "purpose": "appointment-confirmation",
+      "mediatype": "application/pdf",
+      "filename": "30-aihc-appointment-confirmation.pdf",
+      "dialog": [
+        0
+      ],
+      "party": 1,
+      "url": "https://media.vcon.example.net/30-aihc-appointment-confirmation.pdf"
+    },
+    {
+      "purpose": "sms-confirmation",
+      "mediatype": "text/plain",
+      "filename": "30-aihc-sms.txt",
+      "dialog": [
+        0
+      ],
+      "party": 1,
+      "url": "https://media.vcon.example.net/30-aihc-sms.txt"
+    }
+  ],
+  "sessions": [
+    {
+      "start": "2026-11-26T10:12:04-05:00",
+      "duration": 78.9,
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "agent_session_id": "aihc-voice-20261126-0001",
+      "format": "autonomous"
+    }
+  ],
+  "events": [
+    {
+      "type": "system-event",
+      "time": "2026-11-26T10:12:04-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "event_type": "call-answered",
+      "data": {
+        "channel": "voice",
+        "disclosure": true
+      },
+      "entry_id": "aihc-e1"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-26T10:12:27-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "tool_name": "patient_lookup",
+      "input": {
+        "phone": "+1-555-010-0177",
+        "name": "Dana Whitfield",
+        "dob": "1984-05-17"
+      },
+      "call_id": "aihc-c1",
+      "entry_id": "aihc-e2"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-26T10:12:28-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "output": {
+        "patient_id": "PT-30418",
+        "verified": true,
+        "method": "name+dob"
+      },
+      "call_id": "aihc-c1",
+      "status": "success",
+      "entry_id": "aihc-e3"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-26T10:12:38-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "tool_name": "get_appointment",
+      "input": {
+        "patient_id": "PT-30418"
+      },
+      "call_id": "aihc-c2",
+      "entry_id": "aihc-e4"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-26T10:12:38-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "output": {
+        "appointment_id": "AP-1203-0930",
+        "start": "2026-12-03T09:30:00-05:00",
+        "provider": "Dr. Okafor",
+        "type": "Cleaning and check-up"
+      },
+      "call_id": "aihc-c2",
+      "status": "success",
+      "entry_id": "aihc-e5"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-26T10:12:42-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "tool_name": "query_availability",
+      "input": {
+        "provider": "Dr. Okafor",
+        "date_range": [
+          "2026-12-07",
+          "2026-12-11"
+        ],
+        "duration_min": 60
+      },
+      "call_id": "aihc-c3",
+      "entry_id": "aihc-e6"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-26T10:12:43-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "output": {
+        "slots": [
+          {
+            "start": "2026-12-08T14:15:00-05:00",
+            "end": "2026-12-08T15:15:00-05:00",
+            "provider": "Dr. Okafor"
+          },
+          {
+            "start": "2026-12-09T11:20:00-05:00",
+            "end": "2026-12-09T12:20:00-05:00",
+            "provider": "Dr. Okafor"
+          }
+        ]
+      },
+      "call_id": "aihc-c3",
+      "status": "success",
+      "entry_id": "aihc-e7"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-26T10:13:05-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "tool_name": "reschedule_appointment",
+      "input": {
+        "appointment_id": "AP-1203-0930",
+        "new_start": "2026-12-08T14:15:00-05:00",
+        "new_end": "2026-12-08T15:15:00-05:00",
+        "provider": "Dr. Okafor",
+        "reference": "BFD-884213",
+        "caller_confirmed": true
+      },
+      "call_id": "aihc-c4",
+      "entry_id": "aihc-e8"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-26T10:13:06-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "output": {
+        "status": "completed",
+        "appointment_id": "AP-1208-1415",
+        "reference": "BFD-884213"
+      },
+      "call_id": "aihc-c4",
+      "status": "completed",
+      "entry_id": "aihc-e9"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-26T10:13:14-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "tool_name": "create_calendar_invite",
+      "input": {
+        "appointment_id": "AP-1208-1415",
+        "format": "ics"
+      },
+      "call_id": "aihc-c5",
+      "entry_id": "aihc-e10"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-26T10:13:15-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "output": {
+        "attachment": "30-aihc-invite.ics"
+      },
+      "call_id": "aihc-c5",
+      "status": "completed",
+      "entry_id": "aihc-e11"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-26T10:13:15-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "tool_name": "send_sms",
+      "input": {
+        "to": "+1-555-010-0177",
+        "body": "Bayside Family Dental: Dana, your cleaning is moved to Tue 8 Dec at 2:15 PM with Dr. Okafor. Ref BFD-884213. Please arrive 10 minutes early. Reply C to cancel."
+      },
+      "call_id": "aihc-c6",
+      "entry_id": "aihc-e12"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-26T10:13:17-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "output": {
+        "message_id": "SMS-77131",
+        "status": "delivered"
+      },
+      "call_id": "aihc-c6",
+      "status": "completed",
+      "entry_id": "aihc-e13"
+    },
+    {
+      "type": "system-event",
+      "time": "2026-11-26T10:13:22-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "event_type": "call-ended",
+      "data": {
+        "initiated_by": "caller"
+      },
+      "entry_id": "aihc-e14"
+    }
+  ],
+  "extensions": [
+    "ai_agent"
+  ]
+}

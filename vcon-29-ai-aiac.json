@@ -1,0 +1,496 @@
+{
+  "vcon": "0.5.0",
+  "uuid": "4f1c0a29-7d2e-4b19-9a6c-29c0ffee0029",
+  "created_at": "2026-11-25T10:12:04-05:00",
+  "subject": "AI-assisted conversation: a receptionist booking with a live copilot",
+  "parties": [
+    {
+      "name": "Dana Whitfield",
+      "tel": "+1-555-010-0177"
+    },
+    {
+      "name": "Lena Ortiz",
+      "tel": "+1-555-010-0140"
+    },
+    {
+      "name": "Bayside Copilot (listening)",
+      "type": "bot",
+      "agent_meta": {
+        "model_id": "claude-haiku-4-5",
+        "model_provider": "anthropic"
+      }
+    }
+  ],
+  "dialog": [
+    {
+      "type": "recording",
+      "start": "2026-11-25T10:12:04-05:00",
+      "duration": 62.23,
+      "parties": [
+        0,
+        1
+      ],
+      "mediatype": "audio/mp4",
+      "filename": "29-aiac-call.m4a",
+      "url": "https://media.vcon.example.net/29-aiac-call.m4a",
+      "disposition": "answered",
+      "interaction_type": "voice",
+      "interaction_id": "INT-AIAC-29"
+    },
+    {
+      "type": "recording",
+      "start": "2026-11-25T10:12:04-05:00",
+      "duration": 62.23,
+      "parties": [
+        0
+      ],
+      "mediatype": "audio/mp4",
+      "filename": "29-aiac-call-caller.m4a",
+      "url": "https://media.vcon.example.net/29-aiac-call-caller.m4a",
+      "disposition": "answered",
+      "interaction_type": "voice",
+      "track": "caller"
+    },
+    {
+      "type": "recording",
+      "start": "2026-11-25T10:12:04-05:00",
+      "duration": 62.23,
+      "parties": [
+        1
+      ],
+      "mediatype": "audio/mp4",
+      "filename": "29-aiac-call-reception.m4a",
+      "url": "https://media.vcon.example.net/29-aiac-call-reception.m4a",
+      "disposition": "answered",
+      "interaction_type": "voice",
+      "track": "receptionist"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-25T10:12:32-05:00",
+      "duration": 2.0,
+      "parties": [
+        2
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Caller wants to move Thu 3 Dec 09:30 cleaning to next week.",
+      "model_id": "claude-haiku-4-5",
+      "token_usage": {
+        "input": 1318,
+        "output": 25,
+        "total": 1343
+      },
+      "entry_id": "aiac-r1"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-25T10:12:42-05:00",
+      "duration": 2.0,
+      "parties": [
+        2
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Tue 8 Dec 14:15 (Dr. Okafor) and Tue 8 Dec 15:45 are open. Wed 9 Dec 11:20 is also open.",
+      "model_id": "claude-haiku-4-5",
+      "token_usage": {
+        "input": 1364,
+        "output": 36,
+        "total": 1400
+      },
+      "entry_id": "aiac-r2"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-25T10:12:49-05:00",
+      "duration": 2.0,
+      "parties": [
+        2
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Suggested reply: \"I have two fifteen or three forty-five on Tuesday with Dr. Okafor.\"",
+      "model_id": "claude-haiku-4-5",
+      "token_usage": {
+        "input": 1410,
+        "output": 27,
+        "total": 1437
+      },
+      "entry_id": "aiac-r3"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-25T10:12:54-05:00",
+      "duration": 2.0,
+      "parties": [
+        2
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Approval needed: receptionist must confirm before the booking is written.",
+      "model_id": "claude-haiku-4-5",
+      "token_usage": {
+        "input": 1456,
+        "output": 22,
+        "total": 1478
+      },
+      "entry_id": "aiac-r4"
+    }
+  ],
+  "analysis": [
+    {
+      "type": "transcript",
+      "dialog": [
+        0
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "vendor": "Anthropic",
+      "product": "Claude Haiku 4.5",
+      "body": "[00:00:00.600-00:00:05.370] Lena Ortiz (receptionist): Thank you for calling Bayside Family Dental, this is Lena. How can I help?\n[00:00:05.970-00:00:13.020] Dana Whitfield (caller): Hi Lena, it's Dana Whitfield. I need to move my cleaning on Thursday the third, the nine thirty one.\n[00:00:13.720-00:00:18.140] Lena Ortiz (receptionist): Sure, Dana. Let me pull that up. Can I have your date of birth?\n[00:00:18.740-00:00:21.890] Dana Whitfield (caller): Seventeenth of May, nineteen eighty-four.\n[00:00:22.690-00:00:26.840] Lena Ortiz (receptionist): Thanks. Okay, I have you. What day were you thinking of?\n[00:00:28.040-00:00:31.040] Dana Whitfield (caller): Would next Tuesday work? The eighth?\n[00:00:31.540-00:00:34.450] Lena Ortiz (receptionist): Let me check Tuesday for you. One moment.\n[00:00:37.850-00:00:42.430] Lena Ortiz (receptionist): Okay. I have two fifteen with Dr. Okafor, or three forty-five.\n[00:00:43.230-00:00:44.870] Dana Whitfield (caller): Two fifteen is good.\n[00:00:45.370-00:00:47.260] Lena Ortiz (receptionist): Shall I confirm that for you?\n[00:00:48.160-00:00:49.830] Dana Whitfield (caller): Yes, please.\n[00:00:50.430-00:00:55.560] Lena Ortiz (receptionist): Done. You will get a confirmation text now. Anything else I can help with?\n[00:00:56.260-00:01:00.080] Dana Whitfield (caller): No, that's everything. Thanks, Lena.\n[00:01:00.580-00:01:02.230] Lena Ortiz (receptionist): Have a good day, Dana."
+    },
+    {
+      "type": "summary",
+      "dialog": [
+        0
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "vendor": "Anthropic",
+      "product": "Claude Haiku 4.5",
+      "body": "Caller moved a Thursday cleaning to Tuesday 8 December at 2:15 pm. The copilot surfaced availability; the receptionist offered the options and approved the booking."
+    },
+    {
+      "type": "recommendations",
+      "dialog": [
+        3,
+        4,
+        5
+      ],
+      "mediatype": "application/json",
+      "encoding": "none",
+      "vendor": "Anthropic",
+      "product": "Claude Haiku 4.5",
+      "body": "[\n  {\n    \"at\": \"00:00:28\",\n    \"text\": \"Caller wants to move Thu 3 Dec 09:30 cleaning to next week.\"\n  },\n  {\n    \"at\": \"00:00:38\",\n    \"text\": \"Tue 8 Dec 14:15 (Dr. Okafor) and Tue 8 Dec 15:45 are open. Wed 9 Dec 11:20 is also open.\"\n  },\n  {\n    \"at\": \"00:00:45\",\n    \"text\": \"Suggested reply: \\\"I have two fifteen or three forty-five on Tuesday with Dr. Okafor.\\\"\"\n  }\n]"
+    }
+  ],
+  "attachments": [
+    {
+      "purpose": "tool-response",
+      "mediatype": "application/json",
+      "filename": "29-aiac-patient-lookup.json",
+      "dialog": [
+        0
+      ],
+      "party": 2,
+      "url": "https://media.vcon.example.net/29-aiac-patient-lookup.json"
+    },
+    {
+      "purpose": "tool-response",
+      "mediatype": "application/json",
+      "filename": "29-aiac-calendar-availability.json",
+      "dialog": [
+        0
+      ],
+      "party": 2,
+      "url": "https://media.vcon.example.net/29-aiac-calendar-availability.json"
+    },
+    {
+      "purpose": "simulated-screenshot",
+      "mediatype": "image/png",
+      "filename": "29-aiac-copilot-recommend.png",
+      "dialog": [
+        3,
+        4
+      ],
+      "party": 2,
+      "url": "https://media.vcon.example.net/29-aiac-copilot-recommend.png"
+    },
+    {
+      "purpose": "simulated-screenshot",
+      "mediatype": "image/png",
+      "filename": "29-aiac-copilot-approval.png",
+      "dialog": [
+        6
+      ],
+      "party": 2,
+      "url": "https://media.vcon.example.net/29-aiac-copilot-approval.png"
+    },
+    {
+      "purpose": "appointment-confirmation",
+      "mediatype": "application/pdf",
+      "filename": "29-aiac-appointment-confirmation.pdf",
+      "dialog": [
+        0
+      ],
+      "party": 2,
+      "url": "https://media.vcon.example.net/29-aiac-appointment-confirmation.pdf"
+    },
+    {
+      "purpose": "sms-confirmation",
+      "mediatype": "text/plain",
+      "filename": "29-aiac-sms.txt",
+      "dialog": [
+        0
+      ],
+      "party": 2,
+      "url": "https://media.vcon.example.net/29-aiac-sms.txt"
+    }
+  ],
+  "sessions": [
+    {
+      "start": "2026-11-25T10:12:04-05:00",
+      "duration": 62.23,
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "start": "2026-11-25T10:12:04-05:00",
+      "duration": 62.23,
+      "parties": [
+        2
+      ],
+      "dialog": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "agent_session_id": "aiac-copilot-20261125-0001",
+      "format": "interactive"
+    }
+  ],
+  "events": [
+    {
+      "type": "system-event",
+      "time": "2026-11-25T10:12:04-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "event_type": "session-start",
+      "data": {
+        "mode": "live-assist"
+      },
+      "entry_id": "aiac-e1"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-25T10:12:17-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "patient_lookup",
+      "input": {
+        "name": "Dana Whitfield",
+        "dob": "1984-05-17"
+      },
+      "call_id": "aiac-c1",
+      "entry_id": "aiac-e2"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-25T10:12:19-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "patient_id": "PT-30418",
+        "name": "Dana Whitfield",
+        "dob": "1984-05-17",
+        "upcoming": [
+          {
+            "appointment_id": "AP-1203-0930",
+            "start": "2026-12-03T09:30:00-05:00",
+            "type": "Cleaning and check-up"
+          }
+        ],
+        "match": "name+dob"
+      },
+      "call_id": "aiac-c1",
+      "status": "success",
+      "entry_id": "aiac-e3"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-25T10:12:32-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "calendar_availability",
+      "input": {
+        "provider": "Dr. Okafor",
+        "date_range": [
+          "2026-12-07",
+          "2026-12-11"
+        ]
+      },
+      "call_id": "aiac-c2",
+      "entry_id": "aiac-e4"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-25T10:12:38-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "status": 504,
+        "error": "timeout",
+        "message": "Calendar service did not respond in 6 seconds"
+      },
+      "call_id": "aiac-c2",
+      "status": "error",
+      "entry_id": "aiac-e5",
+      "is_error": true
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-25T10:12:39-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "calendar_availability",
+      "input": {
+        "provider": "Dr. Okafor",
+        "date_range": [
+          "2026-12-07",
+          "2026-12-11"
+        ]
+      },
+      "call_id": "aiac-c3",
+      "entry_id": "aiac-e6"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-25T10:12:41-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "provider": "Dr. Okafor",
+        "date_range": [
+          "2026-12-07",
+          "2026-12-11"
+        ],
+        "slots": [
+          {
+            "start": "2026-12-08T14:15:00-05:00",
+            "end": "2026-12-08T15:15:00-05:00",
+            "provider": "Dr. Okafor"
+          },
+          {
+            "start": "2026-12-08T15:45:00-05:00",
+            "end": "2026-12-08T16:45:00-05:00",
+            "provider": "Dr. Okafor"
+          },
+          {
+            "start": "2026-12-09T11:20:00-05:00",
+            "end": "2026-12-09T12:20:00-05:00",
+            "provider": "Dr. Okafor"
+          }
+        ]
+      },
+      "call_id": "aiac-c3",
+      "status": "success",
+      "entry_id": "aiac-e7"
+    },
+    {
+      "type": "system-event",
+      "time": "2026-11-25T10:12:54-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "event_type": "human-approval",
+      "data": {
+        "approved_by": "Lena Ortiz",
+        "action": "reschedule",
+        "appointment": "AP-1208-1415"
+      },
+      "entry_id": "aiac-e8"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-25T10:12:54-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "reschedule_appointment",
+      "input": {
+        "appointment_id": "AP-1203-0930",
+        "new_start": "2026-12-08T14:15:00-05:00",
+        "new_end": "2026-12-08T15:15:00-05:00",
+        "provider": "Dr. Okafor",
+        "approved_by": "Lena Ortiz",
+        "reference": "BFD-884213"
+      },
+      "call_id": "aiac-c4",
+      "entry_id": "aiac-e9"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-25T10:12:56-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "status": "completed",
+        "appointment_id": "AP-1208-1415",
+        "reference": "BFD-884213"
+      },
+      "call_id": "aiac-c4",
+      "status": "completed",
+      "entry_id": "aiac-e10"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-25T10:13:00-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "send_sms",
+      "input": {
+        "to": "+1-555-010-0177",
+        "body": "Bayside Family Dental: Hi Dana, your cleaning is moved to Tue 8 Dec at 2:15 PM with Dr. Okafor. Ref BFD-884213. Please arrive 10 minutes early. Reply C to cancel."
+      },
+      "call_id": "aiac-c5",
+      "entry_id": "aiac-e11"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-25T10:13:02-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "message_id": "SMS-77120",
+        "status": "delivered"
+      },
+      "call_id": "aiac-c5",
+      "status": "completed",
+      "entry_id": "aiac-e12"
+    }
+  ],
+  "extensions": [
+    "ai_agent"
+  ]
+}

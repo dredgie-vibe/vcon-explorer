@@ -1600,7 +1600,102 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
     @media (max-width: 640px) {
       .chart-card .chart-wrap, .chart-card .chart-wrap[style] { height: 150px !important; }
     }
-  </style>
+  /* ---- Conversational AI demonstrations: experience banner, replay, artifacts ---- */
+:root{--rp-surface:#ffffff;--rp-ink:#0E2841;--rp-line:#d6e3ee;--rp-muted:#4f5b66;--rp-pre-bg:#f5f7f8;
+  --c-human:#1072BA;--c-ai:#7C5CC4;--c-rec:#0F7F80;--c-tool:#C0660A;--c-ok:#2E7D32;--c-err:#C62828;--c-sys:#6B7280;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rp-surface:#14212e;--rp-ink:#e6eef6;--rp-line:#2c4a68;--rp-muted:#c4d3e0;--rp-pre-bg:#0d1822;
+  --c-human:#6fb6ea;--c-ai:#b39ddb;--c-rec:#4fd1c5;--c-tool:#f6ad55;--c-ok:#68d391;--c-err:#fc8181;--c-sys:#a0aec0;}}
+:root[data-theme="dark"]{--rp-surface:#14212e;--rp-ink:#e6eef6;--rp-line:#2c4a68;--rp-muted:#c4d3e0;--rp-pre-bg:#0d1822;
+  --c-human:#6fb6ea;--c-ai:#b39ddb;--c-rec:#4fd1c5;--c-tool:#f6ad55;--c-ok:#68d391;--c-err:#fc8181;--c-sys:#a0aec0;}
+.exp-banner{display:flex;gap:12px;align-items:flex-start;background:var(--rp-surface);color:var(--rp-ink);border:1px solid var(--rp-line);border-left:6px solid var(--c-ai);border-radius:10px;padding:12px 14px;margin:0 0 16px}
+.exp-banner.exp-PCI{border-left-color:var(--c-human)}
+.exp-banner.exp-AIAC{border-left-color:var(--c-rec)}
+.exp-code{font-family:'Roboto Mono',monospace;font-weight:700;font-size:.85rem;background:var(--c-ai);color:#fff;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.exp-desc{font-size:.92rem;margin-top:2px}
+.exp-demo{font-size:.8rem;color:var(--rp-muted);margin-top:4px;font-style:italic}
+.rp{display:grid;gap:16px;color:var(--rp-ink)}
+.rp h3{font-size:1rem;margin:0 0 8px;color:var(--rp-ink)}
+.rp-hint{font-weight:400;font-size:.8rem;color:var(--rp-muted)}
+.rp-note{font-size:.9rem}
+.rp-lanes{display:grid;gap:6px;background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:10px;padding:10px}
+.rp-lane{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center}
+.rp-lane-label{font-size:.82rem;font-weight:600;color:var(--rp-ink)}
+.rp-svg{width:100%;height:auto;display:block;overflow:visible}
+.rp-wave{height:56px;cursor:pointer}
+.rp-bar-caller,.rp-bar-reception{fill:var(--c-human)}
+.rp-bar-ai{fill:var(--c-ai)}
+.rp-bar-combined{fill:var(--c-sys)}
+.rp-head{fill:var(--rp-ink)}
+.rp-wave:focus-visible,.rp-mk:focus-visible{outline:3px solid var(--c-tool);outline-offset:2px}
+.rp-events-wrap{background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:10px;padding:10px}
+.rp-events{height:120px}
+.rp-post{fill:rgba(107,114,128,.14)}
+.rp-postlab{font-size:11px;fill:var(--rp-muted)}
+.rp-axis{stroke:var(--rp-line);stroke-width:1}
+.rp-tick{font-size:10px;fill:var(--rp-muted)}
+.rp-lane-lab{font-size:11px;fill:var(--rp-muted)}
+.rp-mk{stroke:var(--rp-surface);stroke-width:1.5;cursor:pointer}
+.rp-mk:hover{stroke:var(--rp-ink)}
+.ev-human{fill:var(--c-human)}
+.ev-ai{fill:var(--c-ai)}
+.ev-rec{fill:var(--c-rec)}
+.ev-tool{fill:var(--c-tool)}
+.ev-ok{fill:var(--c-ok)}
+.ev-err{fill:var(--c-err)}
+.ev-sys{fill:var(--c-sys)}
+.rp-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--rp-muted);margin-top:8px}
+.rp-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lg{display:inline-block;width:11px;height:11px;border-radius:50%}
+.lg-human{background:var(--c-human)}
+.lg-ai{background:var(--c-ai)}
+.lg-rec{background:var(--c-rec)}
+.lg-tool{background:var(--c-tool)}
+.lg-ok{background:var(--c-ok)}
+.lg-err{background:var(--c-err)}
+.lg-sys{background:var(--c-sys)}
+.rp-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.rp-lines{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto;background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:10px}
+.rp-line{border-bottom:1px solid var(--rp-line)}
+.rp-line:last-child{border-bottom:0}
+.rp-linebtn{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 12px;cursor:pointer;color:var(--rp-ink);font-size:.9rem;line-height:1.4}
+.rp-linebtn:hover,.rp-linebtn:focus-visible{background:rgba(16,114,186,.08);outline:2px solid var(--c-tool);outline-offset:-2px}
+.rp-t{font-family:'Roboto Mono',monospace;font-size:.78rem;color:var(--rp-muted)}
+.rp-who{font-weight:700;margin-left:4px}
+.rp-ai .rp-who{color:var(--c-ai)}
+.rp-caller .rp-who,.rp-staff .rp-who{color:var(--c-human)}
+.rp-text{display:block;margin-top:2px}
+.rp-on{box-shadow:inset 4px 0 0 var(--c-tool);background:rgba(192,102,10,.10)}
+.rp-inspect{background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:10px;padding:12px;min-width:0}
+.rp-pre{white-space:pre-wrap;word-break:break-word;font-size:.8rem;max-height:340px;overflow:auto;background:var(--rp-pre-bg);color:var(--rp-ink);padding:10px;border-radius:8px;margin:0}
+.rp-metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rp-mgroup{background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:10px;padding:12px;min-width:0}
+.rp-mgroup h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rp-tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:2px 8px;border:1px solid currentColor}
+.rp-tag-rec{color:var(--c-ok)}
+.rp-tag-der{color:var(--c-human)}
+.rp-tag-none{color:var(--rp-muted)}
+.rp-mtable{width:100%;font-size:.86rem;border-collapse:collapse}
+.rp-mtable th,.rp-mtable td{padding:6px 4px;border-bottom:1px solid var(--rp-line);text-align:left;vertical-align:top;color:var(--rp-ink)}
+.rp-mtable th{font-weight:600;width:50%}
+.rp-mtable td{font-variant-numeric:tabular-nums}
+.sim-note{font-size:.82rem;color:var(--rp-muted);margin:10px 0 0}
+.mp-dl{font-size:.85rem;margin-left:auto}
+.ap{display:grid;gap:12px}
+.ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ap-card{background:var(--rp-surface);border:1px solid var(--rp-line);border-left:6px solid var(--c-sys);border-radius:10px;display:flex;flex-direction:column;min-width:0;color:var(--rp-ink);overflow:hidden}
+.ap-card.ap-ai{border-left-color:var(--c-ai)}
+.ap-head{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-bottom:1px solid var(--rp-line);font-size:.85rem}
+.ap-purpose{font-weight:700;text-transform:capitalize}
+.ap-who{color:var(--rp-muted);font-size:.8rem}
+.ap-body{padding:10px 12px;flex:1;min-width:0}
+.ap-img{max-width:100%;height:auto;border:1px solid var(--rp-line);border-radius:6px;display:block}
+.ap-pdf{width:100%;height:320px;border:1px solid var(--rp-line);border-radius:6px}
+.ap-text{white-space:pre-wrap;word-break:break-word;font-size:.78rem;max-height:300px;overflow:auto;background:var(--rp-pre-bg);color:var(--rp-ink);padding:8px;border-radius:6px;margin:0}
+.ap-summary{margin:0;font-size:.92rem}
+.ap-foot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;border-top:1px solid var(--rp-line);font-size:.8rem}
+.ap-name{font-family:'Roboto Mono',monospace;word-break:break-all}
+@media (max-width:820px){.rp-body{grid-template-columns:1fr}.rp-lane{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to content</a>
@@ -1682,6 +1777,7 @@ const STATE = {
     channel:   new Set(['__all__']),  // 'audio','video','text','email','sms','webchat','voicemail'
     quality:   new Set(['__all__']),  // '__all__' or 'has' (vCons w/ a call_quality analysis)
     form:      new Set(['__all__']),  // '__all__' / 'unsigned' / 'signed' / 'encrypted'
+    experience: new Set(['__all__']), // '__all__' / 'PCI' / 'AIAC' / 'AIHC'
   },
   charts: {},
 };
@@ -1774,6 +1870,7 @@ async function boot() {
 //---------------- Router ----------------------------------------------
 function route() {
   tlStop();
+  rpStop();
   const raw = location.hash.replace(/^#\/?/, '');
   const [path, query = ''] = raw.split('?');
   const params = new URLSearchParams(query);
@@ -1924,6 +2021,10 @@ function vconMatchesFilters(v) {
   if (!f.form.has('__all__')) {
     const form = v.__encrypted ? 'encrypted' : 'unsigned';   // signed not yet in corpus
     if (!f.form.has(form)) return false;
+  }
+  // Conversational AI experience (PCI, AIAC, AIHC). Encrypted vCons cannot be checked.
+  if (!f.experience.has('__all__')) {
+    if (v.__encrypted || !f.experience.has(experienceOf(v))) return false;
   }
 
   // Encrypted vCons match ONLY the form filter — text/phone/extension/channel/etc.
@@ -2113,6 +2214,15 @@ function renderList(mode = 'library') {
         <div class="pill-group" id="pg-chan">
           ${pillHtml('channel','__all__','Any')}
           ${['audio','video','sms','webchat','email','voicemail'].map(c => pillHtml('channel',c,c)).join('')}
+        </div>
+      </div>
+      <div class="field" style="grid-column: span 2; min-width:0;">
+        <label>AI experience</label>
+        <div class="pill-group" id="pg-experience">
+          ${pillHtml('experience','__all__','Any')}
+          ${pillHtml('experience','PCI','PCI: post-call')}
+          ${pillHtml('experience','AIAC','AIAC: AI-assisted')}
+          ${pillHtml('experience','AIHC','AIHC: AI-handled')}
         </div>
       </div>
       <div class="field" style="min-width:0;">
@@ -2623,6 +2733,7 @@ function anFilterBarHtml(matchCount, total, inLibrary) {
     `<button type="button" class="an-chip${ex ? ' an-chip-ex' : ''}" data-an-remove="1" data-an-dim="${dim}" data-an-key="${escapeHtml(key)}" data-an-ex="${ex ? 1 : 0}" aria-label="Remove ${ex ? 'exclusion' : 'filter'}: ${escapeHtml(label)}">${ex ? 'Excluding ' : ''}${escapeHtml(label)} <span aria-hidden="true">×</span></button>`);
   for (const c of STATE.filters.channel) if (c !== '__all__') chip('channel', c, 'Channel: ' + chLabel(c), false);
   for (const e of STATE.filters.extension) if (e !== '__all__') chip('extension', e, 'Extension: ' + e, false);
+  for (const x of STATE.filters.experience) if (x !== '__all__') chip('experience', x, 'AI experience: ' + x, false);
   if (STATE.category) chip('category', STATE.category, 'Topic: ' + categoryMeta(STATE.category).label, false);
   for (const d of AN_DIMS) for (const x of includeValues(d)) chip(d, x, `${DIM_LABEL[d]}: ${dimValueLabel(d, x)}`, false);
   for (const d of Object.keys(AN_EX)) for (const x of AN_EX[d]) chip(d, x, `${DIM_LABEL[d]}: ${dimValueLabel(d, x)}`, true);
@@ -2660,6 +2771,7 @@ function anQuery() {
   const list = s => [...s].filter(x => x !== '__all__');
   if (list(STATE.filters.channel).length) p.set('ch', list(STATE.filters.channel).join('|'));
   if (list(STATE.filters.extension).length) p.set('ext', list(STATE.filters.extension).join('|'));
+  if (list(STATE.filters.experience).length) p.set('exp', list(STATE.filters.experience).join('|'));
   if (STATE.category) p.set('cat', STATE.category);
   if (AN_SEL.combo) p.set('i.combo', AN_SEL.combo);
   for (const d of AN_DIMS) if (d !== 'combo' && AN_SEL[d].size) p.set('i.' + d, [...AN_SEL[d]].join('|'));
@@ -2672,6 +2784,8 @@ function anApplyQuery(p) {
   STATE.filters.channel = ch.length ? new Set(ch) : new Set(['__all__']);
   const ext = list('ext');
   STATE.filters.extension = ext.length ? new Set(ext) : new Set(['__all__']);
+  const exp = list('exp');
+  STATE.filters.experience = exp.length ? new Set(exp) : new Set(['__all__']);
   STATE.category = (p.get('cat') && CATEGORY_TESTS[p.get('cat')]) ? p.get('cat') : null;
   AN_SEL.combo = p.get('i.combo') || null;
   for (const d of AN_DIMS) if (d !== 'combo') AN_SEL[d] = new Set(list('i.' + d));
@@ -2686,6 +2800,7 @@ function anCommit() {
 function anClick(dim, key) {
   if (dim === 'category') { STATE.category = null; return anCommit(); }
   if (dim === 'extension') { toggleInSet(STATE.filters.extension, key); return anCommit(); }
+  if (dim === 'experience') { toggleInSet(STATE.filters.experience, key); return anCommit(); }
   if (AN_MODE === 'exclude') { toggleIn(AN_EX[dim], key); return anCommit(); }
   if (dim === 'channel') { toggleInSet(STATE.filters.channel, key); return anCommit(); }
   if (dim === 'combo') { AN_SEL.combo = AN_SEL.combo === key ? null : key; return anCommit(); }
@@ -2696,6 +2811,7 @@ function anRemove(dim, key, ex) {
   if (ex) toggleIn(AN_EX[dim], key);
   else if (dim === 'channel') toggleInSet(STATE.filters.channel, key);
   else if (dim === 'extension') toggleInSet(STATE.filters.extension, key);
+  else if (dim === 'experience') toggleInSet(STATE.filters.experience, key);
   else if (dim === 'category') STATE.category = null;
   else if (dim === 'combo') AN_SEL.combo = null;
   else toggleIn(AN_SEL[dim], key);
@@ -2708,7 +2824,7 @@ function anResetAll() {
   STATE.category = null;
   STATE.filters = {text: '', phone: '', dateFrom: '', dateTo: '',
                    extension: new Set(['__all__']), channel: new Set(['__all__']),
-                   quality: new Set(['__all__']), form: new Set(['__all__'])};
+                   quality: new Set(['__all__']), form: new Set(['__all__']), experience: new Set(['__all__'])};
   anCommit();
 }
 function copyText(text) {
@@ -2989,6 +3105,8 @@ function anAiHtml(all) {
       <p class="section-note">Based on the experimental AI Agent Extension (draft-birkholz-vcon-ai-agent-extension-00), an Internet-Draft that may change. Missing token or cost values are shown as not recorded, never as zero.</p>
       ${kpiHtml}
       <div class="an-grid">
+        ${anCardHtml({id: 'an-ai-exp', title: 'Conversational AI experiences', subtitle: 'PCI, AIAC and AIHC demonstrations (synthetic)',
+          definition: 'Metric: vCons per conversational AI experience type. Click to filter.', count: aiV.length, exportKey: 'ai-models'})}
         ${anCardHtml({id: 'an-ai-part', title: 'AI participation models', subtitle: 'How AI takes part in each AI-enabled conversation',
           definition: 'Metric: AI-enabled vCons by derived participation model. Click to filter.', count: aiV.length, exportKey: 'ai-participation'})}
         ${anCardHtml({id: 'an-ai-tokens', title: 'Token consumption by conversation', subtitle: 'Recorded input, output and reasoning tokens',
@@ -3041,6 +3159,8 @@ function agentGraphSvg(v) {
 }
 function drawAiCharts(all) {
   const aiV = all.filter(isAiVcon);
+  anBar('an-ai-exp', groupBy(all, v => (experienceOf(v) ? [experienceOf(v)] : []), k => EXP_LABEL[k] || k), 'experience',
+        () => '#7C5CC4', i => STATE.filters.experience.has(i.key));
   anBar('an-ai-part', groupBy(aiV, interactionOf, k => k), 'interaction',
         i => INTERACTION_COLOR[i.key] || '#1072BA', i => AN_SEL.interaction.has(i.key));
   drawAiTokensChart('an-ai-tokens', aiV);
@@ -3304,7 +3424,7 @@ function bindFilterInputs() {
     STATE.category = null;
     STATE.filters = {text:'', phone:'', dateFrom:'', dateTo:'',
                      extension:new Set(['__all__']), channel:new Set(['__all__']),
-                     quality:new Set(['__all__']),  form:new Set(['__all__'])};
+                     quality:new Set(['__all__']),  form:new Set(['__all__']), experience:new Set(['__all__'])};
     renderList();
   });
 }
@@ -4291,7 +4411,391 @@ function renderAgentTrace(v) {
 }
 
 //---------------- Detail views: Timeline, Structure and JSON (Phase 2) ------------
-const DETAIL_VIEWS = ['timeline', 'structure', 'json'];
+//---------------- AI experiences: experience type, replay, metrics, artifacts ----
+const EXP_CODES = ['PCI', 'AIAC', 'AIHC'];
+const EXP_LABEL = {PCI: 'PCI: post-call', AIAC: 'AIAC: AI-assisted', AIHC: 'AIHC: AI-handled'};
+function experienceOf(v) {
+  const e = editorial(v);
+  return e && EXP_CODES.includes(e.experience) ? e.experience : null;
+}
+function experienceBannerHtml(v) {
+  const code = experienceOf(v);
+  if (!code) return '';
+  const info = (STATE.edu && STATE.edu._experiences && STATE.edu._experiences[code]) || {label: code, description: ''};
+  return `<div class="exp-banner exp-${code}" role="note">
+    <span class="exp-code">${code}</span>
+    <div><strong>${escapeHtml(info.label)}</strong>
+      <div class="exp-desc">${escapeHtml(info.description)}</div>
+      <div class="exp-demo">Synthetic demonstration. The voices are robotic demo voices, and token counts and latencies are demonstration values.</div>
+    </div></div>`;
+}
+
+// Transcript lines written as "[hh:mm:ss.mmm-hh:mm:ss.mmm] Speaker: words".
+function parseTranscriptLines(v) {
+  const an = (v.analysis || []).find(a => a.type === 'transcript');
+  if (!an || typeof an.body !== 'string') return [];
+  const re = /^\[(\d+):(\d+):(\d+(?:\.\d+)?)(?:-(\d+):(\d+):(\d+(?:\.\d+)?))?\]\s*([^:]+):\s*(.*)$/;
+  const rows = [];
+  for (const line of an.body.split('\n')) {
+    const m = line.match(re);
+    if (!m) continue;
+    const t = (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]);
+    const end = m[4] !== undefined ? (+m[4]) * 3600 + (+m[5]) * 60 + (+m[6]) : null;
+    const who = m[7].trim();
+    const role = /\bAI\b|automated/i.test(who) ? 'ai' : /receptionist|copilot/i.test(who) ? 'staff' : 'caller';
+    rows.push({t, end, who, role, text: m[8]});
+  }
+  return rows;
+}
+function recordingFor(v) {
+  return (v.dialog || []).find(d => d.type === 'recording' && d.filename && (d.parties || []).length > 1 && !d.metadata_only)
+      || (v.dialog || []).find(d => d.type === 'recording' && d.filename && !d.metadata_only) || null;
+}
+function callStartMs(v) {
+  const rec = recordingFor(v);
+  return Date.parse(rec ? rec.start : v.created_at);
+}
+function evSec(v, e) { return (Date.parse(e.time) - callStartMs(v)) / 1000; }
+function fmtSec(s) { return (s == null || isNaN(s)) ? 'not recorded' : (Math.round(s * 10) / 10).toFixed(1) + ' s'; }
+function meanMax(list) {
+  if (!list.length) return null;
+  return {mean: list.reduce((a, b) => a + b, 0) / list.length, max: Math.max(...list), n: list.length};
+}
+
+function replayMetrics(v, rows) {
+  const rec = recordingFor(v);
+  const dur = rec ? rec.duration : (rows.length ? Math.max(...rows.map(r => r.end || r.t)) : null);
+  const events = v.events || [];
+  const calls = events.filter(e => e.type === 'tool-call');
+  const results = events.filter(e => e.type === 'tool-result');
+  const failed = results.filter(r => r.is_error || r.status === 'error');
+  const callById = new Map(calls.map(c => [c.call_id, c]));
+  const toolLat = results.filter(r => callById.has(r.call_id))
+    .map(r => (Date.parse(r.time) - Date.parse(callById.get(r.call_id).time)) / 1000);
+  const talk = {caller: 0, staff: 0, ai: 0};
+  rows.forEach(r => { if (r.end != null) talk[r.role] += r.end - r.t; });
+  const spans = rows.filter(r => r.end != null).map(r => [r.t, r.end]).sort((a, b) => a[0] - b[0]);
+  let covered = 0, cs = null, ce = null;
+  for (const [s, e] of spans) {
+    if (cs === null) { cs = s; ce = e; continue; }
+    if (s <= ce) ce = Math.max(ce, e); else { covered += ce - cs; cs = s; ce = e; }
+  }
+  if (cs !== null) covered += ce - cs;
+  const silence = dur != null ? Math.max(0, dur - covered) : null;
+  let turns = 0, latencies = [], interruptions = 0;
+  rows.forEach((r, i) => {
+    if (i === 0) { turns = 1; return; }
+    const p = rows[i - 1];
+    if (r.role !== p.role) turns++;
+    if (r.role === 'ai' && p.role !== 'ai' && p.end != null && r.t >= p.end) latencies.push(r.t - p.end);
+    if (p.end != null && r.t < p.end && r.role !== p.role) interruptions++;
+  });
+  const lat = meanMax(latencies);
+  const tl = meanMax(toolLat);
+  const procStart = events.find(e => e.event_type === 'processing-start');
+  const procEnd = events.find(e => e.event_type === 'processing-end');
+  const procDur = procStart && procEnd ? (Date.parse(procEnd.time) - Date.parse(procStart.time)) / 1000 : null;
+  const tokDialogs = (v.dialog || []).filter(d => d.token_usage);
+  const sum = k => tokDialogs.reduce((n, d) => n + (d.token_usage[k] || 0), 0);
+  const costs = tokDialogs.filter(d => d.token_usage.cost != null);
+  const models = [...new Set([...(v.parties || []).map(p => p.agent_meta && p.agent_meta.model_id),
+                              ...(v.dialog || []).map(d => d.model_id)].filter(Boolean))];
+  const agentSessions = (v.sessions || []).filter(s => s.agent_session_id);
+  return {
+    recorded: [
+      ['Recording duration', fmtSec(dur)],
+      ['Models', models.length ? models.join(', ') : 'not recorded'],
+      ['Agent sessions', agentSessions.length ? agentSessions.map(s => s.agent_session_id + ' (' + (s.format || 'format not stated') + ')').join('; ') : 'none'],
+      ['Tool invocations', calls.length ? String(calls.length) : 'none recorded'],
+      ['Tool results: succeeded / failed', results.length ? `${results.length - failed.length} / ${failed.length}` : 'none recorded'],
+      ['Tokens: input / output / total', tokDialogs.length ? `${sum('input').toLocaleString()} / ${sum('output').toLocaleString()} / ${sum('total').toLocaleString()}` : 'not recorded'],
+      ['Estimated AI cost', costs.length ? costs.reduce((n, d) => n + d.token_usage.cost, 0).toFixed(4) + ' (as recorded)' : 'not recorded'],
+    ],
+    derived: [
+      ['Talk time: caller', fmtSec(talk.caller)],
+      ['Talk time: receptionist', talk.staff ? fmtSec(talk.staff) : 'no receptionist on this call'],
+      ['Talk time: AI voice', talk.ai ? fmtSec(talk.ai) : 'no AI speech on this call'],
+      ['Silence (no speech)', fmtSec(silence)],
+      ['Conversational turns', rows.length ? String(turns) : 'not recorded'],
+      ['AI response latency (mean / max)', lat ? `${fmtSec(lat.mean)} / ${fmtSec(lat.max)} over ${lat.n} replies` : 'no AI reply after a caller turn'],
+      ['Caller interruptions', rows.length ? String(interruptions) : 'not recorded'],
+      ['Tool latency (mean / max)', tl ? `${fmtSec(tl.mean)} / ${fmtSec(tl.max)}` : 'not recorded'],
+      ['AI processing duration', procDur != null ? fmtSec(procDur) : 'no separate processing period'],
+    ],
+    notRecorded: [
+      ['Network quality (MOS, loss, jitter)', 'not recorded for this example'],
+      ['Per-token cost', costs.length ? 'partly recorded' : 'not recorded'],
+    ],
+  };
+}
+function metricsHtml(m) {
+  const block = (title, rows, tag) => `<div class="rp-mgroup"><h3>${title} <span class="rp-tag rp-tag-${tag}">${tag === 'rec' ? 'recorded' : tag === 'der' ? 'derived' : 'not recorded'}</span></h3>
+    <table class="an-table rp-mtable"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="rp-metrics-grid">
+    ${block('In the vCon', m.recorded, 'rec')}
+    ${block('Derived from timestamps', m.derived, 'der')}
+    ${block('Not recorded', m.notRecorded, 'none')}
+  </div>
+  <p class="sim-note">Derived values come from transcript and event timestamps. They are estimates of the conversation, not network measurements.</p>`;
+}
+
+const RP = {audio: null, axisMax: 1, callDur: 0, rows: [], items: {}, heads: [], lis: [], peaksLoaded: false, lastLine: -1};
+function rpStop() {
+  if (RP.audio) { try { RP.audio.pause(); } catch (e) { /* ignore */ } }
+  RP.audio = null; RP.heads = []; RP.lis = []; RP.items = {};
+}
+function replayHtml(v) {
+  const rows = parseTranscriptLines(v);
+  const rec = recordingFor(v);
+  const callDur = rec ? rec.duration : (rows.length ? Math.max(...rows.map(r => r.end || r.t)) : 0);
+  const evs = v.events || [];
+  const maxEv = evs.length ? Math.max(...evs.map(e => evSec(v, e))) : 0;
+  const maxRow = rows.length ? Math.max(...rows.map(r => r.end || r.t)) : 0;
+  RP.axisMax = Math.max(callDur, maxEv, maxRow) + 3;
+  RP.callDur = callDur; RP.rows = rows;
+  const src = rec ? resolveMediaUrl(rec) : null;
+  const m = replayMetrics(v, rows);
+  return `
+  <section class="rp" id="rp-root" aria-label="Conversation replay">
+    <div class="rp-top">
+      ${src ? `<audio id="rp-audio" preload="metadata" src="${escapeHtml(src)}"></audio>
+        <div class="mp-bar rp-bar">
+          <button type="button" class="mp-play" id="rp-play" aria-label="Play recording" aria-pressed="false">&#9654;</button>
+          <span class="mp-time" id="rp-time">0:00 / ${fmtClock(callDur)}</span>
+          <input type="range" class="mp-seek" id="rp-seek" min="0" max="1000" value="0" aria-label="Seek within the conversation">
+          <select class="mp-rate" id="rp-rate" aria-label="Playback speed">
+            <option value="1">1&times;</option><option value="1.25">1.25&times;</option><option value="1.5">1.5&times;</option><option value="2">2&times;</option>
+          </select>
+          <a class="mp-dl" href="${escapeHtml(src)}" download>Download</a>
+        </div>` : '<p class="muted">There is no playable recording in this vCon. Events and transcript are still shown below.</p>'}
+    </div>
+    <div class="rp-lanes" id="rp-lanes">${src ? '<p class="muted rp-note">Loading waveforms…</p>' : ''}</div>
+    <div class="rp-events-wrap">
+      <svg id="rp-events" class="rp-svg rp-events" viewBox="0 0 1000 120" role="img" aria-label="Events and AI activity on the same time axis"></svg>
+      <div class="rp-legend" aria-hidden="true">
+        <span><i class="lg lg-human"></i>Human speech</span><span><i class="lg lg-ai"></i>AI speech</span>
+        <span><i class="lg lg-rec"></i>AI recommendation or summary</span><span><i class="lg lg-tool"></i>Tool call</span>
+        <span><i class="lg lg-ok"></i>Tool succeeded</span><span><i class="lg lg-err"></i>Tool failed</span>
+        <span><i class="lg lg-sys"></i>System or artifact</span>
+      </div>
+    </div>
+    <div class="rp-body">
+      <div class="rp-tx">
+        <h3>Transcript <span class="rp-hint">click a line to play from there</span></h3>
+        <ol class="rp-lines" id="rp-lines">${rows.map((r, i) => `<li class="rp-line rp-${r.role}" data-rp-line="${i}">
+          <button type="button" class="rp-linebtn" data-rp-seek="${r.t}" data-rp-row="${i}">
+            <span class="rp-t">${fmtClock(r.t)}</span> <span class="rp-who">${escapeHtml(r.who)}</span>
+            <span class="rp-text">${escapeHtml(r.text)}</span></button></li>`).join('') || '<li class="muted">No timed transcript in this vCon.</li>'}</ol>
+      </div>
+      <div class="rp-inspect">
+        <h3>Selected item</h3>
+        <p class="muted" id="rp-inspect-title">Nothing selected yet.</p>
+        <pre class="rp-pre" id="rp-inspect">Select a transcript line, a marker on the event timeline, or a point on a waveform to see its underlying data.</pre>
+      </div>
+    </div>
+    <div class="rp-metrics">${metricsHtml(m)}</div>
+  </section>`;
+}
+function rpInspect(title, obj) {
+  const t = document.getElementById('rp-inspect-title');
+  const p = document.getElementById('rp-inspect');
+  if (t) t.textContent = title;
+  if (p) p.textContent = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
+}
+function seekTo(sec) {
+  if (!RP.audio) return;
+  try { RP.audio.currentTime = Math.max(0, Math.min(sec, RP.callDur || sec)); } catch (e) { /* not loaded yet */ }
+  rpPaint();
+}
+function rpPaint() {
+  const cur = RP.audio ? RP.audio.currentTime || 0 : 0;
+  const x = Math.max(0, Math.min(1000, (cur / RP.axisMax) * 1000));
+  RP.heads.forEach(h => h.setAttribute('x', x.toFixed(2)));
+  const tm = document.getElementById('rp-time');
+  if (tm) tm.textContent = `${fmtClock(cur)} / ${fmtClock(RP.callDur)}`;
+  const sk = document.getElementById('rp-seek');
+  if (sk && RP.callDur) sk.value = String(Math.round(1000 * cur / RP.callDur));
+  let idx = -1;
+  RP.rows.forEach((r, i) => { if (r.t <= cur + 0.05) idx = i; });
+  if (idx !== RP.lastLine) {
+    RP.lis.forEach((li, i) => li.classList.toggle('rp-on', i === idx));
+    RP.lastLine = idx;
+    const li = RP.lis[idx];
+    const list = document.getElementById('rp-lines');
+    if (li && list && list.clientHeight) list.scrollTop = Math.max(0, li.offsetTop - list.clientHeight / 3);
+  }
+}
+function drawEvents(v) {
+  const svg = document.getElementById('rp-events');
+  if (!svg) return;
+  const X = s => Math.max(0, Math.min(1000, (s / RP.axisMax) * 1000));
+  const parts = [];
+  const callX = X(RP.callDur);
+  if (RP.callDur && RP.axisMax > RP.callDur) {
+    parts.push(`<rect x="${callX}" y="0" width="${1000 - callX}" height="120" class="rp-post"/>`);
+    parts.push(`<text x="${callX + 8}" y="14" class="rp-postlab">Post-call AI processing</text>`);
+  }
+  parts.push(`<line x1="0" y1="112" x2="1000" y2="112" class="rp-axis"/>`);
+  const tick = Math.max(10, Math.ceil(RP.axisMax / 8 / 10) * 10);
+  for (let s = 0; s <= RP.axisMax; s += tick) parts.push(`<text x="${X(s)}" y="118" class="rp-tick" text-anchor="middle">${fmtClock(s)}</text>`);
+  const marker = (x, y, cls, title, key, obj) => {
+    RP.items[key] = {title, obj};
+    return `<circle cx="${x.toFixed(2)}" cy="${y}" r="6" class="rp-mk ${cls}" data-rp-key="${key}" tabindex="0" role="button" aria-label="${escapeHtml(title)}"><title>${escapeHtml(title)}</title></circle>`;
+  };
+  // Row 1: speech and recommendations. Row 2: tool calls and results. Row 3: system events.
+  let n = 0;
+  const parsed = RP.rows;
+  parsed.forEach((r, i) => {
+    if (r.role !== 'ai') return;
+    parts.push(marker(X(r.t), 28, 'ev-ai', `AI speech at ${fmtClock(r.t)}`, 'row' + i, r));
+  });
+  (v.dialog || []).forEach((d, i) => {
+    if (d.type !== 'text' || !d.parties || !d.parties.some(p => v.parties[p] && v.parties[p].agent_meta)) return;
+    const isSpeech = parsed.some(r => r.role === 'ai' && Math.abs(r.t - (Date.parse(d.start) - callStartMs(v)) / 1000) < 0.6);
+    if (isSpeech) return;
+    const sec = (Date.parse(d.start) - callStartMs(v)) / 1000;
+    parts.push(marker(X(sec), 28, 'ev-rec', `AI text at ${fmtClock(sec)}`, 'dlg' + i, d));
+  });
+  (v.events || []).forEach((e, i) => {
+    const sec = evSec(v, e);
+    if (e.type === 'tool-call') parts.push(marker(X(sec), 62, 'ev-tool', `Tool call ${e.tool_name} at ${fmtClock(sec)}`, 'ev' + i, e));
+    else if (e.type === 'tool-result') {
+      const bad = e.is_error || e.status === 'error';
+      parts.push(marker(X(sec), 62, bad ? 'ev-err' : 'ev-ok', `Tool ${bad ? 'failed' : 'succeeded'} at ${fmtClock(sec)}`, 'ev' + i, e));
+    } else if (e.type === 'system-event') {
+      parts.push(marker(X(sec), 96, e.event_type === 'human-approval' ? 'ev-human' : 'ev-sys', `${e.event_type} at ${fmtClock(sec)}`, 'ev' + i, e));
+    }
+  });
+  parts.push(`<text x="4" y="32" class="rp-lane-lab">AI speech and output</text><text x="4" y="66" class="rp-lane-lab">Tools</text><text x="4" y="100" class="rp-lane-lab">System</text>`);
+  svg.innerHTML = parts.join('');
+  svg.querySelectorAll('[data-rp-key]').forEach(el => {
+    const go = () => { const it = RP.items[el.dataset.rpKey]; rpInspect(it.title, it.obj); };
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+}
+function drawLanes(peaks) {
+  const box = document.getElementById('rp-lanes');
+  if (!box) return;
+  const labels = {caller: 'Caller', reception: 'Receptionist', ai: 'AI voice', combined: 'Mixed call'};
+  const keys = Object.keys(peaks.tracks).filter(k => labels[k]);
+  box.innerHTML = keys.map(k => {
+    const vals = peaks.tracks[k];
+    const step = peaks.bin_s / RP.axisMax * 1000;
+    const bars = vals.map((p, i) => {
+      const h = Math.max(1, p * 50);
+      return `<rect x="${(i * step).toFixed(2)}" y="${(56 - h).toFixed(2)}" width="${Math.max(0.6, step * 0.8).toFixed(2)}" height="${h.toFixed(2)}" class="rp-bar rp-bar-${k}"/>`;
+    }).join('');
+    return `<div class="rp-lane">
+      <div class="rp-lane-label">${labels[k]}</div>
+      <svg class="rp-svg rp-wave" viewBox="0 0 1000 56" preserveAspectRatio="none" data-rp-wave role="slider" tabindex="0" aria-label="${labels[k]} waveform. Click to seek." aria-valuemin="0" aria-valuemax="${RP.callDur}">
+        ${bars}<rect x="0" y="0" width="1.5" height="56" class="rp-head"/></svg>
+    </div>`;
+  }).join('') || '<p class="muted rp-note">No waveform data for this recording.</p>';
+  box.querySelectorAll('[data-rp-wave]').forEach(svg => {
+    const go = e => {
+      const r = svg.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      seekTo(frac * RP.axisMax);
+    };
+    svg.addEventListener('click', go);
+    svg.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        seekTo(Math.max(0, (RP.audio ? RP.audio.currentTime : 0) + (e.key === 'ArrowRight' ? 5 : -5)));
+      }
+    });
+  });
+  RP.heads = [...box.querySelectorAll('.rp-head')];
+}
+function wireReplay(v) {
+  if (STATE.detailView !== 'replay') return;
+  rpStop();
+  RP.audio = document.getElementById('rp-audio');
+  RP.lis = [...document.querySelectorAll('[data-rp-line]')];
+  drawEvents(v);
+  const playBtn = document.getElementById('rp-play');
+  const rate = document.getElementById('rp-rate');
+  const seek = document.getElementById('rp-seek');
+  if (RP.audio) {
+    RP.audio.addEventListener('timeupdate', rpPaint);
+    RP.audio.addEventListener('seeked', rpPaint);
+    RP.audio.addEventListener('play', () => { if (playBtn) { playBtn.innerHTML = '&#10074;&#10074;'; playBtn.setAttribute('aria-label', 'Pause recording'); playBtn.setAttribute('aria-pressed', 'true'); } });
+    const stopped = () => { if (playBtn) { playBtn.innerHTML = '&#9654;'; playBtn.setAttribute('aria-label', 'Play recording'); playBtn.setAttribute('aria-pressed', 'false'); } };
+    RP.audio.addEventListener('pause', stopped); RP.audio.addEventListener('ended', stopped);
+    if (playBtn) playBtn.addEventListener('click', () => { if (RP.audio.paused) RP.audio.play().catch(() => {}); else RP.audio.pause(); });
+    if (rate) rate.addEventListener('change', () => { RP.audio.playbackRate = Number(rate.value); });
+    if (seek) seek.addEventListener('input', () => seekTo((Number(seek.value) / 1000) * RP.callDur));
+  }
+  document.querySelectorAll('[data-rp-seek]').forEach(b => {
+    b.addEventListener('click', () => {
+      const row = RP.rows[Number(b.dataset.rpRow)];
+      seekTo(Number(b.dataset.rpSeek));
+      rpInspect(`Transcript line at ${fmtClock(row.t)}`, {speaker: row.who, role: row.role, start: row.t, end: row.end, text: row.text});
+    });
+  });
+  // Waveforms: load the precomputed peaks next to the combined recording.
+  const rec = recordingFor(v);
+  if (rec && rec.filename) {
+    const peaksFile = rec.filename.replace(/\.m4a$/i, '.peaks.json');
+    fetch('./media/' + peaksFile, {cache: 'no-cache'})
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('missing')))
+      .then(p => { if (STATE.detailView === 'replay') drawLanes(p); })
+      .catch(() => { const box = document.getElementById('rp-lanes'); if (box) box.innerHTML = '<p class="muted rp-note">No waveform data for this recording. Playback and the transcript still work.</p>'; });
+  }
+  rpPaint();
+}
+
+function artifactsHtml(v) {
+  const atts = v.attachments || [];
+  const summaries = (v.analysis || []).filter(a => a.type === 'summary');
+  const who = a => (a.party != null && v.parties && v.parties[a.party]) ? `Generated by ${escapeHtml(v.parties[a.party].name || 'party ' + a.party)}` : 'Attribution not recorded';
+  const purposeLabel = p => (p || 'artifact').replace(/-/g, ' ');
+  const preview = a => {
+    const url = resolveMediaUrl(a);
+    const mt = a.mediatype || '';
+    if (typeof a.body === 'string') {
+      const txt = /json/.test(mt) ? (() => { try { return JSON.stringify(JSON.parse(a.body), null, 2); } catch (e) { return a.body; } })() : a.body;
+      return `<pre class="ap-text">${escapeHtml(txt)}</pre>`;
+    }
+    if (mt.startsWith('image/')) return `<img class="ap-img" src="${escapeHtml(url)}" alt="${escapeHtml((a.purpose || '') + ' ' + (a.filename || ''))}" loading="lazy">`;
+    if (mt === 'application/pdf') return `<object class="ap-pdf" data="${escapeHtml(url)}" type="application/pdf"><p class="muted">PDF preview is not available in this browser. <a href="${escapeHtml(url)}" target="_blank" rel="noopener">Open the PDF</a>.</p></object>`;
+    if (mt.startsWith('text/') || /json|calendar/.test(mt)) return `<pre class="ap-text" data-ap-fetch="${escapeHtml(url)}" data-ap-json="${/json/.test(mt) ? 1 : 0}">Loading preview…</pre>`;
+    return '<p class="muted">No inline preview for this type. Download it instead.</p>';
+  };
+  const cards = atts.map(a => {
+    const simulated = /screenshot/i.test(a.purpose || '');
+    return `<article class="ap-card">
+      <header class="ap-head">
+        <span class="ap-purpose">${escapeHtml(purposeLabel(a.purpose))}${simulated ? ' · <strong>simulated</strong>' : ''}</span>
+        <span class="ap-who">${who(a)}</span>
+      </header>
+      <div class="ap-body">${preview(a)}</div>
+      <footer class="ap-foot"><span class="ap-name">${escapeHtml(a.filename || '')}</span> <span class="muted">${escapeHtml(a.mediatype || '')}</span>
+        ${a.body ? '' : `<a class="mp-dl" href="${escapeHtml(resolveMediaUrl(a))}" download>Download</a>`}</footer>
+    </article>`;
+  }).join('');
+  const sumHtml = summaries.map(s => `<article class="ap-card ap-ai">
+      <header class="ap-head"><span class="ap-purpose">AI-generated summary</span><span class="ap-who">${escapeHtml((s.vendor || '') + (s.product ? ' · ' + s.product : ''))}</span></header>
+      <div class="ap-body"><p class="ap-summary">${escapeHtml(s.body || '')}</p></div></article>`).join('');
+  return `<section class="ap" aria-label="Artifacts">
+    <p class="section-note">Artifacts are shown in the vCon's own attachment list, with the party that generated each one. Files are fetched from the repository; nothing is sent anywhere.</p>
+    <div class="ap-grid">${sumHtml}${cards || '<p class="muted">This vCon has no attachments.</p>'}</div>
+  </section>`;
+}
+function wireArtifacts() {
+  document.querySelectorAll('[data-ap-fetch]').forEach(el => {
+    fetch(el.dataset.apFetch, {cache: 'no-cache'})
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
+      .then(t => {
+        if (el.dataset.apJson === '1') { try { t = JSON.stringify(JSON.parse(t), null, 2); } catch (e) { /* show raw */ } }
+        el.textContent = t;
+      })
+      .catch(() => { el.textContent = 'Preview not available: this file is not in the copy of the repository being viewed.'; });
+  });
+}
+
+const DETAIL_VIEWS = ['timeline', 'structure', 'json', 'replay', 'artifacts'];
 let TL_TIMER = null;
 STATE.tl = {idx: null, playing: false, speed: 1, n: 0};
 STATE.jsonPath = [];
@@ -4685,7 +5189,11 @@ function jsonHitsHtml() {
 // Detail page shell: header, view tabs, then the selected view.
 function detailTabsHtml(v) {
   const cur = STATE.detailView;
-  const tabs = [['timeline', 'Timeline'], ['structure', 'Structure'], ['json', 'JSON']];
+  const tabs = [['timeline', 'Timeline']];
+  if (experienceOf(v) || (recordingFor(v) && parseTranscriptLines(v).length)) tabs.push(['replay', 'Replay']);
+  tabs.push(['structure', 'Structure']);
+  if ((v.attachments || []).length) tabs.push(['artifacts', 'Artifacts']);
+  tabs.push(['json', 'JSON']);
   return `<nav class="dv-tabs" aria-label="Conversation views">${tabs.map(([k, l]) =>
     `<a href="#/${escapeHtml(v.uuid)}?view=${k}" role="tab" aria-selected="${cur === k}" class="${cur === k ? 'on' : ''}">${l}</a>`).join('')}</nav>`;
 }
@@ -4698,6 +5206,8 @@ function renderDetail(v) {
   const stdBadge = !ext.length ? '<span class="badge std">standard</span>' : '';
   const body = view === 'json' ? jsonInspectorHtml(v)
              : view === 'structure' ? structureHtml(v)
+             : view === 'replay' ? replayHtml(v)
+             : view === 'artifacts' ? artifactsHtml(v)
              : timelineHtml(v);
   APP.innerHTML = `
     <a class="back-link" onclick="history.back()">&larr; Back to all vCons</a>
@@ -4718,9 +5228,12 @@ function renderDetail(v) {
         ${v.critical && v.critical.length ? `<div><span class="key">Critical extensions</span><span class="val">${v.critical.map(escapeHtml).join(', ')}</span></div>` : ''}
       </div>
     </div>
+    ${experienceBannerHtml(v)}
     ${detailTabsHtml(v)}
     <div id="detail-view">${body}</div>`;
   wireDetailMedia(v);
+  if (view === 'replay') wireReplay(v);
+  if (view === 'artifacts') wireArtifacts();
 }
 // ---- Custom player controls for recordings ----------------------------
 function fmtClock(sec) {

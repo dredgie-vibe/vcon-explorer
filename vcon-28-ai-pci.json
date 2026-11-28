@@ -1,0 +1,482 @@
+{
+  "vcon": "0.5.0",
+  "uuid": "4f1c0a28-7d2e-4b19-9a6c-28c0ffee0028",
+  "created_at": "2026-11-24T10:12:04-05:00",
+  "subject": "Post-conversation intelligence: rescheduling a dental cleaning",
+  "parties": [
+    {
+      "name": "Dana Whitfield",
+      "tel": "+1-555-010-0177"
+    },
+    {
+      "name": "Lena Ortiz",
+      "tel": "+1-555-010-0140"
+    },
+    {
+      "name": "Post-call analysis agent",
+      "type": "bot",
+      "agent_meta": {
+        "model_id": "claude-haiku-4-5",
+        "model_provider": "anthropic"
+      }
+    }
+  ],
+  "dialog": [
+    {
+      "type": "recording",
+      "start": "2026-11-24T10:12:04-05:00",
+      "duration": 68.16,
+      "parties": [
+        0,
+        1
+      ],
+      "mediatype": "audio/mp4",
+      "filename": "28-pci-call.m4a",
+      "url": "https://media.vcon.example.net/28-pci-call.m4a",
+      "disposition": "answered",
+      "interaction_type": "voice",
+      "campaign": "general-inbound",
+      "interaction_id": "INT-PCI-28"
+    },
+    {
+      "type": "recording",
+      "start": "2026-11-24T10:12:04-05:00",
+      "duration": 68.16,
+      "parties": [
+        0
+      ],
+      "mediatype": "audio/mp4",
+      "filename": "28-pci-call-caller.m4a",
+      "url": "https://media.vcon.example.net/28-pci-call-caller.m4a",
+      "disposition": "answered",
+      "interaction_type": "voice",
+      "track": "caller"
+    },
+    {
+      "type": "recording",
+      "start": "2026-11-24T10:12:04-05:00",
+      "duration": 68.16,
+      "parties": [
+        1
+      ],
+      "mediatype": "audio/mp4",
+      "filename": "28-pci-call-reception.m4a",
+      "url": "https://media.vcon.example.net/28-pci-call-reception.m4a",
+      "disposition": "answered",
+      "interaction_type": "voice",
+      "track": "receptionist"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-24T10:15:43-05:00",
+      "duration": 26.0,
+      "parties": [
+        2
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Patient moved a Thursday 3 December 9:30 cleaning to Tuesday 8 December at 2:15 pm with Dr. Okafor. Identity was confirmed with date of birth. The receptionist gave the reference and reminded the patient to bring an insurance card and arrive ten minutes early.",
+      "model_id": "claude-haiku-4-5",
+      "token_usage": {
+        "input": 1226,
+        "output": 68,
+        "total": 1294
+      },
+      "entry_id": "pci-e10"
+    }
+  ],
+  "analysis": [
+    {
+      "type": "transcript",
+      "dialog": [
+        0
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "vendor": "Anthropic",
+      "product": "Claude Haiku 4.5",
+      "body": "[00:00:00.600-00:00:06.050] Lena Ortiz (receptionist): Thank you for calling Bayside Family Dental. This is Lena. How can I help you today?\n[00:00:06.650-00:00:15.280] Dana Whitfield (caller): Hi Lena, it's Dana Whitfield. I have a cleaning booked for Thursday the third of December at nine thirty, and I need to move it.\n[00:00:16.080-00:00:21.390] Lena Ortiz (receptionist): Of course, Dana. Let me find that. Can you confirm your date of birth for me?\n[00:00:22.090-00:00:25.600] Dana Whitfield (caller): It's the seventeenth of May, nineteen eighty-four.\n[00:00:27.200-00:00:31.650] Lena Ortiz (receptionist): Thank you. I have you here. Would Tuesday the eighth of December work?\n[00:00:32.750-00:00:36.770] Dana Whitfield (caller): Tuesday could work. Do you have anything in the afternoon?\n[00:00:37.370-00:00:41.180] Lena Ortiz (receptionist): I have two fifteen with Dr. Okafor, or three forty-five.\n[00:00:41.880-00:00:43.940] Dana Whitfield (caller): Two fifteen, please.\n[00:00:44.840-00:00:53.040] Lena Ortiz (receptionist): Great. I have moved you to Tuesday the eighth at two fifteen with Dr. Okafor. Your reference is B F D, eight eight four two one three.\n[00:00:53.840-00:00:56.940] Dana Whitfield (caller): Perfect. Do I need to bring anything?\n[00:00:57.440-00:01:01.820] Lena Ortiz (receptionist): Just your insurance card. Please arrive ten minutes early to check in.\n[00:01:02.420-00:01:04.930] Dana Whitfield (caller): Thanks, Lena. Bye.\n[00:01:05.430-00:01:08.160] Lena Ortiz (receptionist): You're welcome, Dana. Have a good day."
+    },
+    {
+      "type": "summary",
+      "dialog": [
+        0
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "vendor": "Anthropic",
+      "product": "Claude Haiku 4.5",
+      "body": "Patient moved a Thursday 3 December 9:30 cleaning to Tuesday 8 December at 2:15 pm with Dr. Okafor. Identity was confirmed with date of birth. The receptionist gave the reference and reminded the patient to bring an insurance card and arrive ten minutes early."
+    },
+    {
+      "type": "sentiment",
+      "dialog": [
+        0
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "vendor": "Anthropic",
+      "product": "Claude Haiku 4.5",
+      "body": "Neutral to positive. Patient was courteous and accepted the first workable slot."
+    },
+    {
+      "type": "topic",
+      "dialog": [
+        0
+      ],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "vendor": "Anthropic",
+      "product": "Claude Haiku 4.5",
+      "body": "appointment rescheduling (primary); insurance and arrival instructions (secondary)"
+    },
+    {
+      "type": "appointment_details",
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/json",
+      "encoding": "none",
+      "vendor": "Anthropic",
+      "product": "Claude Haiku 4.5",
+      "body": "{\n  \"original\": {\n    \"appointment_id\": \"AP-1203-0930\",\n    \"start\": \"2026-12-03T09:30:00-05:00\",\n    \"type\": \"Cleaning and check-up\"\n  },\n  \"new\": {\n    \"appointment_id\": \"AP-1208-1415\",\n    \"start\": \"2026-12-08T14:15:00-05:00\",\n    \"end\": \"2026-12-08T15:15:00-05:00\"\n  },\n  \"provider\": \"Dr. Okafor\",\n  \"reference\": \"BFD-884213\"\n}"
+    },
+    {
+      "type": "action_items",
+      "dialog": [
+        0
+      ],
+      "mediatype": "application/json",
+      "encoding": "none",
+      "vendor": "Anthropic",
+      "product": "Claude Haiku 4.5",
+      "body": "[\n  {\n    \"owner\": \"receptionist\",\n    \"item\": \"Confirm the move in the patient management system\",\n    \"status\": \"done\"\n  },\n  {\n    \"owner\": \"patient\",\n    \"item\": \"Bring insurance card\",\n    \"status\": \"open\"\n  },\n  {\n    \"owner\": \"patient\",\n    \"item\": \"Arrive ten minutes early on 8 December\",\n    \"status\": \"open\"\n  }\n]"
+    }
+  ],
+  "attachments": [
+    {
+      "purpose": "call-quality-report",
+      "mediatype": "application/pdf",
+      "filename": "28-pci-call-quality-report.pdf",
+      "dialog": [
+        0
+      ],
+      "party": 2,
+      "url": "https://media.vcon.example.net/28-pci-call-quality-report.pdf"
+    },
+    {
+      "purpose": "pms-update",
+      "mediatype": "application/json",
+      "filename": "28-pci-pms-update.json",
+      "dialog": [
+        0
+      ],
+      "party": 2,
+      "body": "{\n  \"request\": {\n    \"method\": \"PATCH\",\n    \"path\": \"/patients/PT-30418/appointments/AP-1203-0930\",\n    \"body\": {\n      \"start\": \"2026-12-08T14:15:00-05:00\",\n      \"end\": \"2026-12-08T15:15:00-05:00\",\n      \"provider\": \"Dr. Okafor\",\n      \"reference\": \"BFD-884213\",\n      \"source\": \"call-recording\"\n    }\n  },\n  \"attempts\": [\n    {\n      \"attempt\": 1,\n      \"response\": {\n        \"status\": 503,\n        \"error\": \"upstream_timeout\",\n        \"message\": \"Scheduling service did not respond in time\"\n      }\n    },\n    {\n      \"attempt\": 2,\n      \"response\": {\n        \"status\": 200,\n        \"appointment_id\": \"AP-1208-1415\",\n        \"record_version\": 7,\n        \"audit_id\": \"AUD-55721\",\n        \"reference\": \"BFD-884213\"\n      }\n    }\n  ]\n}"
+    },
+    {
+      "purpose": "simulated-screenshot",
+      "mediatype": "image/png",
+      "filename": "28-pci-pms-screen.png",
+      "dialog": [
+        0
+      ],
+      "party": 2,
+      "url": "https://media.vcon.example.net/28-pci-pms-screen.png"
+    }
+  ],
+  "sessions": [
+    {
+      "start": "2026-11-24T10:12:04-05:00",
+      "duration": 68.16,
+      "parties": [
+        0,
+        1
+      ],
+      "dialog": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "start": "2026-11-24T10:15:11-05:00",
+      "duration": 240.0,
+      "parties": [
+        2
+      ],
+      "dialog": [
+        3
+      ],
+      "agent_session_id": "pci-proc-20261124-0001",
+      "format": "autonomous"
+    }
+  ],
+  "events": [
+    {
+      "type": "system-event",
+      "time": "2026-11-24T10:15:11-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "event_type": "processing-start",
+      "data": {
+        "trigger": "call-ended"
+      },
+      "entry_id": "pci-e1"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-24T10:15:14-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "speech_to_text",
+      "input": {
+        "recording": "28-pci-call.m4a",
+        "diarize": true
+      },
+      "call_id": "pci-c1",
+      "entry_id": "pci-e2"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-24T10:15:25-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "segments": 13,
+        "speakers": 2
+      },
+      "call_id": "pci-c1",
+      "status": "success",
+      "entry_id": "pci-e3"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-24T10:15:27-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "classify_intent",
+      "input": {
+        "transcript_ref": "analysis:transcript"
+      },
+      "call_id": "pci-c2",
+      "entry_id": "pci-e4"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-24T10:15:33-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "intent": "reschedule_appointment"
+      },
+      "call_id": "pci-c2",
+      "status": "success",
+      "entry_id": "pci-e5"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-24T10:15:35-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "extract_appointment",
+      "input": {
+        "fields": [
+          "original",
+          "new",
+          "provider"
+        ]
+      },
+      "call_id": "pci-c3",
+      "entry_id": "pci-e6"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-24T10:15:44-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "original": {
+          "appointment_id": "AP-1203-0930",
+          "start": "2026-12-03T09:30:00-05:00",
+          "type": "Cleaning and check-up"
+        },
+        "new": {
+          "appointment_id": "AP-1208-1415",
+          "start": "2026-12-08T14:15:00-05:00",
+          "end": "2026-12-08T15:15:00-05:00"
+        },
+        "provider": "Dr. Okafor"
+      },
+      "call_id": "pci-c3",
+      "status": "success",
+      "entry_id": "pci-e7"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-24T10:15:46-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "analyze_sentiment",
+      "input": {
+        "transcript_ref": "analysis:transcript"
+      },
+      "call_id": "pci-c4",
+      "entry_id": "pci-e8"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-24T10:15:52-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "label": "neutral-positive"
+      },
+      "call_id": "pci-c4",
+      "status": "success",
+      "entry_id": "pci-e9"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-24T10:17:09-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "patient_management_update",
+      "input": {
+        "method": "PATCH",
+        "path": "/patients/PT-30418/appointments/AP-1203-0930",
+        "body": {
+          "start": "2026-12-08T14:15:00-05:00",
+          "end": "2026-12-08T15:15:00-05:00",
+          "provider": "Dr. Okafor",
+          "reference": "BFD-884213",
+          "source": "call-recording"
+        }
+      },
+      "call_id": "pci-c5",
+      "entry_id": "pci-e11"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-24T10:17:39-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "status": 503,
+        "error": "upstream_timeout",
+        "message": "Scheduling service did not respond in time"
+      },
+      "call_id": "pci-c5",
+      "status": "error",
+      "entry_id": "pci-e12",
+      "is_error": true
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-24T10:18:12-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "patient_management_update",
+      "input": {
+        "method": "PATCH",
+        "path": "/patients/PT-30418/appointments/AP-1203-0930",
+        "body": {
+          "start": "2026-12-08T14:15:00-05:00",
+          "end": "2026-12-08T15:15:00-05:00",
+          "provider": "Dr. Okafor",
+          "reference": "BFD-884213",
+          "source": "call-recording"
+        }
+      },
+      "call_id": "pci-c6",
+      "entry_id": "pci-e13"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-24T10:18:20-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "status": 200,
+        "appointment_id": "AP-1208-1415",
+        "record_version": 7,
+        "audit_id": "AUD-55721",
+        "reference": "BFD-884213"
+      },
+      "call_id": "pci-c6",
+      "status": "completed",
+      "entry_id": "pci-e14"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-24T10:18:27-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "generate_quality_report",
+      "input": {
+        "format": "pdf",
+        "call": "call-28"
+      },
+      "call_id": "pci-c7",
+      "entry_id": "pci-e15"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-24T10:18:45-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "attachment": "28-pci-call-quality-report.pdf"
+      },
+      "call_id": "pci-c7",
+      "status": "success",
+      "entry_id": "pci-e16"
+    },
+    {
+      "type": "system-event",
+      "time": "2026-11-24T10:18:51-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "event_type": "processing-end",
+      "data": {
+        "outputs": 6
+      },
+      "entry_id": "pci-e17"
+    }
+  ],
+  "extensions": [
+    "ai_agent"
+  ]
+}

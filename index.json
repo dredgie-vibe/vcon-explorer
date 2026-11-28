@@ -1,6 +1,6 @@
 {
   "schema": "vcon-corpus-index/0.1",
-  "generated_at": "2026-11-27T21:18:12+00:00",
+  "generated_at": "2026-11-28T23:03:09+00:00",
   "spec_references": [
     "draft-ietf-vcon-vcon-core-05",
     "draft-ietf-vcon-cc-extension-02",
@@ -18,7 +18,7 @@
     "sip-signaling": "SIP signaling + STIR/SHAKEN (draft-howe-vcon-sip-signaling; not in current listing)",
     "Lifecycle": "SCITT lifecycle receipts (draft-howe-vcon-lifecycle-02)"
   },
-  "count": 31,
+  "count": 34,
   "vcons": [
     {
       "file": "vcon-01-sales-call.json",
@@ -442,6 +442,22 @@
       "form": "encrypted"
     },
     {
+      "file": "vcon-28-ai-pci.json",
+      "uuid": "4f1c0a28-7d2e-4b19-9a6c-28c0ffee0028",
+      "subject": "Post-conversation intelligence: rescheduling a dental cleaning",
+      "created_at": "2026-11-24T10:12:04-05:00",
+      "extensions": [
+        "ai_agent"
+      ],
+      "critical": [],
+      "party_count": 3,
+      "dialog_count": 4,
+      "analysis_count": 6,
+      "attachment_count": 3,
+      "category": "extended",
+      "form": "unsigned"
+    },
+    {
       "file": "vcon-28-ai-receptionist.json",
       "uuid": "626009ee-242a-54fc-8e61-15380f850bba",
       "subject": "AI receptionist \u2014 cleaning booked (Dana Whitfield)",
@@ -454,6 +470,22 @@
       "dialog_count": 6,
       "analysis_count": 0,
       "attachment_count": 0,
+      "category": "extended",
+      "form": "unsigned"
+    },
+    {
+      "file": "vcon-29-ai-aiac.json",
+      "uuid": "4f1c0a29-7d2e-4b19-9a6c-29c0ffee0029",
+      "subject": "AI-assisted conversation: a receptionist booking with a live copilot",
+      "created_at": "2026-11-25T10:12:04-05:00",
+      "extensions": [
+        "ai_agent"
+      ],
+      "critical": [],
+      "party_count": 3,
+      "dialog_count": 7,
+      "analysis_count": 3,
+      "attachment_count": 6,
       "category": "extended",
       "form": "unsigned"
     },
@@ -471,6 +503,22 @@
       "dialog_count": 3,
       "analysis_count": 0,
       "attachment_count": 0,
+      "category": "extended",
+      "form": "unsigned"
+    },
+    {
+      "file": "vcon-30-ai-aihc.json",
+      "uuid": "4f1c0a30-7d2e-4b19-9a6c-30c0ffee0030",
+      "subject": "AI-handled conversation: an automated receptionist rescheduling a cleaning",
+      "created_at": "2026-11-26T10:12:04-05:00",
+      "extensions": [
+        "ai_agent"
+      ],
+      "critical": [],
+      "party_count": 2,
+      "dialog_count": 10,
+      "analysis_count": 2,
+      "attachment_count": 7,
       "category": "extended",
       "form": "unsigned"
     },

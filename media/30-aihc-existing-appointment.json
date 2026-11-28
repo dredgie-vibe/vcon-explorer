@@ -1,0 +1,11 @@
+{
+  "request": {
+    "patient_id": "PT-30418"
+  },
+  "response": {
+    "appointment_id": "AP-1203-0930",
+    "start": "2026-12-03T09:30:00-05:00",
+    "provider": "Dr. Okafor",
+    "type": "Cleaning and check-up"
+  }
+}
