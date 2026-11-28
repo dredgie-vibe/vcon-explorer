@@ -798,7 +798,10 @@ html:not([data-theme="light"]) .filter-bar { background-color: #17232f; border-c
     /* ---- Expanded multi-chart view ---- */
     .chart-overlay-wide { width: min(1200px, 96vw); }
     .chart-overlay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .chart-overlay-grid .cw { height: min(38vh, 300px); position: relative; min-width: 0; }
+    .chart-overlay-grid .cw { margin: 0; display: flex; flex-direction: column; min-width: 0; height: min(34vh, 270px); }
+    .chart-overlay-grid .cw-t { font-size: .9rem; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+    .chart-overlay-grid .cw-c { position: relative; flex: 1; min-height: 0; }
+    .chart-overlay-wide { max-height: 94vh; overflow: auto; }
     @media (max-width: 760px) { .chart-overlay-grid { grid-template-columns: 1fr; } }
     /* ---- Badges: wrap long names instead of overflowing the card ---- */
     .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; display: inline-block; }
@@ -3034,7 +3037,7 @@ function agentGraphSvg(v) {
     ${n.model ? `<text x="${n.mx}" y="${n.my}" text-anchor="${n.anchor}" class="an-node-m">${escapeHtml(n.model)}</text>` : ''}
   </g>`).join('');
   return `<figure class="an-graph"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Agent collaboration in ${escapeHtml(displayTitle(v))}">${lines.join('')}${nodes}</svg>
-    <figcaption>${escapeHtml(displayTitle(v))}</figcaption></figure>`;
+    <figcaption>vCon: ${escapeHtml(displayTitle(v))}</figcaption></figure>`;
 }
 function drawAiCharts(all) {
   const aiV = all.filter(isAiVcon);
@@ -3047,7 +3050,7 @@ function drawAiCharts(all) {
     .map(v => ({v, c: (v.dialog || []).reduce((n, d) => n + (d.token_usage && d.token_usage.cost != null ? d.token_usage.cost : 0), 0),
                 has: (v.dialog || []).some(d => d.token_usage && d.token_usage.cost != null)}))
     .filter(x => x.has);
-  hbar('an-ai-cost', costed.map(x => shortTitle(x.v, 30)),
+  hbar('an-ai-cost', costed.map(x => 'vCon: ' + shortTitle(x.v, 24)),
        [{data: costed.map(x => +x.c.toFixed(4)), backgroundColor: '#7C5CC4', borderRadius: 4}],
        {onIndex: openVconOnClick(costed.map(x => ({uuids: [x.v.uuid]})))});
   drawAiFormatChart('an-ai-format', aiV);
@@ -3091,7 +3094,7 @@ function drawNetworkCharts(all) {
   const cq = all.map(v => ({v, q: callQualityFor(v)})).filter(x => x.q)
                .sort((a, b) => (a.v.__file || '').localeCompare(b.v.__file || ''));
   if (!cq.length) return;
-  const labels = cq.map(x => shortTitle(x.v, 30));
+  const labels = cq.map(x => 'vCon: ' + shortTitle(x.v, 24));
   const open = openVconOnClick(cq.map(x => ({uuids: [x.v.uuid]})));
   const ctx1 = document.getElementById('an-net-mos');
   if (ctx1) mkChart(ctx1, {
@@ -3568,7 +3571,7 @@ function addExpandButtons() {
     b.addEventListener('click', e => {
       e.stopPropagation();
       const t = title.childNodes[0]?.textContent?.trim() || 'Chart';
-      if (canvases.length > 1) openGroupOverlay(canvases.map(c => c.id), t);
+      if (canvases.length > 1) openGroupOverlay(canvases.map(c => ({id: c.id, title: c.closest('.an-small')?.querySelector('.an-small-t')?.textContent?.trim() || ''})), t);
       else openChartOverlay(cv.id, t);
     });
     title.appendChild(b);
@@ -3578,7 +3581,7 @@ function addExpandButtons() {
 let OVERLAY_CHART = null;
 let OVERLAY_GROUP = [];
 // Expanded view for a card made of several charts: all of them, in one overlay.
-function openGroupOverlay(ids, title) {
+function openGroupOverlay(items, title) {
   closeChartOverlay();
   const wrap = document.createElement('div');
   wrap.id = 'chart-overlay';
@@ -3589,16 +3592,16 @@ function openGroupOverlay(ids, title) {
         <div class="chart-overlay-title">${escapeHtml(title)}</div>
         <button type="button" class="chart-overlay-close" aria-label="Close">×</button>
       </div>
-      <div class="chart-overlay-grid">${ids.map(id => `<div class="cw"><canvas id="ov-${id}"></canvas></div>`).join('')}</div>
+      <div class="chart-overlay-grid">${items.map(it => `<figure class="cw">${it.title ? `<figcaption class="cw-t">${escapeHtml(it.title)}</figcaption>` : ''}<div class="cw-c"><canvas id="ov-${it.id}"></canvas></div></figure>`).join('')}</div>
     </div>`;
   document.body.appendChild(wrap);
   wrap.addEventListener('click', e => { if (e.target === wrap) closeChartOverlay(); });
   wrap.querySelector('.chart-overlay-close').addEventListener('click', closeChartOverlay);
   document.addEventListener('keydown', onOverlayKey);
-  ids.forEach(id => {
-    const cfg = CHART_CFGS[id];
+  items.forEach(it => {
+    const cfg = CHART_CFGS[it.id];
     if (!cfg) return;
-    const ctx = document.getElementById('ov-' + id);
+    const ctx = document.getElementById('ov-' + it.id);
     if (ctx) OVERLAY_GROUP.push(new Chart(ctx, {...cfg, options: {...cfg.options, responsive: true, maintainAspectRatio: false, onClick: null, onHover: null}}));
   });
 }
