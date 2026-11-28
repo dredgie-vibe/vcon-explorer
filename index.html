@@ -1780,6 +1780,91 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
       .vcon-card, .chart-card, .kpi, .pill { transition: none !important; }
     }
 
+  
+    /* ---- Homepage hierarchy and Analytics navigation ---- */
+    @media (min-width: 1000px) {
+      .hero { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 42px; padding: 52px 0 34px; }
+    }
+    .hero-art {
+      padding: 14px; border: 1px solid rgba(185,224,247,.82); border-radius: 22px;
+      background: radial-gradient(circle at 72% 30%, #fff 0, #f8fcff 46%, #eaf4fb 100%);
+      box-shadow: 0 14px 36px -28px rgba(23,71,126,.55);
+    }
+    .hero-svg { max-width: 720px; margin: 0 auto; }
+    .summary-strip {
+      display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) minmax(240px,1.25fr);
+      gap: 10px; padding: 12px; border: 1px solid rgba(185,224,247,.8);
+      border-left: 4px solid var(--gold); border-radius: 14px; box-shadow: var(--shadow-sm);
+    }
+    .summary-stat,.summary-spec {
+      min-width: 0; display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      border-radius: 10px; background: #f8fbfd; color: var(--gray); text-decoration: none;
+    }
+    .summary-stat strong { color: var(--navy); font-size: 1.35rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .summary-stat span,.summary-spec span { font-size: .82rem; }
+    a.summary-stat:hover,.summary-spec:hover { background: #eaf4fb; text-decoration: none; }
+    .summary-spec { justify-content: space-between; gap: 10px; }
+    .summary-spec code { overflow-wrap: anywhere; color: var(--navy); }
+
+    .cat-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+    .cat-card {
+      grid-template-columns: 48px minmax(0,1fr); grid-template-rows: auto 1fr auto;
+      min-height: 148px; align-items: start; padding: 18px; border-radius: 14px;
+      box-shadow: var(--shadow-sm); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .cat-icon { width: 48px; height: 48px; grid-row: 1 / span 3; }
+    .cat-title { font-size: 1rem; margin: 2px 0 4px; }
+    .cat-count { align-self: end; margin-top: 10px; }
+
+    .feature-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+    .feature-card {
+      min-height: 246px; padding: 18px; border-radius: 14px; position: relative;
+      box-shadow: var(--shadow-sm); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .feature-card.feature-ai { border-top: 3px solid #7c5cc4; }
+    .feature-topline { display: flex; align-items: center; gap: 9px; min-height: 36px; }
+    .feature-symbol { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px; background: #eaf4fb; color: var(--blue); }
+    .feature-ai .feature-symbol { background: #f0ebfa; color: #7c5cc4; }
+    .feature-num { margin-right: auto; }
+    .feature-mode { font-size: .67rem; font-weight: 700; letter-spacing: .04em; padding: 4px 7px; border-radius: 999px; background: #f0ebfa; color: #5b3fa0; }
+    .feature-mode.mode-pci { background: #eaf4fb; color: #0b5d96; }
+    .feature-mode.mode-aiac { background: #e4f5f1; color: #08695f; }
+    .feature-mode.mode-aihc { background: #f0ebfa; color: #5b3fa0; }
+    .feature-card h3 { margin-top: 4px; }
+    .feature-card .tags { margin-top: auto; }
+    .feature-open { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 10px; border-top: 1px solid #e7eff5; color: var(--blue); font-size: .82rem; font-weight: 600; }
+    .feature-card:hover .feature-open { color: var(--navy); }
+
+    .an-jump {
+      position: sticky; top: 66px; z-index: 10; display: flex; flex-wrap: wrap;
+      align-items: center; gap: 7px; margin: 12px 0 18px; padding: 10px 12px;
+      border: 1px solid rgba(185,224,247,.85); border-radius: 12px;
+      background: rgba(255,255,255,.94); box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
+    }
+    .an-jump span { margin-right: 3px; color: var(--gray); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    .an-jump a { padding: 5px 10px; border-radius: 999px; background: #f1f7fb; color: var(--navy); font-size: .8rem; text-decoration: none; }
+    .an-jump a:hover { background: var(--blue-pale); text-decoration: none; }
+    html[data-theme="dark"] .summary-stat, html:not([data-theme="light"]) .summary-stat,
+    html[data-theme="dark"] .summary-spec, html:not([data-theme="light"]) .summary-spec { background: #17232f; color: #d6e2ee; }
+    html[data-theme="dark"] .summary-stat strong, html:not([data-theme="light"]) .summary-stat strong,
+    html[data-theme="dark"] .summary-spec code, html:not([data-theme="light"]) .summary-spec code { color: #dbe6f0; }
+    html[data-theme="dark"] a.summary-stat:hover, html:not([data-theme="light"]) a.summary-stat:hover,
+    html[data-theme="dark"] .summary-spec:hover, html:not([data-theme="light"]) .summary-spec:hover { background: #243a50; }
+    html[data-theme="dark"] .an-jump, html:not([data-theme="light"]) .an-jump { background: rgba(23,35,47,.95); border-color: #2c4a68; }
+    html[data-theme="dark"] .an-jump a, html:not([data-theme="light"]) .an-jump a { background: #17232f; color: #d6e2ee; }
+    @media (max-width: 1000px) {
+      .cat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .feature-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .summary-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 640px) {
+      .cat-grid,.feature-grid,.summary-strip { grid-template-columns: 1fr; }
+      .summary-spec { justify-content: flex-start; }
+      .feature-card { min-height: 0; }
+      .an-jump { top: 58px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2457,25 +2542,25 @@ function renderHome() {
       <div class="hero-copy">
         <p class="eyebrow">vCon Explorer · synthetic sample data</p>
         <h1>Every conversation has a story.</h1>
-        <p class="lede">Explore how vCons capture, enrich, connect and protect conversations across communications networks and AI applications.</p>
+        <p class="lede">Follow a conversation from its first signal through media, analysis and network events, then see how a vCon brings those pieces together.</p>
         <div class="cta-row">
-          <a class="btn primary" href="#/" onclick="document.getElementById('discover-categories').scrollIntoView({behavior:'smooth'}); return false;">Discover vCons</a>
-          <a class="btn ghost" href="#/library">Browse the Conversation Library</a>
+          <a class="btn primary" href="#/library">Explore a conversation</a>
+          <a class="btn ghost" href="#/library">Browse all examples</a>
         </div>
       </div>
       <div class="hero-art">${HERO_SVG}</div>
     </section>
 
     <section class="summary-strip" aria-label="Corpus summary">
-      <div><strong>${all.length}</strong> sample vCons</div>
-      <div><strong>${aiCount}</strong> AI agent scenarios</div>
-      <div><strong>${encCount}</strong> encrypted record${encCount === 1 ? '' : 's'}</div>
-      <div>Specification: <code>${escapeHtml(spec)}</code></div>
+      <a class="summary-stat" href="#/library"><strong>${all.length}</strong><span>sample vCons</span></a>
+      <a class="summary-stat" href="#/library?cat=ai"><strong>${aiCount}</strong><span>AI agent scenarios</span></a>
+      <div class="summary-stat"><strong>${encCount}</strong><span>encrypted record${encCount === 1 ? '' : 's'}</span></div>
+      <a class="summary-spec" href="#/analytics"><span>Specification</span><code>${escapeHtml(spec)}</code></a>
     </section>
 
     <section id="discover-categories">
       <h2>Discover</h2>
-      <p class="section-note">Six ways into the corpus. Each opens the library filtered to that topic.</p>
+      <p class="section-note">Choose a topic to see the matching examples and technical capabilities.</p>
       <div class="cat-grid">
         ${CATEGORY_ORDER.map(id => {
           const m = categoryMeta(id);
@@ -2496,11 +2581,15 @@ function renderHome() {
         ${featured.map(v => {
           const e = editorial(v);
           const tags = (e.categories || []).map(c => `<span class="tag">${escapeHtml(categoryMeta(c).label)}</span>`).join('');
-          return `<a class="feature-card" href="#/${escapeHtml(v.uuid)}">
-            <span class="feature-num">Sample ${escapeHtml(sampleNumber(v.__file))}</span>
+          const visualCategory = (e.categories || [])[0] || 'capture';
+          const experience = experienceOf(v);
+          const mode = experience ? `<span class="feature-mode mode-${experience.toLowerCase()}">${experience}</span>` : '';
+          return `<a class="feature-card${experience ? ' feature-ai' : ''}" href="#/${escapeHtml(v.uuid)}" aria-label="Open ${escapeHtml(e.featured_title || e.title || v.subject || 'conversation')}">
+            <span class="feature-topline"><span class="feature-symbol">${svgIcon(visualCategory, 22)}</span><span class="feature-num">Sample ${escapeHtml(sampleNumber(v.__file))}</span>${mode}</span>
             <h3>${escapeHtml(e.featured_title || e.title || v.subject || '')}</h3>
             <p>${escapeHtml(e.featured_hook || e.summary || '')}</p>
             <span class="tags">${tags}</span>
+            <span class="feature-open">Open conversation <span aria-hidden="true">→</span></span>
           </a>`;
         }).join('')}
       </div>
@@ -3029,6 +3118,14 @@ function analyticsPageHtml(all, matches) {
             definition: 'Metric: vCons whose channel set is exactly this combination. Filled dots are included channels.',
             count: inspectable, exportKey: 'combos', wide: true, body: comboGridHtml(cbItems, universe)})}
         </div>
+        <nav class="an-jump" aria-label="Advanced analytics sections">
+          <span>Jump to</span>
+          <a href="#an-struct-h">Structure</a>
+          <a href="#an-ai-h">AI</a>
+          <a href="#an-net-h">Network</a>
+          <a href="#an-trust-h">Trust and provenance</a>
+          <a href="#an-cross-h">Cross-conversation</a>
+        </nav>
         ${anSectionsHtml(all)}
       </div>
     </details>`;
