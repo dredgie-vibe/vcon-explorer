@@ -1695,7 +1695,92 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
 .ap-foot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;border-top:1px solid var(--rp-line);font-size:.8rem}
 .ap-name{font-family:'Roboto Mono',monospace;word-break:break-all}
 @media (max-width:820px){.rp-body{grid-template-columns:1fr}.rp-lane{grid-template-columns:1fr}}
-</style>
+
+    /* ---- Focused visual refinement: conversation story and scanability ---- */
+    .detail-header .detail-meta-primary {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 8px; margin: 16px 0 0; position: relative; z-index: 1;
+    }
+    .detail-header .detail-meta-primary > div {
+      min-width: 0; padding: 9px 11px; border: 1px solid rgba(255,255,255,.2);
+      border-radius: 10px; background: rgba(7,35,66,.16); align-items: flex-start;
+      flex-direction: column; gap: 3px;
+    }
+    .detail-header .detail-meta-primary .key { font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; opacity: .82; }
+    .detail-header .detail-meta-primary .val { overflow-wrap: anywhere; line-height: 1.35; }
+    .detail-header .meta-details { margin-top: 10px; position: relative; z-index: 1; }
+    .detail-header .meta-details > summary {
+      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+      color: rgba(255,255,255,.92); font-size: .82rem; font-weight: 500;
+      padding: 6px 0; list-style-position: inside;
+    }
+    .detail-header .meta-details > summary:hover { color: #fff; text-decoration: underline; }
+    .detail-header .detail-meta-technical {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.25);
+    }
+    .detail-header .detail-meta-technical > div { min-width: 0; align-items: flex-start; }
+    .detail-header .detail-meta-technical .val { overflow-wrap: anywhere; }
+
+    .exp-banner { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; padding: 16px 18px; }
+    .exp-content { min-width: 0; }
+    .exp-code { align-self: start; }
+    .exp-banner.exp-PCI .exp-code { background: var(--c-human); }
+    .exp-banner.exp-AIAC .exp-code { background: var(--c-rec); }
+    .exp-banner.exp-AIHC .exp-code { background: var(--c-ai); }
+    .exp-flow { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+    .exp-step {
+      display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px;
+      border: 1px solid var(--rp-line); border-radius: 8px; background: var(--rp-surface);
+      color: var(--rp-ink); font-size: .8rem; line-height: 1.35;
+    }
+    .exp-step-num {
+      display: inline-grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px;
+      border-radius: 50%; background: var(--c-ai); color: #fff; font-size: .72rem; font-weight: 700;
+    }
+    .exp-PCI .exp-step-num { background: var(--c-human); }
+    .exp-AIAC .exp-step-num { background: var(--c-rec); }
+    .exp-AIHC .exp-step-num { background: var(--c-ai); }
+    .exp-demo { margin-top: 10px; }
+
+    .filter-bar {
+      grid-template-columns: repeat(12, minmax(0,1fr));
+      align-items: start; gap: 14px 16px; padding: 20px;
+    }
+    .filter-bar .field { grid-column: span 6; }
+    .filter-bar .field[style*="grid-column: span 2"] { grid-column: span 4 !important; }
+    .filter-bar .field:has(#f-text),
+    .filter-bar .advanced,
+    .filter-bar .reset-btn { grid-column: 1 / -1 !important; }
+    .filter-bar .advanced { border-top: 1px solid rgba(185,224,247,.8); padding-top: 12px; }
+    .filter-bar .advanced > summary { color: var(--navy); cursor: pointer; font-size: .85rem; font-weight: 500; }
+    .filter-bar .advanced-body { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 12px; }
+    .filter-bar .reset-btn { border-top: 1px solid rgba(185,224,247,.8); padding-top: 12px; }
+    .an-match { margin-top: 16px; box-shadow: var(--shadow-sm); }
+    .an-match > summary { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+    .an-match[open] > summary { margin-bottom: 8px; }
+    .an-match > summary:hover { color: var(--blue); }
+    .tl-item { gap: 10px; }
+    .tl-body { line-height: 1.45; }
+    .tl-item.tl-tool .tl-body { background: #fffaf2; }
+    .tl-item.tl-system .tl-body, .tl-item.tl-party .tl-body { background: #f7f9fb; }
+    .tl-item.tl-analysis .tl-body, .tl-item.tl-attachment .tl-body { background: #f6f8fb; }
+
+    @media (max-width: 760px) {
+      .detail-header { padding: 20px; }
+      .detail-header .detail-meta-primary { grid-template-columns: 1fr; }
+      .exp-flow { grid-template-columns: 1fr; }
+      .filter-bar { grid-template-columns: 1fr !important; padding: 14px; }
+      .filter-bar .field, .filter-bar .field[style*="grid-column: span 2"],
+      .filter-bar .field:has(#f-text), .filter-bar .advanced,
+      .filter-bar .reset-btn { grid-column: 1 / -1 !important; }
+      .filter-bar .advanced-body { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vcon-card, .chart-card, .kpi, .pill { transition: none !important; }
+    }
+
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to content</a>
@@ -2756,7 +2841,7 @@ function anFilterBarHtml(matchCount, total, inLibrary) {
 }
 function anMatchingHtml(matches) {
   const cards = matches.map(v => renderCard(v)).join('');
-  return `<details class="an-match" open>
+  return `<details class="an-match">
     <summary>Matching conversations <span class="an-count-pill">${matches.length}</span></summary>
     <div class="an-match-head"><button type="button" class="an-csv" data-export="matches">Export CSV</button></div>
     <div class="card-grid an-match-cards">${cards || '<div class="muted">No vCons match the current selection.</div>'}</div>
@@ -4421,10 +4506,17 @@ function experienceBannerHtml(v) {
   const code = experienceOf(v);
   if (!code) return '';
   const info = (STATE.edu && STATE.edu._experiences && STATE.edu._experiences[code]) || {label: code, description: ''};
+  const flows = {
+    PCI: ['Human conversation ends', 'AI processes the recording', 'Structured outputs are created'],
+    AIAC: ['AI listens and assists', 'Human reviews and decides', 'Approved actions are completed'],
+    AIHC: ['AI identifies itself', 'Caller is verified', 'AI completes the request'],
+  };
+  const flow = (flows[code] || []).map((step, i) => `<span class="exp-step"><span class="exp-step-num">${i + 1}</span>${escapeHtml(step)}</span>`).join('');
   return `<div class="exp-banner exp-${code}" role="note">
     <span class="exp-code">${code}</span>
-    <div><strong>${escapeHtml(info.label)}</strong>
+    <div class="exp-content"><strong>${escapeHtml(info.label)}</strong>
       <div class="exp-desc">${escapeHtml(info.description)}</div>
+      <div class="exp-flow" aria-label="Conversation flow">${flow}</div>
       <div class="exp-demo">Synthetic demonstration. The voices are robotic demo voices, and token counts and latencies are demonstration values.</div>
     </div></div>`;
 }
@@ -5217,15 +5309,20 @@ function renderDetail(v) {
       </div>
       <h1>${escapeHtml(displayTitle(v))}</h1>
       ${displaySummary(v) ? `<p class="detail-sum">${escapeHtml(displaySummary(v))}</p>` : ''}
-      <div class="meta-grid">
-        <div><span class="key">UUID</span><span class="val" style="font-family:'Roboto Mono',monospace;font-size:.78rem;">${escapeHtml(v.uuid)}</span></div>
+      <div class="meta-grid detail-meta-primary">
         <div><span class="key">Created</span><span class="val">${fmtDate(v.created_at)}</span></div>
-        ${v.updated_at ? `<div><span class="key">Updated</span><span class="val">${fmtDate(v.updated_at)}</span></div>` : ''}
-        <div><span class="key">vCon ver.</span><span class="val">${escapeHtml(v.vcon || '—')}</span></div>
+        <div><span class="key">vCon version</span><span class="val">${escapeHtml(v.vcon || '—')}</span></div>
         <div><span class="key">Subject</span><span class="val">${escapeHtml(v.subject || '(no subject)')}</span></div>
-        <div><span class="key">File</span><span class="val">${escapeHtml(v.__file)}</span></div>
-        ${v.critical && v.critical.length ? `<div><span class="key">Critical extensions</span><span class="val">${v.critical.map(escapeHtml).join(', ')}</span></div>` : ''}
       </div>
+      <details class="meta-details">
+        <summary>Technical record details</summary>
+        <div class="meta-grid detail-meta-technical">
+          <div><span class="key">UUID</span><span class="val" style="font-family:'Roboto Mono',monospace;font-size:.78rem;">${escapeHtml(v.uuid)}</span></div>
+          ${v.updated_at ? `<div><span class="key">Updated</span><span class="val">${fmtDate(v.updated_at)}</span></div>` : ''}
+          <div><span class="key">File</span><span class="val">${escapeHtml(v.__file)}</span></div>
+          ${v.critical && v.critical.length ? `<div><span class="key">Critical extensions</span><span class="val">${v.critical.map(escapeHtml).join(', ')}</span></div>` : ''}
+        </div>
+      </details>
     </div>
     ${experienceBannerHtml(v)}
     ${detailTabsHtml(v)}
