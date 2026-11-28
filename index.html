@@ -795,6 +795,11 @@ html:not([data-theme="light"]) .filter-bar { background-color: #17232f; border-c
     /* ---- Free-text search: full-width and easier to read ---- */
     .filter-bar .field:has(#f-text) { grid-column: 1 / -1; }
     .filter-bar #f-text { width: 100%; font-size: 1.05rem; padding: 12px 16px; min-height: 48px; }
+    /* ---- Expanded multi-chart view ---- */
+    .chart-overlay-wide { width: min(1200px, 96vw); }
+    .chart-overlay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .chart-overlay-grid .cw { height: min(38vh, 300px); position: relative; min-width: 0; }
+    @media (max-width: 760px) { .chart-overlay-grid { grid-template-columns: 1fr; } }
     /* ---- Badges: wrap long names instead of overflowing the card ---- */
     .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; display: inline-block; }
     .badges, .detail-header > div { min-width: 0; }
@@ -3060,7 +3065,7 @@ function anNetworkHtml(all) {
           definition: 'Metric: MOS from the call_quality analysis.', count: rows.length, exportKey: 'net-measures'})}
         ${anCardHtml({id: 'an-net-r', title: 'R-Factor comparison', subtitle: 'E-model rating, 0 to 100 (higher is better)',
           definition: 'Metric: R-Factor from the call_quality analysis.', count: rows.length, exportKey: 'net-measures'})}
-        ${anCardHtml({title: 'Impairment comparison', subtitle: 'Small multiples, each on its own scale, in the same call order',
+        ${anCardHtml({title: 'Loss, jitter and latency', subtitle: 'Four small charts, each on its own scale, in the same call order',
           definition: 'Metric: average packet loss, jitter, round-trip latency and burst loss, as recorded.', count: rows.length, exportKey: 'net-measures', wide: true,
           body: `<div class="an-smalls">${small('an-net-loss', 'Packet loss (%)', 'average packet loss, percent')}
                  ${small('an-net-jitter', 'Jitter (ms)', 'jitter as recorded')}
@@ -3550,17 +3555,47 @@ function addExpandButtons() {
     b.setAttribute('aria-label', 'Expand chart');
     b.title = 'Expand';
     b.textContent = '⤢';
+    const canvases = [...card.querySelectorAll('canvas')];
     b.addEventListener('click', e => {
       e.stopPropagation();
-      openChartOverlay(cv.id, title.childNodes[0]?.textContent?.trim() || 'Chart');
+      const t = title.childNodes[0]?.textContent?.trim() || 'Chart';
+      if (canvases.length > 1) openGroupOverlay(canvases.map(c => c.id), t);
+      else openChartOverlay(cv.id, t);
     });
     title.appendChild(b);
   });
 }
 
 let OVERLAY_CHART = null;
+let OVERLAY_GROUP = [];
+// Expanded view for a card made of several charts: all of them, in one overlay.
+function openGroupOverlay(ids, title) {
+  closeChartOverlay();
+  const wrap = document.createElement('div');
+  wrap.id = 'chart-overlay';
+  wrap.className = 'chart-overlay';
+  wrap.innerHTML = `
+    <div class="chart-overlay-box chart-overlay-wide" role="dialog" aria-modal="true" aria-label="${escapeHtml(title)}">
+      <div class="chart-overlay-head">
+        <div class="chart-overlay-title">${escapeHtml(title)}</div>
+        <button type="button" class="chart-overlay-close" aria-label="Close">×</button>
+      </div>
+      <div class="chart-overlay-grid">${ids.map(id => `<div class="cw"><canvas id="ov-${id}"></canvas></div>`).join('')}</div>
+    </div>`;
+  document.body.appendChild(wrap);
+  wrap.addEventListener('click', e => { if (e.target === wrap) closeChartOverlay(); });
+  wrap.querySelector('.chart-overlay-close').addEventListener('click', closeChartOverlay);
+  document.addEventListener('keydown', onOverlayKey);
+  ids.forEach(id => {
+    const cfg = CHART_CFGS[id];
+    if (!cfg) return;
+    const ctx = document.getElementById('ov-' + id);
+    if (ctx) OVERLAY_GROUP.push(new Chart(ctx, {...cfg, options: {...cfg.options, responsive: true, maintainAspectRatio: false, onClick: null, onHover: null}}));
+  });
+}
 function closeChartOverlay() {
   if (OVERLAY_CHART) { OVERLAY_CHART.destroy(); OVERLAY_CHART = null; }
+  OVERLAY_GROUP.forEach(c => c.destroy()); OVERLAY_GROUP = [];
   const o = document.getElementById('chart-overlay');
   if (o) o.remove();
   document.removeEventListener('keydown', onOverlayKey);
