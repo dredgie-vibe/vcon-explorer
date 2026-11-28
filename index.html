@@ -2637,22 +2637,11 @@ function anFilterBarHtml(matchCount, total, inLibrary) {
   </div>`;
 }
 function anMatchingHtml(matches) {
-  const items = matches.map(v => {
-    const chs = (vconChannelKeys(v) || []).map(chLabel).join(' · ') || 'Encrypted';
-    const ext = (v.extensions || []).join(', ') || 'standard';
-    const why = reasonsFor(v);
-    const sum = displaySummary(v);
-    return `<a class="an-match-item" href="#/${escapeHtml(v.uuid)}">
-      <span class="an-title">${escapeHtml(displayTitle(v))}</span>
-      ${sum ? `<span class="an-sub">${escapeHtml(sum)}</span>` : ''}
-      <span class="an-meta">${escapeHtml(chs)} · ${escapeHtml(ext)} · ${escapeHtml(interactionOf(v))}</span>
-      ${why.length ? `<span class="an-why">Matches: ${escapeHtml(why.join('; '))}</span>` : ''}
-    </a>`;
-  }).join('');
+  const cards = matches.map(v => renderCard(v)).join('');
   return `<details class="an-match" open>
     <summary>Matching conversations <span class="an-count-pill">${matches.length}</span></summary>
     <div class="an-match-head"><button type="button" class="an-csv" data-export="matches">Export CSV</button></div>
-    <div class="an-match-list">${items || '<div class="muted">No vCons match the current selection.</div>'}</div>
+    <div class="card-grid an-match-cards">${cards || '<div class="muted">No vCons match the current selection.</div>'}</div>
   </details>`;
 }
 
