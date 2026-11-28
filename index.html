@@ -773,6 +773,8 @@ html[data-theme="dark"] .dv-tabs a:hover { background-color: #17232f; color: #d6
 html[data-theme="dark"] .tl-tag { background-color: #17232f; color: #d6e2ee; }
 html[data-theme="dark"] .an-count-pill { background-color: #17232f; color: #d6e2ee; }
 html[data-theme="dark"] .tag { background-color: #17232f; color: #d6e2ee; }
+html[data-theme="dark"] header.app-header { background-color: #17232f; border-color: #2c4a68; color: #d6e2ee; }
+html[data-theme="dark"] .filter-bar { background-color: #17232f; border-color: #2c4a68; color: #d6e2ee; }
     @media (prefers-color-scheme: dark) {
       html:not([data-theme="light"]) .mp-bar { background: #17232f; border-color: #2c4a68; }
       html:not([data-theme="light"]) .mp-time { color: #dbe6f0; }
@@ -787,7 +789,12 @@ html:not([data-theme="light"]) .dv-tabs a:hover { background-color: #17232f; col
 html:not([data-theme="light"]) .tl-tag { background-color: #17232f; color: #d6e2ee; }
 html:not([data-theme="light"]) .an-count-pill { background-color: #17232f; color: #d6e2ee; }
 html:not([data-theme="light"]) .tag { background-color: #17232f; color: #d6e2ee; }
+html:not([data-theme="light"]) header.app-header { background-color: #17232f; border-color: #2c4a68; color: #d6e2ee; }
+html:not([data-theme="light"]) .filter-bar { background-color: #17232f; border-color: #2c4a68; color: #d6e2ee; }
     }
+    /* ---- Free-text search: full-width and easier to read ---- */
+    .filter-bar .field:has(#f-text) { grid-column: 1 / -1; }
+    .filter-bar #f-text { width: 100%; font-size: 1.05rem; padding: 12px 16px; min-height: 48px; }
     /* ---- Badges: wrap long names instead of overflowing the card ---- */
     .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; display: inline-block; }
     .badges, .detail-header > div { min-width: 0; }
@@ -3525,8 +3532,19 @@ function importBannerHtml(v) {
   return `<div class="import-banner" role="note"><strong>Local file, not published.</strong> ${escapeHtml(v.__importName)} was read in this browser and was not uploaded. It is cleared when you reload. <a href="#/import">Back to import</a></div>`;
 }
 
+// Dark mode: chart configs hard-code text colours; map them to light equivalents.
+const DARK_CHART_TEXT = {'#0E2841': '#e2ebf5', '#17477E': '#9fcaf0', '#354C59': '#cbd5e1', '#5A646A': '#b9c6d3', '#64748B': '#aab6c4', '#1F2933': '#e5edf5'};
+function darkenChartCfg(node) {
+  if (!node || typeof node !== 'object') return;
+  for (const k of Object.keys(node)) {
+    const v = node[k];
+    if (typeof v === 'string' && k === 'color' && DARK_CHART_TEXT[v.toUpperCase()]) node[k] = DARK_CHART_TEXT[v.toUpperCase()];
+    else if (v && typeof v === 'object') darkenChartCfg(v);
+  }
+}
 function mkChart(ctx, cfg) {
   applyChartTheme();
+  if (isDarkTheme()) darkenChartCfg(cfg);
   if (ctx && ctx.id) CHART_CFGS[ctx.id] = cfg;
   return new Chart(ctx, cfg);
 }
