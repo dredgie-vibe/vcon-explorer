@@ -789,6 +789,20 @@
     @media (max-width: 760px) {
       .learn-grid, .learn-grid.two, .enc-grid { grid-template-columns: 1fr; }
     }
+    /* ---- Analytics layout: key charts and matching list side by side ---- */
+    .an-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 18px; align-items: start; margin-top: 8px; }
+    .an-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .an-side { position: sticky; top: 84px; min-width: 0; }
+    .an-side .an-match-list { max-height: calc(100vh - 230px); overflow: auto; }
+    .an-more { margin-top: 18px; }
+    .an-more > summary { cursor: pointer; padding: 10px 0; color: var(--navy); font-weight: 500; }
+    .an-more-body { margin-top: 10px; }
+    @media (max-width: 960px) {
+      .an-layout { grid-template-columns: 1fr; }
+      .an-side { position: static; }
+      .an-side .an-match-list { max-height: 50vh; }
+      .an-charts { grid-template-columns: 1fr; }
+    }
     /* ---- Phase 4: accessibility, import, theme controls ---- */
     .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: #fff; color: var(--navy); padding: 8px 12px; border-radius: 6px; border: 2px solid var(--blue); }
     .skip-link:focus { left: 16px; }
@@ -2429,7 +2443,7 @@ function renderList(mode = 'library') {
   const isAnalytics = mode === 'analytics';
   const anMatches = isAnalytics ? all.filter(v => vconMatchesFilters(v) && anPredicate(v)) : [];
   if (isAnalytics) AN_LAST_MATCHES = anMatches;
-  const anCommsHtml = isAnalytics ? analyticsCommsHtml(all, anMatches) : '';
+  const anCommsHtml = isAnalytics ? analyticsPageHtml(all, anMatches) : '';
   APP.innerHTML = `
     <div class="page-head">
       <div class="crumbs"><a href="#/">Discover</a> / ${isAnalytics ? 'Analytics' : 'Explore'}</div>
@@ -2441,8 +2455,6 @@ function renderList(mode = 'library') {
     ${isAnalytics ? `<div id="an-root">
     ${analyticsKpiHtml(all)}
     ${anCommsHtml}
-
-    ${anSectionsHtml(all)}
 
     </div>` : `
     ${STATE.category ? `<div class="cat-active">Showing <strong>${escapeHtml(categoryMeta(STATE.category).label)}</strong> · <a href="#/library">clear</a></div>` : ''}
@@ -2517,8 +2529,8 @@ function renderList(mode = 'library') {
   }
 
   // Charts based on the FULL corpus (the picture of the sample set, not production data).
-  drawCommsCharts(all);
-  drawAnalyticsSections(all);
+  drawKeyCharts(all);
+  drawMoreOnOpen(all);
   addExpandButtons();
 }
 
@@ -3167,53 +3179,87 @@ function onAnalyticsClick(e) {
 document.addEventListener('click', onAnalyticsClick);
 
 //---------------- Analytics: communications channels ----------------------------
-function analyticsCommsHtml(all, matches) {
+function analyticsPageHtml(all, matches) {
+  const aiV = all.filter(isAiVcon);
+  const inspectable = all.filter(v => !v.__encrypted).length;
   const chItems = groupBy(all, vconChannelKeys, chLabel);
   const omItems = groupBy(all, omniOf, k => OMNI_LABEL[k]);
   const ixItems = groupBy(all, interactionOf, k => k);
   const mdItems = groupBy(all, v => v.__encrypted ? null : [...mediaSetOf(v)], k => MEDIA_LABEL[k]);
   const cbItems = groupBy(all, comboKey, k => k);
+  const extItems = groupBy(all, v => v.extensions || [], k => k);
+  const mdlItems = groupBy(aiV, modelsOf, k => k);
   const universe = [...new Set(all.flatMap(v => vconChannelKeys(v) || []))].sort((a, b) => chLabel(a).localeCompare(chLabel(b)));
-  const inspectable = all.filter(v => !v.__encrypted).length;
   anSetExport('channels', 'analytics-channels.csv', anItemsRows(chItems));
   anSetExport('omni', 'analytics-channel-count.csv', anItemsRows(omItems));
   anSetExport('combos', 'analytics-channel-combinations.csv', anItemsRows(cbItems));
   anSetExport('interaction', 'analytics-interaction-types.csv', anItemsRows(ixItems));
   anSetExport('media', 'analytics-media.csv', anItemsRows(mdItems));
+  anSetExport('ext', 'analytics-extensions.csv', anItemsRows(extItems));
+  anSetExport('models', 'analytics-ai-models.csv', anItemsRows(mdlItems));
   AN_EXPORTS.matches = {file: 'analytics-matching-vcons.csv', rows: [
     ['uuid', 'title', 'channels', 'extensions', 'interaction', 'matched_by'],
     ...matches.map(v => [v.uuid, displayTitle(v), (vconChannelKeys(v) || []).map(chLabel).join(' | '),
                          (v.extensions || []).join(' | '), interactionOf(v), reasonsFor(v).join(' | ')]),
   ]};
-  return `
-    <section class="an-section" aria-labelledby="an-comms-h">
-      <h2 id="an-comms-h">Communications channels</h2>
-      <p class="section-note">How conversations reach the platform. A vCon counts once for each channel it uses, so channel counts can total more than the number of vCons. Click a bar, segment or row to filter; matching conversations appear below.</p>
-      <div class="an-grid">
-        ${anCardHtml({id: 'an-ch-dist', title: 'Communication channel distribution', subtitle: 'Unique vCons using each channel',
-          definition: 'Metric: vCons with at least one dialog on the channel. Encrypted vCons are excluded.', count: inspectable, exportKey: 'channels'})}
-        ${anCardHtml({id: 'an-ch-omni', title: 'Single-channel vs omnichannel', subtitle: 'How many channels each vCon uses',
-          definition: 'Metric: channels per vCon. Encrypted vCons cannot be inspected.', count: all.length, exportKey: 'omni'})}
-        ${anCardHtml({title: 'Channel combinations', subtitle: 'Exact sets of channels used together (UpSet-style)',
-          definition: 'Metric: vCons whose channel set is exactly this combination. Filled dots are included channels.',
-          count: inspectable, exportKey: 'combos', wide: true, body: comboGridHtml(cbItems, universe)})}
-        ${anCardHtml({id: 'an-ch-interaction', title: 'Interaction types', subtitle: 'Derived classification, not a vCon parameter',
-          definition: 'Metric: vCons per interaction type, derived from parties, extensions and AI metadata.', count: all.length, exportKey: 'interaction'})}
-        ${anCardHtml({id: 'an-ch-media', title: 'Media availability', subtitle: 'What each vCon contains',
-          definition: 'Metric: vCons containing each media type. One vCon can appear in several rows.', count: all.length, exportKey: 'media'})}
+  const top = `
+    <div class="an-charts">
+      ${anCardHtml({id: 'k-channels', title: 'Communication channels', subtitle: 'Unique vCons using each channel',
+        definition: 'Metric: vCons with at least one dialog on the channel. Encrypted vCons are excluded.', count: inspectable, exportKey: 'channels'})}
+      ${anCardHtml({id: 'k-interaction', title: 'Interaction types', subtitle: 'Derived classification, not a vCon parameter',
+        definition: 'Metric: vCons per interaction type. Derived from parties, extensions and AI metadata.', count: all.length, exportKey: 'interaction'})}
+      ${anCardHtml({id: 'k-ext', title: 'Extension usage', subtitle: 'vCons using each extension',
+        definition: 'Metric: vCons that list the extension. A vCon can use several.', count: all.length, exportKey: 'ext'})}
+      ${anCardHtml({id: 'k-models', title: 'AI models', subtitle: 'AI-enabled vCons per model',
+        definition: 'Metric: AI-enabled vCons that name the model.', count: aiV.length, exportKey: 'models'})}
+    </div>`;
+  const more = `
+    <details class="an-more" id="an-more">
+      <summary>More analysis: channel combinations, media, structure, AI, network, trust and cross-conversation</summary>
+      <div class="an-more-body">
+        <div class="an-grid">
+          ${anCardHtml({id: 'an-ch-omni', title: 'Single-channel vs omnichannel', subtitle: 'How many channels each vCon uses',
+            definition: 'Metric: channels per vCon. Encrypted vCons cannot be inspected.', count: all.length, exportKey: 'omni'})}
+          ${anCardHtml({title: 'Channel combinations', subtitle: 'Exact sets of channels used together',
+            definition: 'Metric: vCons whose channel set is exactly this combination. Filled dots are included channels.',
+            count: inspectable, exportKey: 'combos', wide: true, body: comboGridHtml(cbItems, universe)})}
+          ${anCardHtml({id: 'an-ch-media', title: 'Media availability', subtitle: 'What each vCon contains',
+            definition: 'Metric: vCons containing each media type. One vCon can appear in several rows.', count: all.length, exportKey: 'media'})}
+        </div>
+        ${anSectionsHtml(all)}
       </div>
-    </section>
-    ${anMatchingHtml(matches)}`;
+    </details>`;
+  return `${anFilterBarHtml(matches.length, all.length, false)}
+    <div class="an-layout">
+      <div class="an-main">${top}${more}</div>
+      <aside class="an-side" aria-label="Matching conversations">${anMatchingHtml(matches)}</aside>
+    </div>`;
 }
-function drawCommsCharts(all) {
-  anBar('an-ch-dist', groupBy(all, vconChannelKeys, chLabel), 'channel',
+// Key charts are drawn straight away; the rest are drawn the first time "More analysis" opens.
+function drawKeyCharts(all) {
+  const aiV = all.filter(isAiVcon);
+  anBar('k-channels', groupBy(all, vconChannelKeys, chLabel), 'channel',
         i => CHANNEL_COLOR[i.key] || '#64748B', i => STATE.filters.channel.has(i.key));
-  anDoughnut('an-ch-omni', groupBy(all, omniOf, k => OMNI_LABEL[k]), 'omni',
-        i => OMNI_COLOR[i.key], i => AN_SEL.omni.has(i.key));
-  anBar('an-ch-interaction', groupBy(all, interactionOf, k => k), 'interaction',
+  anBar('k-interaction', groupBy(all, interactionOf, k => k), 'interaction',
         i => INTERACTION_COLOR[i.key] || '#1072BA', i => AN_SEL.interaction.has(i.key));
-  anBar('an-ch-media', groupBy(all, v => v.__encrypted ? null : [...mediaSetOf(v)], k => MEDIA_LABEL[k]), 'media',
-        () => '#1072BA', i => AN_SEL.media.has(i.key));
+  anBar('k-ext', groupBy(all, v => v.extensions || [], k => k), 'extension',
+        () => '#1072BA', i => STATE.filters.extension.has(i.key));
+  anBar('k-models', groupBy(aiV, modelsOf, k => k), 'model',
+        () => '#7C5CC4', i => AN_SEL.model.has(i.key));
+}
+function drawMoreOnOpen(all) {
+  const d = document.getElementById('an-more');
+  if (!d) return;
+  d.addEventListener('toggle', () => {
+    if (!d.open || d.dataset.drawn) return;
+    d.dataset.drawn = '1';
+    anDoughnut('an-ch-omni', groupBy(all, omniOf, k => OMNI_LABEL[k]), 'omni',
+          i => OMNI_COLOR[i.key], i => AN_SEL.omni.has(i.key));
+    anBar('an-ch-media', groupBy(all, v => v.__encrypted ? null : [...mediaSetOf(v)], k => MEDIA_LABEL[k]), 'media',
+          () => '#1072BA', i => AN_SEL.media.has(i.key));
+    drawAnalyticsSections(all);
+    addExpandButtons();
+  });
 }
 
 //---------------- Analytics: structure and AI ----------------------------------
