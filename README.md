@@ -6,7 +6,7 @@ The live site is served from GitHub Pages. The whole viewer is one file, `index.
 
 ## What is here
 
-- `index.html` is the viewer: discovery, library, analytics, conversation detail (timeline, structure and JSON views), Learn, and Import.
+- `index.html` is the viewer: discovery, library, analytics, conversation detail (timeline, structure and JSON views), and Import.
 - `index.json` is the manifest the viewer reads first. It lists each sample file.
 - `vcon-*.json` are the sample conversations. They are synthetic. Names, numbers and organisations are invented.
 - `education.json` holds the editorial titles, summaries and categories shown on the cards.
@@ -28,7 +28,7 @@ Commit the changed files and push to `main`. GitHub Pages re-serves the site wit
 
 ## Pages in the viewer
 
-Discover is the landing page with category entry points. Explore lists every conversation, filterable by extension, channel, quality, form and text. Analytics shows aggregate charts across the corpus and can share its filters as links. Each conversation has Timeline, Structure and JSON tabs. Learn has short explanations of anatomy, redaction, consent, encryption, SIP call flow, SCITT receipts, and storage and quality trade-offs.
+Discover is the landing page with category entry points. Explore lists every conversation, filterable by extension, channel, quality, form and text. Analytics shows aggregate charts across the corpus and can share its filters as links. Each conversation has Timeline, Structure and JSON tabs.
 
 ## Importing a file
 
