@@ -1,6 +1,6 @@
 {
   "schema": "vcon-corpus-index/0.1",
-  "generated_at": "2026-11-28T23:03:09+00:00",
+  "generated_at": "2026-11-28T23:16:58+00:00",
   "spec_references": [
     "draft-ietf-vcon-vcon-core-05",
     "draft-ietf-vcon-cc-extension-02",
@@ -18,7 +18,7 @@
     "sip-signaling": "SIP signaling + STIR/SHAKEN (draft-howe-vcon-sip-signaling; not in current listing)",
     "Lifecycle": "SCITT lifecycle receipts (draft-howe-vcon-lifecycle-02)"
   },
-  "count": 34,
+  "count": 30,
   "vcons": [
     {
       "file": "vcon-01-sales-call.json",
@@ -458,22 +458,6 @@
       "form": "unsigned"
     },
     {
-      "file": "vcon-28-ai-receptionist.json",
-      "uuid": "626009ee-242a-54fc-8e61-15380f850bba",
-      "subject": "AI receptionist \u2014 cleaning booked (Dana Whitfield)",
-      "created_at": "2026-11-20T15:05:50+00:00",
-      "extensions": [
-        "ai_agent"
-      ],
-      "critical": [],
-      "party_count": 2,
-      "dialog_count": 6,
-      "analysis_count": 0,
-      "attachment_count": 0,
-      "category": "extended",
-      "form": "unsigned"
-    },
-    {
       "file": "vcon-29-ai-aiac.json",
       "uuid": "4f1c0a29-7d2e-4b19-9a6c-29c0ffee0029",
       "subject": "AI-assisted conversation: a receptionist booking with a live copilot",
@@ -485,24 +469,7 @@
       "party_count": 3,
       "dialog_count": 7,
       "analysis_count": 3,
-      "attachment_count": 6,
-      "category": "extended",
-      "form": "unsigned"
-    },
-    {
-      "file": "vcon-29-ai-assisted-call.json",
-      "uuid": "5c705767-2bb2-5749-8c7c-e22f64feed09",
-      "subject": "Billing call with real-time AI assist (ACME-4471)",
-      "created_at": "2026-11-21T10:24:20+00:00",
-      "extensions": [
-        "ai_agent",
-        "CC"
-      ],
-      "critical": [],
-      "party_count": 3,
-      "dialog_count": 3,
-      "analysis_count": 0,
-      "attachment_count": 0,
+      "attachment_count": 8,
       "category": "extended",
       "form": "unsigned"
     },
@@ -518,40 +485,7 @@
       "party_count": 2,
       "dialog_count": 10,
       "analysis_count": 2,
-      "attachment_count": 7,
-      "category": "extended",
-      "form": "unsigned"
-    },
-    {
-      "file": "vcon-30-ai-multiagent.json",
-      "uuid": "ee85322b-9f14-58d9-94e2-b333fe164bbe",
-      "subject": "Multi-agent call: triage \u2192 billing (A-7731 roaming credit)",
-      "created_at": "2026-11-22T09:35:10+00:00",
-      "extensions": [
-        "ai_agent"
-      ],
-      "critical": [],
-      "party_count": 3,
-      "dialog_count": 5,
-      "analysis_count": 0,
-      "attachment_count": 0,
-      "category": "extended",
-      "form": "unsigned"
-    },
-    {
-      "file": "vcon-31-ai-governance.json",
-      "uuid": "3e2889b0-e778-5d5c-9a6c-458fc2ce3e85",
-      "subject": "AI action audit \u2014 failed CRM update, retried, PCI redacted",
-      "created_at": "2026-11-23T16:51:50+00:00",
-      "extensions": [
-        "ai_agent",
-        "CC"
-      ],
-      "critical": [],
-      "party_count": 3,
-      "dialog_count": 3,
-      "analysis_count": 2,
-      "attachment_count": 0,
+      "attachment_count": 8,
       "category": "extended",
       "form": "unsigned"
     }

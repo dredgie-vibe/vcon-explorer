@@ -159,7 +159,7 @@
       "encoding": "none",
       "vendor": "Anthropic",
       "product": "Claude Haiku 4.5",
-      "body": "Caller moved a Thursday cleaning to Tuesday 8 December at 2:15 pm. The copilot surfaced availability; the receptionist offered the options and approved the booking."
+      "body": "Caller moved a Thursday cleaning to Tuesday 8 December at 2:15 pm. The copilot surfaced availability; the receptionist offered the options and approved the booking. A confirmation text, calendar invitation and email followed."
     },
     {
       "type": "recommendations",
@@ -236,6 +236,26 @@
       ],
       "party": 2,
       "url": "https://media.vcon.example.net/29-aiac-sms.txt"
+    },
+    {
+      "purpose": "calendar-invitation",
+      "mediatype": "text/calendar",
+      "filename": "29-aiac-invite.ics",
+      "dialog": [
+        0
+      ],
+      "party": 2,
+      "url": "https://media.vcon.example.net/29-aiac-invite.ics"
+    },
+    {
+      "purpose": "confirmation-email",
+      "mediatype": "message/rfc822",
+      "filename": "29-aiac-confirmation-email.eml",
+      "dialog": [
+        0
+      ],
+      "party": 2,
+      "url": "https://media.vcon.example.net/29-aiac-confirmation-email.eml"
     }
   ],
   "sessions": [
@@ -488,6 +508,69 @@
       "call_id": "aiac-c5",
       "status": "completed",
       "entry_id": "aiac-e12"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-25T10:13:02-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "create_calendar_invite",
+      "input": {
+        "appointment_id": "AP-1208-1415",
+        "format": "ics"
+      },
+      "call_id": "aiac-c7",
+      "entry_id": "aiac-e15"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-25T10:13:02-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "attachment": "29-aiac-invite.ics"
+      },
+      "call_id": "aiac-c7",
+      "status": "completed",
+      "entry_id": "aiac-e16"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-25T10:13:02-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "tool_name": "send_email",
+      "input": {
+        "to": "dana.whitfield@customer.example.net",
+        "subject": "Your cleaning is moved to Tuesday 8 December",
+        "attachments": [
+          "29-aiac-appointment-confirmation.pdf",
+          "29-aiac-invite.ics"
+        ]
+      },
+      "call_id": "aiac-c6",
+      "entry_id": "aiac-e13"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-25T10:13:04-05:00",
+      "party": 2,
+      "sessions": [
+        1
+      ],
+      "output": {
+        "message_id": "<BFD-884213-aiac@bayside-demo.example>",
+        "status": "delivered"
+      },
+      "call_id": "aiac-c6",
+      "status": "completed",
+      "entry_id": "aiac-e14"
     }
   ],
   "extensions": [

@@ -1,0 +1,63 @@
+{
+  "vcon": "0.5.0",
+  "uuid": "3f9b1c2e-7a4d-4e8b-9c15-2d6a8f0e4b71",
+  "created_at": "2026-11-20T09:14:00+00:00",
+  "subject": "Import test: appointment reschedule (synthetic)",
+  "parties": [
+    {
+      "name": "Front desk - Maya Lindqvist",
+      "tel": "+1-555-010-0101",
+      "role": "agent"
+    },
+    {
+      "name": "Customer - Jonas Adeyemi",
+      "tel": "+1-555-010-0177",
+      "mailto": "jonas.adeyemi@customer.example.net",
+      "role": "customer"
+    }
+  ],
+  "dialog": [
+    {
+      "type": "text",
+      "start": "2026-11-20T09:14:00+00:00",
+      "duration": 0,
+      "parties": [1, 0],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Hi, I need to move my Thursday appointment to the following week if possible."
+    },
+    {
+      "type": "text",
+      "start": "2026-11-20T09:15:10+00:00",
+      "duration": 0,
+      "parties": [0, 1],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Of course. We have Tuesday at 10:30 or Wednesday at 14:00. Which suits you?"
+    },
+    {
+      "type": "text",
+      "start": "2026-11-20T09:16:42+00:00",
+      "duration": 0,
+      "parties": [1, 0],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "body": "Wednesday at 14:00 works. Thank you."
+    }
+  ],
+  "analysis": [
+    {
+      "type": "summary",
+      "dialog": [0, 1, 2],
+      "mediatype": "text/plain",
+      "encoding": "none",
+      "vendor": "Example",
+      "product": "Synthetic summariser",
+      "body": "Customer moved a Thursday appointment to Wednesday at 14:00 the following week."
+    }
+  ],
+  "attachments": [],
+  "extensions": [],
+  "sessions": [],
+  "events": []
+}

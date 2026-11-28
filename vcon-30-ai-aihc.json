@@ -210,7 +210,7 @@
       "encoding": "none",
       "vendor": "Anthropic",
       "product": "Claude Sonnet 4.5",
-      "body": "Automated receptionist verified the caller and moved a Thursday 3 December cleaning to Tuesday 8 December at 2:15 pm with Dr. Okafor after the caller confirmed. Confirmation text and calendar invitation were sent."
+      "body": "Automated receptionist verified the caller and moved a Thursday 3 December cleaning to Tuesday 8 December at 2:15 pm with Dr. Okafor after the caller confirmed. Confirmation text, calendar invitation and email were sent."
     }
   ],
   "attachments": [
@@ -283,6 +283,16 @@
       ],
       "party": 1,
       "url": "https://media.vcon.example.net/30-aihc-sms.txt"
+    },
+    {
+      "purpose": "confirmation-email",
+      "mediatype": "message/rfc822",
+      "filename": "30-aihc-confirmation-email.eml",
+      "dialog": [
+        0
+      ],
+      "party": 1,
+      "url": "https://media.vcon.example.net/30-aihc-confirmation-email.eml"
     }
   ],
   "sessions": [
@@ -524,6 +534,40 @@
       "call_id": "aihc-c6",
       "status": "completed",
       "entry_id": "aihc-e13"
+    },
+    {
+      "type": "tool-call",
+      "time": "2026-11-26T10:13:17-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "tool_name": "send_email",
+      "input": {
+        "to": "dana.whitfield@customer.example.net",
+        "subject": "Your cleaning is moved to Tuesday 8 December",
+        "attachments": [
+          "30-aihc-appointment-confirmation.pdf",
+          "30-aihc-invite.ics"
+        ]
+      },
+      "call_id": "aihc-c7",
+      "entry_id": "aihc-e15"
+    },
+    {
+      "type": "tool-result",
+      "time": "2026-11-26T10:13:18-05:00",
+      "party": 1,
+      "sessions": [
+        0
+      ],
+      "output": {
+        "message_id": "<BFD-884213-aihc@bayside-demo.example>",
+        "status": "delivered"
+      },
+      "call_id": "aihc-c7",
+      "status": "completed",
+      "entry_id": "aihc-e16"
     },
     {
       "type": "system-event",

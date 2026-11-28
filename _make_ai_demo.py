@@ -289,6 +289,33 @@ def screenshot(path, title, rows, footer):
     d.text((W - 300, 16), 'SIMULATED SCREENSHOT', font=f_s, fill=(255, 255, 255))
     img.save(path)
 
+PATIENT_EMAIL = 'dana.whitfield@customer.example.net'
+EMAIL_BODY = ("Hi Dana,\n\n"
+  "Your cleaning with {prov} has moved from Thursday 3 December at 9:30 AM to:\n\n"
+  "    Tuesday 8 December 2026, 2:15 PM to 3:15 PM\n"
+  "    {practice}, {addr}\n\n"
+  "Reference: {ref}\n"
+  "Please arrive ten minutes early for check-in and bring your insurance card.\n\n"
+  "Your appointment confirmation and a calendar invitation are attached.\n"
+  "Questions? Call {tel}.\n\n"
+  "{practice}\n\n"
+  "This is a synthetic demonstration message. No real patient or practice is involved.\n")
+
+def write_eml(name, sender, to, subject, when_iso, msg_id, body, attachments):
+    from email.message import EmailMessage
+    from email.utils import format_datetime
+    msg = EmailMessage()
+    msg['From'] = sender
+    msg['To'] = to
+    msg['Subject'] = subject
+    msg['Date'] = format_datetime(dt.datetime.fromisoformat(when_iso))
+    msg['Message-ID'] = f'<{msg_id}>'
+    msg.set_content(body)
+    for fname, data, maintype, subtype in attachments:
+        msg.add_attachment(data, maintype=maintype, subtype=subtype, filename=fname)
+    with open(os.path.join(MEDIA, name), 'wb') as f:
+        f.write(bytes(msg))
+
 def ics_text(uid, summary, start_local, end_local, description):
     return '\r\n'.join([
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bayside Demo//Synthetic//EN',
@@ -523,12 +550,27 @@ def build_aiac():
     ev.append(ev_tool_result(at(cp, E(10) + 2.2), 2, 1, 'aiac-c4', resched_out, True, 'aiac-e10', status='completed'))
     ev.append(ev_tool_call(at(cp, E(11) + 1.0), 2, 1, 'send_sms', {'to': PATIENT['tel'], 'body': sms_body}, 'aiac-c5', 'aiac-e11'))
     ev.append(ev_tool_result(at(cp, E(11) + 2.8), 2, 1, 'aiac-c5', {'message_id': 'SMS-77120', 'status': 'delivered'}, True, 'aiac-e12', status='completed'))
+    ev.append(ev_tool_call(at(cp, E(11) + 3.0), 2, 1, 'create_calendar_invite', {'appointment_id': NEW['appointment_id'], 'format': 'ics'}, 'aiac-c7', 'aiac-e15'))
+    ev.append(ev_tool_result(at(cp, E(11) + 3.3), 2, 1, 'aiac-c7', {'attachment': '29-aiac-invite.ics'}, True, 'aiac-e16', status='completed'))
+    ev.append(ev_tool_call(at(cp, E(11) + 3.4), 2, 1, 'send_email', {'to': PATIENT_EMAIL, 'subject': 'Your cleaning is moved to Tuesday 8 December', 'attachments': ['29-aiac-appointment-confirmation.pdf', '29-aiac-invite.ics']}, 'aiac-c6', 'aiac-e13'))
+    ev.append(ev_tool_result(at(cp, E(11) + 5.0), 2, 1, 'aiac-c6', {'message_id': f'<{REF}-aiac@bayside-demo.example>', 'status': 'delivered'}, True, 'aiac-e14', status='completed'))
     analysis_list = [
         analysis('transcript', body_tx, [0]),
-        analysis('summary', 'Caller moved a Thursday cleaning to Tuesday 8 December at 2:15 pm. The copilot surfaced availability; the receptionist offered the options and approved the booking.', [0]),
+        analysis('summary', 'Caller moved a Thursday cleaning to Tuesday 8 December at 2:15 pm. The copilot surfaced availability; the receptionist offered the options and approved the booking. A confirmation text, calendar invitation and email followed.', [0]),
         analysis('recommendations', json_body([{'at': clock(T(5)), 'text': rec_intent}, {'at': clock(T(7) + 0.5), 'text': rec_avail},
                                               {'at': clock(T(9) + 0.2), 'text': rec_reply}]), [3, 4, 5], mediatype='application/json'),
     ]
+    aiac_ics = ics_text(f'{REF}-aiac@bayside-demo.example', f'Cleaning and check-up with {PROVIDER}',
+                        '20261208T141500', '20261208T151500',
+                        f'Reference {REF}. Arrive ten minutes early. Bring your insurance card. Synthetic demonstration invite.')
+    write_text('29-aiac-invite.ics', aiac_ics)
+    aiac_pdf = open(os.path.join(MEDIA, '29-aiac-appointment-confirmation.pdf'), 'rb').read()
+    write_eml('29-aiac-confirmation-email.eml', f'{PRACTICE} <appointments@bayside-demo.example>',
+              f'{PATIENT["name"]} <{PATIENT_EMAIL}>', 'Your cleaning is moved to Tuesday 8 December',
+              at(cp, E(11) + 3.4), f'{REF}-aiac@bayside-demo.example',
+              EMAIL_BODY.format(prov=PROVIDER, practice=PRACTICE, addr=ADDRESS, ref=REF, tel=PRACTICE_TEL),
+              [('29-aiac-appointment-confirmation.pdf', open(os.path.join(MEDIA, '29-aiac-appointment-confirmation.pdf'), 'rb').read(), 'application', 'pdf'),
+               ('29-aiac-invite.ics', aiac_ics.encode('utf-8'), 'text', 'calendar')])
     attachments = [
         att('29-aiac-patient-lookup.json', 'application/json', 'tool-response', [0], 2),
         att('29-aiac-calendar-availability.json', 'application/json', 'tool-response', [0], 2),
@@ -536,6 +578,8 @@ def build_aiac():
         att('29-aiac-copilot-approval.png', 'image/png', 'simulated-screenshot', [6], 2),
         att('29-aiac-appointment-confirmation.pdf', 'application/pdf', 'appointment-confirmation', [0], 2),
         att('29-aiac-sms.txt', 'text/plain', 'sms-confirmation', [0], 2, url=True),
+        att('29-aiac-invite.ics', 'text/calendar', 'calendar-invitation', [0], 2),
+        att('29-aiac-confirmation-email.eml', 'message/rfc822', 'confirmation-email', [0], 2),
     ]
     return build_vcon('29', 'AIAC', 'AI-assisted conversation: a receptionist booking with a live copilot', AIAC_CALL,
                       parties, dialog, sessions, ev, analysis_list, attachments, timeline)
@@ -626,15 +670,23 @@ def build_aihc():
     ev.append(ev_tool_result(at(cp, E(10) + 1.1), 1, 0, 'aihc-c5', {'attachment': '30-aihc-invite.ics'}, True, 'aihc-e11', status='completed'))
     ev.append(ev_tool_call(at(cp, E(10) + 1.5), 1, 0, 'send_sms', {'to': PATIENT['tel'], 'body': sms_body}, 'aihc-c6', 'aihc-e12'))
     ev.append(ev_tool_result(at(cp, E(10) + 2.9), 1, 0, 'aihc-c6', {'message_id': 'SMS-77131', 'status': 'delivered'}, True, 'aihc-e13', status='completed'))
+    ev.append(ev_tool_call(at(cp, E(10) + 3.3), 1, 0, 'send_email', {'to': PATIENT_EMAIL, 'subject': 'Your cleaning is moved to Tuesday 8 December', 'attachments': ['30-aihc-appointment-confirmation.pdf', '30-aihc-invite.ics']}, 'aihc-c7', 'aihc-e15'))
+    ev.append(ev_tool_result(at(cp, E(10) + 4.6), 1, 0, 'aihc-c7', {'message_id': f'<{REF}-aihc@bayside-demo.example>', 'status': 'delivered'}, True, 'aihc-e16', status='completed'))
     ev.append(ev_session_start(at(cp, E(12)), 1, 0, 'call-ended', {'initiated_by': 'caller'}, 'aihc-e14'))
     summary = ('Automated receptionist verified the caller and moved a Thursday 3 December cleaning to Tuesday 8 December '
-               'at 2:15 pm with Dr. Okafor after the caller confirmed. Confirmation text and calendar invitation were sent.')
+               'at 2:15 pm with Dr. Okafor after the caller confirmed. Confirmation text, calendar invitation and email were sent.')
     analysis_list = [
         analysis('transcript', body_tx, [0], vendor='Anthropic', product='Claude Sonnet 4.5'),
         analysis('summary', summary, [0], vendor='Anthropic', product='Claude Sonnet 4.5'),
     ]
     sessions = [{'start': cp, 'duration': round(total - 1, 2), 'parties': [0, 1],
                  'dialog': [0, 1, 2] + ai_turn_idx, 'agent_session_id': 'aihc-voice-20261126-0001', 'format': 'autonomous'}]
+    write_eml('30-aihc-confirmation-email.eml', f'{PRACTICE} <appointments@bayside-demo.example>',
+              f'{PATIENT["name"]} <{PATIENT_EMAIL}>', 'Your cleaning is moved to Tuesday 8 December',
+              at(cp, E(10) + 3.3), f'{REF}-aihc@bayside-demo.example',
+              EMAIL_BODY.format(prov=PROVIDER, practice=PRACTICE, addr=ADDRESS, ref=REF, tel=PRACTICE_TEL),
+              [('30-aihc-appointment-confirmation.pdf', open(os.path.join(MEDIA, '30-aihc-appointment-confirmation.pdf'), 'rb').read(), 'application', 'pdf'),
+               ('30-aihc-invite.ics', ics.encode('utf-8'), 'text', 'calendar')])
     attachments = [
         att('30-aihc-patient-lookup.json', 'application/json', 'tool-response', [0], 1),
         att('30-aihc-existing-appointment.json', 'application/json', 'tool-response', [0], 1),
@@ -643,6 +695,7 @@ def build_aihc():
         att('30-aihc-invite.ics', 'text/calendar', 'calendar-invitation', [0], 1),
         att('30-aihc-appointment-confirmation.pdf', 'application/pdf', 'appointment-confirmation', [0], 1),
         att('30-aihc-sms.txt', 'text/plain', 'sms-confirmation', [0], 1),
+        att('30-aihc-confirmation-email.eml', 'message/rfc822', 'confirmation-email', [0], 1),
     ]
     return build_vcon('30', 'AIHC', 'AI-handled conversation: an automated receptionist rescheduling a cleaning', AIHC_CALL,
                       parties, dialog, sessions, ev, analysis_list, attachments, timeline)

@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bayside Demo//Synthetic//EN
+BEGIN:VEVENT
+UID:BFD-884213-aiac@bayside-demo.example
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=America/New_York:20261208T141500
+DTEND;TZID=America/New_York:20261208T151500
+SUMMARY:Cleaning and check-up with Dr. Okafor
+LOCATION:Bayside Family Dental, Suite 210, 1180 Marina Way (fictional address)
+DESCRIPTION:Reference BFD-884213. Arrive ten minutes early. Bring your insurance card. Synthetic demonstration invite.
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

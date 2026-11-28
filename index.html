@@ -4760,7 +4760,7 @@ function artifactsHtml(v) {
     }
     if (mt.startsWith('image/')) return `<img class="ap-img" src="${escapeHtml(url)}" alt="${escapeHtml((a.purpose || '') + ' ' + (a.filename || ''))}" loading="lazy">`;
     if (mt === 'application/pdf') return `<object class="ap-pdf" data="${escapeHtml(url)}" type="application/pdf"><p class="muted">PDF preview is not available in this browser. <a href="${escapeHtml(url)}" target="_blank" rel="noopener">Open the PDF</a>.</p></object>`;
-    if (mt.startsWith('text/') || /json|calendar/.test(mt)) return `<pre class="ap-text" data-ap-fetch="${escapeHtml(url)}" data-ap-json="${/json/.test(mt) ? 1 : 0}">Loading preview…</pre>`;
+    if (mt.startsWith('text/') || /json|calendar|rfc822/.test(mt)) return `<pre class="ap-text" data-ap-fetch="${escapeHtml(url)}" data-ap-json="${/json/.test(mt) ? 1 : 0}">Loading preview…</pre>`;
     return '<p class="muted">No inline preview for this type. Download it instead.</p>';
   };
   const cards = atts.map(a => {
