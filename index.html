@@ -792,20 +792,12 @@
     /* ---- Badges: wrap long names instead of overflowing the card ---- */
     .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; display: inline-block; }
     .badges, .detail-header > div { min-width: 0; }
-    /* ---- Analytics layout: key charts and matching list side by side ---- */
-    .an-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 18px; align-items: start; margin-top: 8px; }
-    .an-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .an-side { position: sticky; top: 84px; min-width: 0; }
-    .an-side .an-match-list { max-height: calc(100vh - 230px); overflow: auto; }
+    /* ---- Analytics: charts, then matching list ---- */
+    .an-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0 18px; }
     .an-more { margin-top: 18px; }
     .an-more > summary { cursor: pointer; padding: 10px 0; color: var(--navy); font-weight: 500; }
     .an-more-body { margin-top: 10px; }
-    @media (max-width: 960px) {
-      .an-layout { grid-template-columns: 1fr; }
-      .an-side { position: static; }
-      .an-side .an-match-list { max-height: 50vh; }
-      .an-charts { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 760px) { .an-charts { grid-template-columns: 1fr; } }
     /* ---- Phase 4: accessibility, import, theme controls ---- */
     .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: #fff; color: var(--navy); padding: 8px 12px; border-radius: 6px; border: 2px solid var(--blue); }
     .skip-link:focus { left: 16px; }
@@ -3229,10 +3221,9 @@ function analyticsPageHtml(all, matches) {
       </div>
     </details>`;
   return `${anFilterBarHtml(matches.length, all.length, false)}
-    <div class="an-layout">
-      <div class="an-main">${top}${more}</div>
-      <aside class="an-side" aria-label="Matching conversations">${anMatchingHtml(matches)}</aside>
-    </div>`;
+    ${top}
+    ${anMatchingHtml(matches)}
+    ${more}`;
 }
 // Key charts are drawn straight away; the rest are drawn the first time "More analysis" opens.
 function drawKeyCharts(all) {
