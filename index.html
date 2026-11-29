@@ -2062,15 +2062,15 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
   </header>
 
   <main id="app">
-    <div class="loading">Loading vCon corpus…</div>
+    <div class="loading">Loading vCon records…</div>
   </main>
 
   <!-- Help modal -->
   <div class="modal-bg" id="help-modal">
     <div class="modal">
       <h2>About this dashboard</h2>
-      <p>This is the <strong>vCon Explorer</strong> — a static dashboard for the
-        IETF vCon corpus stored alongside it in the same folder.</p>
+      <p>This is the <strong>vCon Explorer</strong>, a reference viewer for the
+        vCon records stored alongside this page.</p>
       <h3 style="margin-top:14px;">How it works</h3>
       <ul>
         <li>On load, the page fetches <code>index.json</code> and then each <code>vcon-*.json</code> file it lists.</li>
@@ -2202,7 +2202,7 @@ async function boot() {
   } catch (err) {
     APP.innerHTML = `
       <div class="error-card">
-        <strong>Couldn't load the corpus.</strong><br>
+        <strong>Couldn't load the vCon records.</strong><br>
         ${escapeHtml(err.message)}<br><br>
         If you opened this file directly with <code>file://</code>, browsers will block local
         <code>fetch()</code> calls. Run a tiny static server in this folder instead:
@@ -2513,7 +2513,7 @@ function renderList(mode = 'library') {
       <div class="crumbs"><a href="#/">Discover</a> / ${isAnalytics ? 'Analytics' : 'Explore'}</div>
       <h1>${isAnalytics ? 'Analytics' : 'Explore'}</h1>
       <p>${isAnalytics
-        ? 'These charts describe the synthetic sample corpus to show technical coverage. They are not production statistics or market adoption data.'
+        ? 'These charts describe the synthetic vCon records to show technical coverage. They are not production statistics or market adoption data.'
         : 'Browse the editorial summary of every sample. Filter by capability, or open a card to inspect the vCon.'}</p>
     </div>
     ${isAnalytics ? `<div id="an-root">
@@ -2715,8 +2715,8 @@ function renderHome() {
   APP.innerHTML = `
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Dataset / synthetic reference corpus</p>
-        <h1>vCon corpus</h1>
+        <p class="eyebrow">Dataset / synthetic vCon records</p>
+        <h1>vCon records</h1>
         <p class="lede">Synthetic records for schema inspection, interaction traces, media references and extension behavior.</p>
         <div class="cta-row">
           <a class="btn primary" href="#/library">Open records</a>
@@ -2725,7 +2725,7 @@ function renderHome() {
       </div>
     </section>
 
-    <section class="summary-strip" aria-label="Corpus summary">
+    <section class="summary-strip" aria-label="vCon record summary">
       <a class="summary-stat" href="#/library"><strong>${all.length}</strong><span>records</span></a>
       <a class="summary-stat" href="#/library?cat=ai"><strong>${aiCount}</strong><span>AI interaction records</span></a>
       <div class="summary-stat"><strong>${encCount}</strong><span>encrypted record${encCount === 1 ? '' : 's'}</span></div>
@@ -2734,7 +2734,7 @@ function renderHome() {
 
     <section id="discover-categories">
       <h2>Browse by capability</h2>
-      <p class="section-note">Filter records by channel, extension and recorded behavior.</p>
+      <p class="section-note">Filter vCon records by channel, extension and recorded behavior.</p>
       <div class="cat-grid">
         ${CATEGORY_ORDER.map(id => {
           const m = categoryMeta(id);
@@ -2749,8 +2749,8 @@ function renderHome() {
     </section>
 
     <section style="margin-top:36px;">
-      <h2>Reference records</h2>
-      <p class="section-note">Selected synthetic records covering core objects, signaling, analysis and AI interaction patterns.</p>
+      <h2>Reference vCon records</h2>
+      <p class="section-note">Selected synthetic vCon records covering core objects, signaling, analysis and AI interaction patterns.</p>
       <div class="feature-grid">
         ${featured.map(v => {
           const e = editorial(v);
@@ -2960,7 +2960,7 @@ function shortTitle(v, n = 34) {
 function hbar(id, labels, datasets, opts = {}) {
   const ctx = document.getElementById(id);
   if (!ctx) return;
-  if (!labels.length) return emptyChart(ctx, 'No data for this corpus.');
+  if (!labels.length) return emptyChart(ctx, 'No data in these vCon records.');
   const {stacked = false, xTitle = '', onIndex = null, xMin = undefined, xMax = undefined, legend = false} = opts;
   mkChart(ctx, {
     type: 'bar',
@@ -2999,7 +2999,7 @@ function anBar(id, items, dim, colorOf, isSel) {
 function anDoughnut(id, items, dim, colorOf, isSel) {
   const ctx = document.getElementById(id);
   if (!ctx) return;
-  if (!items.length) return emptyChart(ctx, 'Nothing to show for this corpus.');
+  if (!items.length) return emptyChart(ctx, 'Nothing to show in these vCon records.');
   const active = items.some(isSel);
   const colors = items.map(i => (active && !isSel(i)) ? 'rgba(101,167,219,.25)' : colorOf(i));
   mkChart(ctx, {
@@ -3096,7 +3096,7 @@ function anFilterBarHtml(matchCount, total, inLibrary) {
     <button type="button" class="an-chip" data-an-action="copy">Copy link</button>`;
   return `<div class="an-filterbar" role="region" aria-label="Active filters">
     <div class="an-count"><strong>${matchCount}</strong> of ${total} vCons</div>
-    ${chips.join('') || '<span class="an-none">No filters: showing the whole corpus.</span>'}
+    ${chips.join('') || '<span class="an-none">No filters: showing all vCon records.</span>'}
     ${active ? '<button type="button" class="an-chip an-clear" data-an-clear="1">Clear all</button>' : ''}
     ${mode}
     ${tools}
@@ -3184,7 +3184,7 @@ function copyText(text) {
 function anManifest() {
   return {
     generated_at: new Date().toISOString(),
-    note: 'Synthetic sample data. Each entry names an unmodified vCon file in this corpus.',
+    note: 'Synthetic sample data. Each entry names an unmodified vCon file in these records.',
     selection: anQuery(),
     count: AN_LAST_MATCHES.length,
     vcons: AN_LAST_MATCHES.map(v => ({
@@ -3374,8 +3374,8 @@ function anStructureHtml(all) {
   return `
     <section class="an-section" aria-labelledby="an-struct-h">
       <h2 id="an-struct-h">Conversation structure</h2>
-      <p class="section-note">How much of each object type the corpus holds. Tile sizes are proportional to the counts.</p>
-      <div class="an-treemap" role="img" aria-label="Object counts across the corpus: ${parts.map(p => p[0] + ' ' + p[1]).join(', ')}">${tiles}</div>
+      <p class="section-note">Object counts across the vCon records. Tile sizes are proportional to the counts.</p>
+      <div class="an-treemap" role="img" aria-label="Object counts across the vCon records: ${parts.map(p => p[0] + ' ' + p[1]).join(', ')}">${tiles}</div>
       <div class="an-grid" style="margin-top:16px;">
         ${anCardHtml({id: 'an-ch-bubble', title: 'Conversation complexity', subtitle: 'Each bubble is one vCon. Click it to open the conversation.',
           definition: 'Metric: parties (x), sessions (y), bubble size = dialogs. Purple = AI participation.', count: inspectable.length, exportKey: 'structure-features'})}
@@ -5435,7 +5435,7 @@ function structureHtml(v) {
       <ul class="plain-list">${(v.group).map(g => {
         const linked = STATE.byUuid.get(g.uuid);
         return linked ? `<li><a href="#/${g.uuid}">${escapeHtml(displayTitle(linked))}</a></li>`
-                      : `<li><span class="muted">${escapeHtml(g.uuid)} (not in this corpus)</span></li>`;
+                      : `<li><span class="muted">${escapeHtml(g.uuid)} (not among these vCon records)</span></li>`;
       }).join('')}</ul></div>` : '';
   return `
     <div class="section"><h2>Sessions</h2>${sessionTopologyHtml(v)}</div>
