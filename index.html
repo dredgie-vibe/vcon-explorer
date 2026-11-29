@@ -1865,6 +1865,181 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
       .an-jump { top: 58px; }
     }
 
+      /* Technical console visual system */
+    :root {
+      --blue: #17678f;
+      --blue-light: #6c94aa;
+      --gray: #56636d;
+      --gold: #a27a32;
+      --navy: #172c3b;
+      --navy-deep: #101e28;
+      --blue-pale: #d7e0e5;
+      --green: #557e68;
+      --bg-soft: #f3f5f6;
+      --card-radius: 2px;
+      --shadow-sm: none;
+      --shadow-md: 0 2px 8px rgba(18, 39, 54, .08);
+    }
+    body { background: #f3f5f6; color: #25343e; }
+    header.app-header {
+      background: #172c3b;
+      color: #edf3f6;
+      border-bottom: 2px solid #6c94aa;
+      box-shadow: none;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    header.app-header .title-block h1 { color: #f4f7f9; letter-spacing: .08em; }
+    .app-nav a { color: #c7d4dc; border-radius: 0; }
+    .app-nav a:hover, .app-nav a.active, .app-nav a[aria-current="page"] {
+      color: #fff;
+      background: transparent;
+      border-bottom: 2px solid #7fb1c9;
+    }
+    button.help-btn, button.icon-btn {
+      color: #e5edf1;
+      border-color: #536d7c;
+      border-radius: 2px;
+      background: transparent;
+    }
+    button.help-btn:hover, button.icon-btn:hover { background: #263e4d; }
+    main { max-width: 1440px; padding-top: 30px; }
+    h2 {
+      color: #263d4c;
+      font-size: .93rem;
+      font-weight: 600;
+      letter-spacing: .09em;
+      border-bottom: 1px solid var(--blue-pale);
+      padding-bottom: 9px;
+      margin-top: 28px;
+    }
+    h3 { color: #1b3342; }
+    .hero {
+      display: block;
+      padding: 20px 0 22px;
+      border-bottom: 1px solid var(--blue-pale);
+    }
+    .hero .eyebrow {
+      color: #657986;
+      font-family: 'Roboto Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .08em;
+    }
+    .hero h1 {
+      color: #172c3b;
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      font-weight: 500;
+      letter-spacing: -.025em;
+      margin-bottom: 8px;
+    }
+    .hero .lede { max-width: 72ch; font-size: .96rem; }
+    .cta-row { margin-top: 16px; gap: 8px; }
+    .btn {
+      padding: 8px 12px;
+      border-radius: 2px;
+      font-size: .84rem;
+      box-shadow: none;
+    }
+    .btn.primary { background: #1b536f; border-color: #1b536f; }
+    .btn.primary:hover { background: #12394d; border-color: #12394d; }
+    .btn.ghost { color: #1b536f; border-color: #aebdc6; }
+    .btn.ghost:hover { background: #e8eef1; }
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr)) minmax(210px, 1.5fr);
+      gap: 0;
+      padding: 0;
+      margin: 18px 0 28px;
+      border: 0;
+      border-bottom: 1px solid var(--blue-pale);
+      background: transparent;
+    }
+    .summary-stat, .summary-spec {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 12px 16px 12px 0;
+      border-right: 1px solid var(--blue-pale);
+      text-decoration: none;
+    }
+    .summary-stat + .summary-stat, .summary-spec { padding-left: 16px; }
+    .summary-stat strong {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 1.25rem;
+      color: #172c3b;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-stat span, .summary-spec span { font-size: .78rem; color: #64737d; }
+    .summary-spec { border-right: 0; justify-content: flex-start; }
+    .summary-spec code { color: #213b4c; }
+    .cat-grid { gap: 0; border-top: 1px solid var(--blue-pale); border-left: 1px solid var(--blue-pale); }
+    .cat-card {
+      border-radius: 0;
+      box-shadow: none;
+      border: 0;
+      border-right: 1px solid var(--blue-pale);
+      border-bottom: 1px solid var(--blue-pale);
+      background: #fff;
+      padding: 14px 16px;
+      min-height: 100px;
+    }
+    .cat-card:hover { background: #f8fafb; box-shadow: inset 2px 0 #547f96; }
+    .cat-icon { color: #547f96; }
+    .cat-title { color: #1d3544; font-size: .93rem; }
+    .cat-desc { color: #596873; line-height: 1.45; }
+    .cat-count, .feature-num {
+      font-family: 'Roboto Mono', monospace;
+      color: #647782;
+      font-size: .7rem;
+    }
+    .feature-grid { gap: 0; border-top: 1px solid var(--blue-pale); border-left: 1px solid var(--blue-pale); }
+    .feature-card {
+      border: 0;
+      border-right: 1px solid var(--blue-pale);
+      border-bottom: 1px solid var(--blue-pale);
+      border-radius: 0;
+      box-shadow: none;
+      background: #fff;
+      padding: 16px;
+    }
+    .feature-card:hover { transform: none; background: #f8fafb; box-shadow: inset 2px 0 #547f96; }
+    .feature-card h3 { font-size: .94rem; line-height: 1.35; }
+    .feature-card p { color: #596873; font-size: .84rem; }
+    .feature-symbol { color: #547f96; background: transparent; }
+    .tag, .feature-mode, .badge, .pill {
+      border-radius: 2px;
+      box-shadow: none;
+      letter-spacing: .02em;
+    }
+    .feature-open { color: #1b536f; font-size: .78rem; }
+    .fine-print { color: #66757f; border-top: 1px solid var(--blue-pale); padding-top: 12px; }
+    .kpi, .chart-card, .section, .detail-header, .dialog-card, .analysis-card,
+    .filter-bar, .vcon-card, .sip-card, .sip-panel, .cq-panel, .cdr-panel,
+    .stir-panel, .consent-panel, .lifecycle-panel {
+      border-radius: 2px;
+      box-shadow: none;
+    }
+    .kpi, .chart-card, .section, .detail-header, .analysis-card, .vcon-card {
+      border-color: #d7e0e5;
+    }
+    .vcon-card:hover { transform: none; box-shadow: inset 2px 0 #547f96; }
+    .chart-card .chart-title, .kpi .label, .filter-bar label {
+      letter-spacing: .07em;
+    }
+    .badge { font-weight: 500; }
+    .filter-bar { background: #f3f5f6; }
+    pre.json-block { border-radius: 2px; background: #142632; }
+    @media (max-width: 700px) {
+      .summary-strip { grid-template-columns: 1fr 1fr; }
+      .summary-stat, .summary-stat + .summary-stat, .summary-spec {
+        padding: 10px 8px 10px 0;
+        border-right: 0;
+      }
+      .summary-stat:nth-child(even), .summary-spec { padding-left: 10px; }
+      .cat-grid, .feature-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -1875,8 +2050,8 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
       <h1>vCon Explorer</h1>
     </div>
     <nav class="app-nav" aria-label="Primary">
-      <a href="#/" data-nav="discover">Discover</a>
-      <a href="#/library" data-nav="library">Explore</a>
+      <a href="#/" data-nav="discover">Overview</a>
+      <a href="#/library" data-nav="library">Records</a>
       <a href="#/analytics" data-nav="analytics">Analytics</a>
       <a href="#/import" data-nav="import">Import</a>
     </nav>
@@ -2540,27 +2715,26 @@ function renderHome() {
   APP.innerHTML = `
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">vCon Explorer · synthetic sample data</p>
-        <h1>Every conversation has a story.</h1>
-        <p class="lede">Follow a conversation from its first signal through media, analysis and network events, then see how a vCon brings those pieces together.</p>
+        <p class="eyebrow">Dataset / synthetic reference corpus</p>
+        <h1>vCon corpus</h1>
+        <p class="lede">Synthetic records for schema inspection, interaction traces, media references and extension behavior.</p>
         <div class="cta-row">
-          <a class="btn primary" href="#/library">Explore a conversation</a>
-          <a class="btn ghost" href="#/library">Browse all examples</a>
+          <a class="btn primary" href="#/library">Open records</a>
+          <a class="btn ghost" href="#/analytics">View analytics</a>
         </div>
       </div>
-      <div class="hero-art">${HERO_SVG}</div>
     </section>
 
     <section class="summary-strip" aria-label="Corpus summary">
-      <a class="summary-stat" href="#/library"><strong>${all.length}</strong><span>sample vCons</span></a>
-      <a class="summary-stat" href="#/library?cat=ai"><strong>${aiCount}</strong><span>AI agent scenarios</span></a>
+      <a class="summary-stat" href="#/library"><strong>${all.length}</strong><span>records</span></a>
+      <a class="summary-stat" href="#/library?cat=ai"><strong>${aiCount}</strong><span>AI interaction records</span></a>
       <div class="summary-stat"><strong>${encCount}</strong><span>encrypted record${encCount === 1 ? '' : 's'}</span></div>
       <a class="summary-spec" href="#/analytics"><span>Specification</span><code>${escapeHtml(spec)}</code></a>
     </section>
 
     <section id="discover-categories">
-      <h2>Discover</h2>
-      <p class="section-note">Choose a topic to see the matching examples and technical capabilities.</p>
+      <h2>Browse by capability</h2>
+      <p class="section-note">Filter records by channel, extension and recorded behavior.</p>
       <div class="cat-grid">
         ${CATEGORY_ORDER.map(id => {
           const m = categoryMeta(id);
@@ -2575,8 +2749,8 @@ function renderHome() {
     </section>
 
     <section style="margin-top:36px;">
-      <h2>Featured conversations</h2>
-      <p class="section-note">Curated synthetic samples, each chosen to show a specific capability.</p>
+      <h2>Reference records</h2>
+      <p class="section-note">Selected synthetic records covering core objects, signaling, analysis and AI interaction patterns.</p>
       <div class="feature-grid">
         ${featured.map(v => {
           const e = editorial(v);
@@ -2589,7 +2763,7 @@ function renderHome() {
             <h3>${escapeHtml(e.featured_title || e.title || v.subject || '')}</h3>
             <p>${escapeHtml(e.featured_hook || e.summary || '')}</p>
             <span class="tags">${tags}</span>
-            <span class="feature-open">Open conversation <span aria-hidden="true">→</span></span>
+            <span class="feature-open">Inspect record <span aria-hidden="true">→</span></span>
           </a>`;
         }).join('')}
       </div>
