@@ -2391,6 +2391,7 @@ function route() {
       STATE.filters.phone = '';
       STATE.filters.dateFrom = '';
       STATE.filters.dateTo = '';
+      STATE.filters.quality = new Set(['__all__']);
       STATE.filters.form = new Set(['encrypted']);
     }
     const cat = params.get('cat');
