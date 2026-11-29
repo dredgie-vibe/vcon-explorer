@@ -2040,6 +2040,161 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
       .cat-grid, .feature-grid { grid-template-columns: 1fr; }
     }
 
+  
+    /* Overview and analytics interaction refinements */
+    .hero h1.brand-wordmark {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding-left: 18px;
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      font-weight: 600;
+      letter-spacing: -.035em;
+      color: #172c3b;
+    }
+    .hero h1.brand-wordmark::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .12em;
+      bottom: .12em;
+      width: 5px;
+      border-radius: 1px;
+      background: linear-gradient(180deg, var(--blue), var(--gold));
+    }
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(150px, 1fr)) minmax(230px, 1.35fr);
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #d7e0e5;
+      border-radius: 3px;
+      background: #f8fafb;
+    }
+    .summary-stat, .summary-spec {
+      min-width: 0;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border: 0;
+      border-right: 1px solid #d7e0e5;
+      border-radius: 0;
+      background: transparent;
+      text-decoration: none;
+    }
+    .summary-stat strong {
+      flex: 0 0 auto;
+      font: 500 1.12rem/1 'Roboto Mono', monospace;
+      color: #172c3b;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-stat span, .summary-spec span { font-size: .78rem; color: #62727d; }
+    .summary-stat .summary-action {
+      margin-left: auto;
+      color: #1b536f;
+      font-size: .72rem;
+      opacity: 0;
+      white-space: nowrap;
+      transition: opacity .15s ease;
+    }
+    a.summary-stat:hover, a.summary-stat:focus-visible {
+      background: #edf3f6;
+      text-decoration: none;
+    }
+    a.summary-stat:hover .summary-action, a.summary-stat:focus-visible .summary-action { opacity: 1; }
+    a.summary-stat:focus-visible { outline: 2px solid #17678f; outline-offset: -3px; }
+    .summary-spec {
+      justify-content: flex-start;
+      border-right: 0;
+    }
+    .summary-spec code {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      color: #213b4c;
+      font-size: .78rem;
+    }
+    .an-match {
+      margin-top: 16px;
+      padding: 0;
+      border: 1px solid #d7e0e5;
+      border-radius: 3px;
+      background: #fff;
+      box-shadow: none;
+    }
+    .an-match > summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 10px 16px;
+      list-style: none;
+      cursor: pointer;
+      color: #1b3342;
+    }
+    .an-match > summary::-webkit-details-marker { display: none; }
+    .an-match > summary::marker { content: ""; }
+    .an-match > summary:hover { background: #f6f8f9; }
+    .an-match-action { font-size: .92rem; font-weight: 600; color: #1b536f; }
+    .an-match-close { display: none; }
+    .an-match[open] .an-match-open { display: none; }
+    .an-match[open] .an-match-close { display: inline; }
+    .an-match-note { color: #65747e; font-size: .8rem; }
+    .an-match .an-count-pill {
+      margin-left: auto;
+      border-radius: 2px;
+      padding: 3px 8px;
+      background: #e7edf0;
+      color: #294353;
+      font: 500 .75rem/1.2 'Roboto Mono', monospace;
+    }
+    .an-match-chevron {
+      width: 8px;
+      height: 8px;
+      margin-left: 4px;
+      border-right: 1.5px solid #526875;
+      border-bottom: 1.5px solid #526875;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform .16s ease;
+    }
+    .an-match[open] .an-match-chevron { transform: rotate(225deg) translate(-2px, -1px); }
+    .an-match-head { padding: 0 16px; }
+    .an-match-cards { padding: 4px 16px 16px; }
+    html[data-theme="dark"] .hero h1.brand-wordmark,
+    html:not([data-theme="light"]) .hero h1.brand-wordmark { color: #dbe6f0; }
+    html[data-theme="dark"] .summary-strip,
+    html:not([data-theme="light"]) .summary-strip { background: #17232f; border-color: #34495a; }
+    html[data-theme="dark"] .summary-stat,
+    html:not([data-theme="light"]) .summary-stat,
+    html[data-theme="dark"] .summary-spec,
+    html:not([data-theme="light"]) .summary-spec { border-right-color: #34495a; }
+    html[data-theme="dark"] .summary-stat strong,
+    html:not([data-theme="light"]) .summary-stat strong { color: #dbe6f0; }
+    html[data-theme="dark"] .summary-stat span,
+    html:not([data-theme="light"]) .summary-stat span,
+    html[data-theme="dark"] .summary-spec span,
+    html:not([data-theme="light"]) .summary-spec span { color: #bac8d2; }
+    html[data-theme="dark"] .an-match,
+    html:not([data-theme="light"]) .an-match { background: #17232f; border-color: #34495a; }
+    html[data-theme="dark"] .an-match > summary,
+    html:not([data-theme="light"]) .an-match > summary { color: #dbe6f0; }
+    html[data-theme="dark"] .an-match-note,
+    html:not([data-theme="light"]) .an-match-note { color: #bac8d2; }
+    html[data-theme="dark"] .an-match .an-count-pill,
+    html:not([data-theme="light"]) .an-match .an-count-pill { background: #263b4c; color: #dbe6f0; }
+    @media (max-width: 760px) {
+      .summary-strip { grid-template-columns: 1fr 1fr; }
+      .summary-stat, .summary-spec { min-height: 52px; padding: 10px 12px; }
+      .summary-stat:nth-child(2) { border-right: 0; }
+      .summary-spec { grid-column: 1 / -1; border-top: 1px solid #d7e0e5; }
+      .summary-stat .summary-action { display: none; }
+      .an-match > summary { flex-wrap: wrap; gap: 6px 10px; }
+      .an-match-note { flex: 1 1 100%; order: 3; }
+      .an-match .an-count-pill { margin-left: auto; }
+    }
+
   </style>
 </head>
 <body>
@@ -2230,8 +2385,16 @@ function route() {
     }
     if (dv.__imported) APP.insertAdjacentHTML('afterbegin', importBannerHtml(dv));
   } else if (path === 'library') {
+    if (params.get('form') === 'encrypted') {
+      anApplyQuery(new URLSearchParams('v=1'));
+      STATE.filters.text = '';
+      STATE.filters.phone = '';
+      STATE.filters.dateFrom = '';
+      STATE.filters.dateTo = '';
+      STATE.filters.form = new Set(['encrypted']);
+    }
     const cat = params.get('cat');
-    STATE.category = (cat && CATEGORY_TESTS[cat]) ? cat : null;
+    STATE.category = params.get('form') === 'encrypted' ? null : ((cat && CATEGORY_TESTS[cat]) ? cat : null);
     setNav('library');
     renderList('library');
   } else if (path === 'analytics') {
@@ -2716,7 +2879,7 @@ function renderHome() {
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Dataset / synthetic vCon records</p>
-        <h1>vCon records</h1>
+        <h1 class="brand-wordmark">vCon Explorer</h1>
         <p class="lede">Synthetic records for schema inspection, interaction traces, media references and extension behavior.</p>
         <div class="cta-row">
           <a class="btn primary" href="#/library">Open records</a>
@@ -2728,7 +2891,7 @@ function renderHome() {
     <section class="summary-strip" aria-label="vCon record summary">
       <a class="summary-stat" href="#/library"><strong>${all.length}</strong><span>records</span></a>
       <a class="summary-stat" href="#/library?cat=ai"><strong>${aiCount}</strong><span>AI interaction records</span></a>
-      <div class="summary-stat"><strong>${encCount}</strong><span>encrypted record${encCount === 1 ? '' : 's'}</span></div>
+      <a class="summary-stat encrypted-stat" href="#/library?form=encrypted" aria-label="View ${encCount} encrypted vCon record${encCount === 1 ? '' : 's'}"><strong>${encCount}</strong><span>encrypted record${encCount === 1 ? '' : 's'}</span><span class="summary-action" aria-hidden="true">View records</span></a>
       <a class="summary-spec" href="#/analytics"><span>Specification</span><code>${escapeHtml(spec)}</code></a>
     </section>
 
@@ -3105,7 +3268,13 @@ function anFilterBarHtml(matchCount, total, inLibrary) {
 function anMatchingHtml(matches) {
   const cards = matches.map(v => renderCard(v)).join('');
   return `<details class="an-match">
-    <summary>Matching conversations <span class="an-count-pill">${matches.length}</span></summary>
+    <summary>
+      <span class="an-match-action an-match-open">View matching records</span>
+      <span class="an-match-action an-match-close">Hide matching records</span>
+      <span class="an-match-note">Expand to see records matching the current filters</span>
+      <span class="an-count-pill">${matches.length}</span>
+      <span class="an-match-chevron" aria-hidden="true"></span>
+    </summary>
     <div class="an-match-head"><button type="button" class="an-csv" data-export="matches">Export CSV</button></div>
     <div class="card-grid an-match-cards">${cards || '<div class="muted">No vCons match the current selection.</div>'}</div>
   </details>`;
@@ -3546,10 +3715,12 @@ function anNetworkHtml(all) {
   return `
     <section class="an-section" aria-labelledby="an-net-h">
       <h2 id="an-net-h">Network intelligence</h2>
-      <p class="section-note">Five synthetic calls with measured quality. Each panel has its own scale. These are separate samples, not a time series, so no trend is implied. Click a point or bar to open that call.</p>
+      <p class="section-note">Five synthetic calls with recorded QoS metrics and timestamps. This chart is illustrative sample data, not live network monitoring or a statistically meaningful trend. Select a point to inspect its vCon record.</p>
       <div class="an-grid">
         ${anCardHtml({id: 'an-net-mos', title: 'MOS comparison', subtitle: 'Mean opinion score, 1 (poor) to 5 (excellent)',
           definition: 'Metric: MOS from the call_quality analysis.', count: rows.length, exportKey: 'net-measures'})}
+        ${anCardHtml({id: 'an-net-time', title: 'QoS over time', subtitle: 'MOS and R-Factor by recorded call timestamp',
+          definition: 'Metric: MOS (1 to 5) and R-Factor (0 to 100) from call_quality. Click a point to inspect that record.', count: rows.length, exportKey: 'net-measures', wide: true})}
         ${anCardHtml({id: 'an-net-r', title: 'R-Factor comparison', subtitle: 'E-model rating, 0 to 100 (higher is better)',
           definition: 'Metric: R-Factor from the call_quality analysis.', count: rows.length, exportKey: 'net-measures'})}
         ${anCardHtml({title: 'Loss, jitter and latency', subtitle: 'Four small charts, each on its own scale, in the same call order',
@@ -3603,6 +3774,7 @@ function drawNetworkCharts(all) {
   });
   const codecs = groupBy(cq.map(x => x.v), v => [callQualityFor(v).codec || 'not recorded'], k => k);
   anBar('an-net-codec', codecs, null, () => '#1072BA', () => false);
+  drawMosChart('an-net-time', all);
 }
 
 // Trust, privacy and provenance. Presence of a record is not verification, and none of this is a compliance score.
