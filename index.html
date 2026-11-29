@@ -2980,7 +2980,7 @@ function hbar(id, labels, datasets, opts = {}) {
 function donut(id, labels, values, colors) {
   const ctx = document.getElementById(id);
   if (!ctx) return;
-  if (!values.some(x => x > 0)) return emptyChart(ctx, 'No data for this corpus.');
+  if (!values.some(x => x > 0)) return emptyChart(ctx, 'No data in these vCon records.');
   mkChart(ctx, {
     type: 'doughnut',
     data: {labels: labels.map((l, i) => `${l} (${values[i]})`), datasets: [{data: values, backgroundColor: colors, borderWidth: 0}]},
