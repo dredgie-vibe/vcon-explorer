@@ -1637,6 +1637,7 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
 .rp-mk{stroke:var(--rp-surface);stroke-width:1.5;cursor:pointer}
 .rp-mk:hover{stroke:var(--rp-ink)}
 .ev-human{fill:var(--c-human)}
+.ev-approval{fill:var(--rp-surface);stroke:var(--c-human);stroke-width:2.5}
 .ev-ai{fill:var(--c-ai)}
 .ev-rec{fill:var(--c-rec)}
 .ev-tool{fill:var(--c-tool)}
@@ -1647,6 +1648,7 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
 .rp-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .lg{display:inline-block;width:11px;height:11px;border-radius:50%}
 .lg-human{background:var(--c-human)}
+.lg-approval{background:var(--rp-surface);border:2px solid var(--c-human)}
 .lg-ai{background:var(--c-ai)}
 .lg-rec{background:var(--c-rec)}
 .lg-tool{background:var(--c-tool)}
@@ -3050,12 +3052,16 @@ function omniOf(v) {
 // Derived educational classification (not a standard vCon parameter).
 function interactionOf(v) {
   if (v.__encrypted) return 'Not inspectable';
+  const experience = experienceOf(v);
+  if (experience === 'PCI') return 'Post-call AI processing';
+  if (experience === 'AIAC') return 'AI-assisted human conversation';
+  if (experience === 'AIHC') return 'AI-handled conversation';
   const ext = v.extensions || [];
   const ai = ext.includes('ai_agent');
   const agents = (v.parties || []).filter(p => p.agent_meta).length;
   if (ai && agents >= 2) return 'Multi-agent AI';
   if (ai && ext.includes('CC')) return 'AI-assisted human';
-  if (ai) return 'Customer-to-AI';
+  if (ai) return 'AI-enabled conversation';
   if (ext.includes('CC')) return 'Contact center';
   if ((v.parties || []).length > 2) return 'Conference / multi-party';
   return 'Person-to-person';
@@ -5146,10 +5152,10 @@ function replayHtml(v) {
     </div>
     <div class="rp-lanes" id="rp-lanes">${src ? '<p class="muted rp-note">Loading waveforms…</p>' : ''}</div>
     <div class="rp-events-wrap">
-      <svg id="rp-events" class="rp-svg rp-events" viewBox="0 0 1000 120" role="img" aria-label="Events and AI activity on the same time axis"></svg>
+      <svg id="rp-events" class="rp-svg rp-events" viewBox="0 0 1000 120" role="img" aria-label="Human speech, AI activity and workflow events on one time axis"></svg>
       <div class="rp-legend" aria-hidden="true">
         <span><i class="lg lg-human"></i>Human speech</span><span><i class="lg lg-ai"></i>AI speech</span>
-        <span><i class="lg lg-rec"></i>AI recommendation or summary</span><span><i class="lg lg-tool"></i>Tool call</span>
+        <span><i class="lg lg-rec"></i>AI recommendation or summary</span><span><i class="lg lg-approval"></i>Human approval</span><span><i class="lg lg-tool"></i>Tool call</span>
         <span><i class="lg lg-ok"></i>Tool succeeded</span><span><i class="lg lg-err"></i>Tool failed</span>
         <span><i class="lg lg-sys"></i>System or artifact</span>
       </div>
@@ -5217,36 +5223,37 @@ function drawEvents(v) {
     RP.items[key] = {title, obj};
     return `<circle cx="${x.toFixed(2)}" cy="${y}" r="6" class="rp-mk ${cls}" data-rp-key="${key}" tabindex="0" role="button" aria-label="${escapeHtml(title)}"><title>${escapeHtml(title)}</title></circle>`;
   };
-  // Row 1: speech and recommendations. Row 2: tool calls and results. Row 3: system events.
-  let n = 0;
   const parsed = RP.rows;
   parsed.forEach((r, i) => {
-    if (r.role !== 'ai') return;
-    parts.push(marker(X(r.t), 28, 'ev-ai', `AI speech at ${fmtClock(r.t)}`, 'row' + i, r));
+    const human = r.role !== 'ai';
+    const label = r.role === 'staff' ? 'Receptionist speech' : human ? 'Caller speech' : 'AI speech';
+    const y = human ? 28 : 50;
+    parts.push(marker(X(r.t), y, human ? 'ev-human' : 'ev-ai', `${label} at ${fmtClock(r.t)}`, 'row' + i, r));
   });
   (v.dialog || []).forEach((d, i) => {
     if (d.type !== 'text' || !d.parties || !d.parties.some(p => v.parties[p] && v.parties[p].agent_meta)) return;
-    const isSpeech = parsed.some(r => r.role === 'ai' && Math.abs(r.t - (Date.parse(d.start) - callStartMs(v)) / 1000) < 0.6);
-    if (isSpeech) return;
     const sec = (Date.parse(d.start) - callStartMs(v)) / 1000;
-    parts.push(marker(X(sec), 28, 'ev-rec', `AI text at ${fmtClock(sec)}`, 'dlg' + i, d));
+    const isSpeech = parsed.some(r => r.role === 'ai' && Math.abs(r.t - sec) < 0.75);
+    if (isSpeech) return;
+    parts.push(marker(X(sec), 50, 'ev-rec', `AI text output at ${fmtClock(sec)}`, 'dlg' + i, d));
   });
   (v.events || []).forEach((e, i) => {
     const sec = evSec(v, e);
-    if (e.type === 'tool-call') parts.push(marker(X(sec), 62, 'ev-tool', `Tool call ${e.tool_name} at ${fmtClock(sec)}`, 'ev' + i, e));
+    if (e.type === 'tool-call') parts.push(marker(X(sec), 72, 'ev-tool', `Tool call ${e.tool_name} at ${fmtClock(sec)}`, 'ev' + i, e));
     else if (e.type === 'tool-result') {
       const bad = e.is_error || e.status === 'error';
-      parts.push(marker(X(sec), 62, bad ? 'ev-err' : 'ev-ok', `Tool ${bad ? 'failed' : 'succeeded'} at ${fmtClock(sec)}`, 'ev' + i, e));
+      parts.push(marker(X(sec), 72, bad ? 'ev-err' : 'ev-ok', `Tool ${bad ? 'failed' : 'succeeded'} at ${fmtClock(sec)}`, 'ev' + i, e));
     } else if (e.type === 'system-event') {
-      parts.push(marker(X(sec), 96, e.event_type === 'human-approval' ? 'ev-human' : 'ev-sys', `${e.event_type} at ${fmtClock(sec)}`, 'ev' + i, e));
+      const approval = e.event_type === 'human-approval';
+      parts.push(marker(X(sec), 96, approval ? 'ev-approval' : 'ev-sys', `${e.event_type} at ${fmtClock(sec)}`, 'ev' + i, e));
     }
   });
-  parts.push(`<text x="4" y="32" class="rp-lane-lab">AI speech and output</text><text x="4" y="66" class="rp-lane-lab">Tools</text><text x="4" y="100" class="rp-lane-lab">System</text>`);
+  parts.push(`<text x="4" y="32" class="rp-lane-lab">Human speech</text><text x="4" y="54" class="rp-lane-lab">AI speech and output</text><text x="4" y="76" class="rp-lane-lab">Tools</text><text x="4" y="100" class="rp-lane-lab">System</text>`);
   svg.innerHTML = parts.join('');
   svg.querySelectorAll('[data-rp-key]').forEach(el => {
     const go = () => { const it = RP.items[el.dataset.rpKey]; rpInspect(it.title, it.obj); };
     el.addEventListener('click', go);
-    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rpInspect(RP.items[el.dataset.rpKey].title, RP.items[el.dataset.rpKey].obj); } });
   });
 }
 function drawLanes(peaks) {
