@@ -395,7 +395,7 @@
     },
     "AIHC": {
       "label": "AI-Handled Conversation",
-      "description": "An AI voice agent answers, discloses that it is automated, verifies the caller, changes the appointment through a tool call and ends the call. No human is on the line."
+      "description": "An AI voice agent answers and discloses that it is automated, then verifies the human caller, changes the appointment through a tool call and ends the call. There is no human receptionist on the call."
     }
   },
   "vcon-28-ai-pci.json": {
@@ -452,7 +452,7 @@
     "experience": "AIHC",
     "featured": true,
     "featured_order": 3,
-    "featured_title": "AIHC: the call with no person on the line",
+    "featured_title": "AIHC: an AI receptionist serves a human caller",
     "featured_hook": "Listen to the call, then follow the tool calls that changed the appointment, in the same timeline."
   }
 }
