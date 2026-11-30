@@ -746,6 +746,9 @@
     }
     .chart-overlay-close:hover { background: var(--blue-pale); }
     .chart-overlay-body { position: relative; flex: 1; min-height: 0; }
+    .chart-overlay-html { flex: 1; min-height: 0; overflow: auto; color: var(--gray); }
+    .chart-overlay-html .an-scroll { max-height: none; }
+    .chart-overlay-html .an-graphs svg { max-width: 100%; height: auto; }
 
     /* ---- Recording player ---- */
     .mp { margin: 4px 0 6px; }
@@ -1617,11 +1620,13 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
 .rp h3{font-size:1rem;margin:0 0 8px;color:var(--rp-ink)}
 .rp-hint{font-weight:400;font-size:.8rem;color:var(--rp-muted)}
 .rp-note{font-size:.9rem}
-.rp-lanes{display:grid;gap:6px;background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:10px;padding:10px}
-.rp-lane{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center}
-.rp-lane-label{font-size:.82rem;font-weight:600;color:var(--rp-ink)}
+.rp-lane-note{font-size:.78rem;color:var(--rp-muted);line-height:1.45;margin:0 0 4px}
+.rp-lanes{display:grid;gap:6px;width:100%;min-width:0;background:var(--rp-surface);border:1px solid var(--rp-line);border-radius:10px;padding:10px}
+.rp-lane{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:10px;align-items:center;min-width:0}
+.rp-lane-label{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:.82rem;font-weight:600;color:var(--rp-ink)}
+.rp-lane-kind{width:max-content;max-width:100%;padding:1px 6px;border:1px solid var(--rp-line);border-radius:999px;color:var(--rp-muted);font-size:.66rem;font-weight:500;line-height:1.4}
 .rp-svg{width:100%;height:auto;display:block;overflow:visible}
-.rp-wave{height:56px;cursor:pointer}
+.rp-wave{width:100%;height:56px;cursor:pointer;min-width:0}
 .rp-bar-caller,.rp-bar-reception{fill:var(--c-human)}
 .rp-bar-ai{fill:var(--c-ai)}
 .rp-bar-combined{fill:var(--c-sys)}
@@ -1696,7 +1701,7 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
 .ap-summary{margin:0;font-size:.92rem}
 .ap-foot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 12px;border-top:1px solid var(--rp-line);font-size:.8rem}
 .ap-name{font-family:'Roboto Mono',monospace;word-break:break-all}
-@media (max-width:820px){.rp-body{grid-template-columns:1fr}.rp-lane{grid-template-columns:1fr}}
+@media (max-width:820px){.rp-body{grid-template-columns:1fr}.rp-lane{grid-template-columns:1fr;gap:4px}.rp-lane-label{flex-direction:row;align-items:center;gap:7px}.rp-wave{height:62px}}
 
     /* ---- Focused visual refinement: conversation story and scanability ---- */
     .detail-header .detail-meta-primary {
@@ -4252,21 +4257,26 @@ function mkChart(ctx, cfg) {
 // ---- Expand buttons + overlay ----
 function addExpandButtons() {
   document.querySelectorAll('#app .chart-card').forEach(card => {
-    const cv = card.querySelector('canvas');
+    const canvases = [...card.querySelectorAll('canvas')];
     const title = card.querySelector('.chart-title');
-    if (!cv || !title || title.querySelector('.expand-btn')) return;
+    if (!title || title.querySelector('.expand-btn')) return;
+    if (!canvases.length && !card.classList.contains('an-card')) return;
+    const label = title.childNodes[0]?.textContent?.trim() || 'Chart';
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'expand-btn';
-    b.setAttribute('aria-label', 'Expand chart');
+    b.setAttribute('aria-label', 'Expand ' + label);
     b.title = 'Expand';
     b.textContent = '⤢';
-    const canvases = [...card.querySelectorAll('canvas')];
     b.addEventListener('click', e => {
       e.stopPropagation();
-      const t = title.childNodes[0]?.textContent?.trim() || 'Chart';
-      if (canvases.length > 1) openGroupOverlay(canvases.map(c => ({id: c.id, title: c.closest('.an-small')?.querySelector('.an-small-t')?.textContent?.trim() || ''})), t);
-      else openChartOverlay(cv.id, t);
+      if (canvases.length > 1) {
+        openGroupOverlay(canvases.map(c => ({id: c.id, title: c.closest('.an-small')?.querySelector('.an-small-t')?.textContent?.trim() || ''})), label);
+      } else if (canvases.length === 1) {
+        openChartOverlay(canvases[0].id, label);
+      } else {
+        openStaticChartOverlay(card, label);
+      }
     });
     title.appendChild(b);
   });
@@ -4331,6 +4341,30 @@ function openChartOverlay(canvasId, title) {
   const ocfg = {...cfg, options: {...cfg.options, responsive: true, maintainAspectRatio: false,
                                   onClick: null, onHover: null}};
   OVERLAY_CHART = new Chart(document.getElementById('chart-overlay-canvas'), ocfg);
+}
+
+function openStaticChartOverlay(card, title) {
+  closeChartOverlay();
+  const wrap = document.createElement('div');
+  wrap.id = 'chart-overlay';
+  wrap.className = 'chart-overlay';
+  wrap.innerHTML = `
+    <div class="chart-overlay-box" role="dialog" aria-modal="true" aria-label="${escapeHtml(title)}">
+      <div class="chart-overlay-head">
+        <div class="chart-overlay-title">${escapeHtml(title)}</div>
+        <button type="button" class="chart-overlay-close" aria-label="Close">×</button>
+      </div>
+      <div class="chart-overlay-html"></div>
+    </div>`;
+  const content = wrap.querySelector('.chart-overlay-html');
+  [...card.children].forEach(child => {
+    if (child.classList.contains('chart-title') || child.classList.contains('an-actions')) return;
+    content.appendChild(child.cloneNode(true));
+  });
+  document.body.appendChild(wrap);
+  wrap.addEventListener('click', e => { if (e.target === wrap) closeChartOverlay(); });
+  wrap.querySelector('.chart-overlay-close').addEventListener('click', closeChartOverlay);
+  document.addEventListener('keydown', onOverlayKey);
 }
 
 function destroyCharts() { for (const k in STATE.charts) STATE.charts[k]?.destroy?.(); STATE.charts = {}; }
@@ -5256,12 +5290,24 @@ function drawEvents(v) {
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rpInspect(RP.items[el.dataset.rpKey].title, RP.items[el.dataset.rpKey].obj); } });
   });
 }
-function drawLanes(peaks) {
+function drawLanes(peaks, v) {
   const box = document.getElementById('rp-lanes');
   if (!box) return;
-  const labels = {caller: 'Caller', reception: 'Receptionist', ai: 'AI voice', combined: 'Mixed call'};
+  const experience = experienceOf(v);
+  const labels = {
+    caller: {name: 'Caller', kind: 'Human'},
+    reception: {name: 'Receptionist', kind: 'Human'},
+    ai: {name: experience === 'AIHC' ? 'AI receptionist' : 'AI voice', kind: 'AI'},
+    combined: {name: 'Mixed call', kind: experience === 'AIHC' ? 'Human + AI' : 'Human + human'},
+  };
+  const notes = {
+    PCI: 'Both speech tracks are human. AI processing happens after the call.',
+    AIAC: 'Both speech tracks are human. The AI copilot listens but does not speak.',
+    AIHC: 'The caller is human; the receptionist voice is AI.',
+  };
   const keys = Object.keys(peaks.tracks).filter(k => labels[k]);
-  box.innerHTML = keys.map(k => {
+  const note = notes[experience] ? `<p class="rp-lane-note">${notes[experience]}</p>` : '';
+  box.innerHTML = note + (keys.map(k => {
     const vals = peaks.tracks[k];
     const step = peaks.bin_s / RP.axisMax * 1000;
     const bars = vals.map((p, i) => {
@@ -5269,11 +5315,11 @@ function drawLanes(peaks) {
       return `<rect x="${(i * step).toFixed(2)}" y="${(56 - h).toFixed(2)}" width="${Math.max(0.6, step * 0.8).toFixed(2)}" height="${h.toFixed(2)}" class="rp-bar rp-bar-${k}"/>`;
     }).join('');
     return `<div class="rp-lane">
-      <div class="rp-lane-label">${labels[k]}</div>
-      <svg class="rp-svg rp-wave" viewBox="0 0 1000 56" preserveAspectRatio="none" data-rp-wave role="slider" tabindex="0" aria-label="${labels[k]} waveform. Click to seek." aria-valuemin="0" aria-valuemax="${RP.callDur}">
+      <div class="rp-lane-label"><span>${labels[k].name}</span><span class="rp-lane-kind">${labels[k].kind}</span></div>
+      <svg class="rp-svg rp-wave" viewBox="0 0 1000 56" preserveAspectRatio="none" data-rp-wave role="slider" tabindex="0" aria-label="${labels[k].name}, ${labels[k].kind} waveform. Click to seek." aria-valuemin="0" aria-valuemax="${RP.callDur}">
         ${bars}<rect x="0" y="0" width="1.5" height="56" class="rp-head"/></svg>
     </div>`;
-  }).join('') || '<p class="muted rp-note">No waveform data for this recording.</p>';
+  }).join('') || '<p class="muted rp-note">No waveform data for this recording.</p>');
   box.querySelectorAll('[data-rp-wave]').forEach(svg => {
     const go = e => {
       const r = svg.getBoundingClientRect();
@@ -5322,7 +5368,7 @@ function wireReplay(v) {
     const peaksFile = rec.filename.replace(/\.m4a$/i, '.peaks.json');
     fetch('./media/' + peaksFile, {cache: 'no-cache'})
       .then(r => r.ok ? r.json() : Promise.reject(new Error('missing')))
-      .then(p => { if (STATE.detailView === 'replay') drawLanes(p); })
+      .then(p => { if (STATE.detailView === 'replay') drawLanes(p, v); })
       .catch(() => { const box = document.getElementById('rp-lanes'); if (box) box.innerHTML = '<p class="muted rp-note">No waveform data for this recording. Playback and the transcript still work.</p>'; });
   }
   rpPaint();
