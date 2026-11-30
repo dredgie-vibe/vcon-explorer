@@ -2242,13 +2242,58 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
       }
     }
 
-  </style>
+      /* Compass mark for the vCon Explorer wordmark */
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      flex: none;
+      display: block;
+    }
+    .brand-mark .compass-ring {
+      fill: none;
+      stroke: var(--blue-light);
+      stroke-width: 1.35;
+    }
+    .brand-mark .compass-ticks {
+      fill: none;
+      stroke: var(--navy);
+      stroke-width: 1.35;
+      stroke-linecap: round;
+    }
+    .brand-mark .compass-north-label {
+      fill: var(--navy);
+      font: 600 5px Roboto, sans-serif;
+    }
+    .brand-mark .compass-north { fill: var(--blue); }
+    .brand-mark .compass-south { fill: var(--gold); }
+    .brand-mark .compass-center { fill: var(--navy); }
+    header.app-header .title-block { align-items: center; gap: 9px; }
+    .hero h1.brand-wordmark {
+      gap: 11px;
+      padding-left: 0;
+    }
+    .hero h1.brand-wordmark::before { display: none; }
+    .hero h1.brand-wordmark .brand-mark { width: 42px; height: 42px; }
+    @media (max-width: 600px) {
+      .hero h1.brand-wordmark { gap: 8px; }
+      .hero h1.brand-wordmark .brand-mark { width: 34px; height: 34px; }
+    }
+
+</style>
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to content</a>
 
   <header class="app-header">
     <div class="title-block">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <circle class="compass-ring" cx="20" cy="20" r="16.5"/>
+            <path class="compass-ticks" d="M20 2.5v3.2M20 34.3v3.2M2.5 20h3.2M34.3 20h3.2"/>
+            <text class="compass-north-label" x="20" y="11.5" text-anchor="middle">N</text>
+            <path class="compass-north" d="M20 13.2 23.4 20 20 18.4 16.6 20Z"/>
+            <path class="compass-south" d="M20 26.8 16.6 20 20 21.6 23.4 20Z"/>
+            <circle class="compass-center" cx="20" cy="20" r="1.6"/>
+          </svg>
       <h1>vCon Explorer</h1>
     </div>
     <nav class="app-nav" aria-label="Primary">
@@ -2927,7 +2972,17 @@ function renderHome() {
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Synthetic reference data</p>
-        <h1 class="brand-wordmark">vCon Explorer</h1>
+        <h1 class="brand-wordmark">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <circle class="compass-ring" cx="20" cy="20" r="16.5"/>
+              <path class="compass-ticks" d="M20 2.5v3.2M20 34.3v3.2M2.5 20h3.2M34.3 20h3.2"/>
+              <text class="compass-north-label" x="20" y="11.5" text-anchor="middle">N</text>
+              <path class="compass-north" d="M20 13.2 23.4 20 20 18.4 16.6 20Z"/>
+              <path class="compass-south" d="M20 26.8 16.6 20 20 21.6 23.4 20Z"/>
+              <circle class="compass-center" cx="20" cy="20" r="1.6"/>
+          </svg>
+          <span>vCon Explorer</span>
+        </h1>
         <p class="lede">Inspect vCon structure, media, analysis, signaling, and extension usage across the sample records.</p>
         <div class="cta-row">
           <a class="btn primary" href="#/library">Open records</a>
