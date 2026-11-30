@@ -3,27 +3,27 @@
   "_categories": {
     "capture": {
       "label": "Conversation Capture",
-      "description": "How vCons capture voice, video, SMS, email, chat and other channels."
+      "description": "Voice, video, SMS, email, chat, voicemail, and other channels represented in the vCon records."
     },
     "ai": {
       "label": "AI and Intelligence",
-      "description": "AI agents, conversation intelligence, tool invocations, model usage and orchestration."
+      "description": "AI agents, conversation analysis, tool calls, model metadata, and AI participation patterns."
     },
     "contact": {
       "label": "Contact Center",
-      "description": "Transfers, escalations, multi-session interactions, transcripts and service workflows."
+      "description": "Transfers, escalations, supervisor monitoring, multi-session calls, transcripts, and service workflows."
     },
     "network": {
       "label": "Network Intelligence",
-      "description": "SIP signalling, STIR/SHAKEN, call detail records, media quality, latency, jitter and loss."
+      "description": "SIP signaling, STIR/SHAKEN data, call detail records, and measured quality: MOS, latency, jitter, and packet loss."
     },
     "trust": {
       "label": "Trust and Privacy",
-      "description": "Consent, redaction, encryption and controlled access to conversation information."
+      "description": "Consent records, redaction logs, encryption status, and privacy-related metadata."
     },
     "provenance": {
       "label": "Conversation Provenance",
-      "description": "Lifecycle management, SCITT receipts, integrity evidence and relationships between records."
+      "description": "Lifecycle records, SCITT receipt references, and relationships between related vCons."
     }
   },
   "vcon-01-sales-call.json": {
