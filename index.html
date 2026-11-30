@@ -2195,6 +2195,46 @@ html:not([data-theme="light"]) .sip-ladder .row-a .ident, html:not([data-theme="
       .an-match .an-count-pill { margin-left: auto; }
     }
 
+  
+    /* Responsive alignment and dark-theme contrast fixes */
+    html[data-theme="dark"] .an-match-action,
+    html:not([data-theme="light"]) .an-match-action {
+      color: #8fcde5;
+    }
+    html[data-theme="dark"] .an-match > summary:hover,
+    html:not([data-theme="light"]) .an-match > summary:hover {
+      background: #1e2d3b;
+    }
+    html[data-theme="dark"] .an-match-chevron,
+    html:not([data-theme="light"]) .an-match-chevron {
+      border-color: #b8cbd6;
+    }
+    html[data-theme="dark"] .an-more > summary,
+    html:not([data-theme="light"]) .an-more > summary {
+      color: #dbe6f0;
+    }
+    html[data-theme="dark"] .an-more > summary::marker,
+    html:not([data-theme="light"]) .an-more > summary::marker {
+      color: #8fcde5;
+    }
+    html[data-theme="dark"] .an-more > summary:focus-visible,
+    html:not([data-theme="light"]) .an-more > summary:focus-visible {
+      outline: 2px solid #8fcde5;
+      outline-offset: 3px;
+    }
+    @media (max-width: 760px) {
+      .summary-strip { grid-template-columns: 1fr 1fr; }
+      .summary-stat { padding-left: 16px !important; }
+      .summary-stat.encrypted-stat {
+        grid-column: 1 / -1;
+        border-top: 1px solid #d7e0e5;
+      }
+      html[data-theme="dark"] .summary-stat.encrypted-stat,
+      html:not([data-theme="light"]) .summary-stat.encrypted-stat {
+        border-top-color: #34495a;
+      }
+    }
+
   </style>
 </head>
 <body>
