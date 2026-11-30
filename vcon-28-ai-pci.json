@@ -6,11 +6,13 @@
   "parties": [
     {
       "name": "Dana Whitfield",
-      "tel": "+1-555-010-0177"
+      "tel": "+1-555-010-0177",
+      "type": "person"
     },
     {
       "name": "Lena Ortiz",
-      "tel": "+1-555-010-0140"
+      "tel": "+1-555-010-0140",
+      "type": "person"
     },
     {
       "name": "Post-call analysis agent",
@@ -69,7 +71,7 @@
     {
       "type": "text",
       "start": "2026-11-24T10:15:43-05:00",
-      "duration": 26.0,
+      "duration": 26,
       "parties": [
         2
       ],
@@ -201,7 +203,7 @@
     },
     {
       "start": "2026-11-24T10:15:11-05:00",
-      "duration": 240.0,
+      "duration": 240,
       "parties": [
         2
       ],
