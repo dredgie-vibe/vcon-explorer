@@ -5248,7 +5248,7 @@ function drawEvents(v) {
       parts.push(marker(X(sec), 96, approval ? 'ev-approval' : 'ev-sys', `${e.event_type} at ${fmtClock(sec)}`, 'ev' + i, e));
     }
   });
-  parts.push(`<text x="4" y="32" class="rp-lane-lab">Human speech</text><text x="4" y="54" class="rp-lane-lab">AI speech and output</text><text x="4" y="76" class="rp-lane-lab">Tools</text><text x="4" y="100" class="rp-lane-lab">System</text>`);
+  parts.push(`<text x="4" y="18" class="rp-lane-lab">Human speech</text><text x="4" y="40" class="rp-lane-lab">AI speech and output</text><text x="4" y="62" class="rp-lane-lab">Tools</text><text x="4" y="84" class="rp-lane-lab">System</text>`);
   svg.innerHTML = parts.join('');
   svg.querySelectorAll('[data-rp-key]').forEach(el => {
     const go = () => { const it = RP.items[el.dataset.rpKey]; rpInspect(it.title, it.obj); };
